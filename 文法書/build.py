@@ -13,7 +13,11 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 SOURCE = "ラフカ語文法書.md"
 OUTPUT = "../grammar/index.html"
-FONT = ROOT / "辞書" / "LafcaGeometric-Regular.woff2"
+# ラフカ文字のフォント。太字には太字の字形を使う。
+FONTS = {
+    "/*__FONT__*/": ROOT / "辞書" / "LafcaGeometric-Regular.woff2",
+    "/*__FONT_BOLD__*/": ROOT / "辞書" / "LafcaGeometric-Bold.woff2",
+}
 LETTER_TABLE = "<!-- 文字表 -->"
 SHORT_CELL = 8
 NUMBER = re.compile(r"(\d{1,2}(?:\.\d{1,2}){0,2})\.? ")
@@ -230,7 +234,8 @@ def artifacts():
     title = next(title for level, title, _, _ in headings(text) if level == 1)
     page = (HERE / "shell.html").read_text(encoding="utf-8")
     page = page.replace("/*__STYLE__*/", (HERE / "style.css").read_text(encoding="utf-8"))
-    page = page.replace("/*__FONT__*/", base64.b64encode(FONT.read_bytes()).decode())
+    for placeholder, path in FONTS.items():
+        page = page.replace(placeholder, base64.b64encode(path.read_bytes()).decode())
     page = page.replace("/*__APP__*/", (HERE / "app.js").read_text(encoding="utf-8"))
     page = page.replace("<!--__TITLE__-->", html.escape(title, quote=False))
     page = page.replace("<!--__CONTENTS__-->", contents(text))

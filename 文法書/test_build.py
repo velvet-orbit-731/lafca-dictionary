@@ -97,6 +97,15 @@ class PageTest(unittest.TestCase):
         self.assertIsNone(re.search(r'(?:src|href)="(?!#|\.\./"|https://)', self.page))
         self.assertIsNone(re.search(r"<(?:script|link|img)[^>]+(?:src|href)=", self.page))
 
+    def test_lafca_font_has_regular_and_bold_faces(self):
+        # 太字のラフカ文字には太字の字形を使う。標準の字形だけを埋め込むと、機械的に太らせた字になる。
+        faces = re.findall(r"@font-face \{[^}]*\}", self.page)
+        self.assertEqual(
+            [re.search(r"font-weight: (\d+);", face).group(1) for face in faces], ["400", "700"]
+        )
+        sources = [re.search(r"base64,([A-Za-z0-9+/=]+)", face).group(1) for face in faces]
+        self.assertEqual(len(set(sources)), 2)
+
     def test_no_markdown_left_in_body(self):
         body = self.page.split('<main id="top" class="book">')[1].split("</main>")[0]
         self.assertNotIn("**", body)

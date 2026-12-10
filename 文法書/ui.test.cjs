@@ -57,6 +57,18 @@ const url = pathToFileURL(path.join(__dirname, '..', 'grammar', 'index.html')).h
     assert.doesNotMatch(await family(wide, '.ex .lf'), /Lafca Geometric/);
     await wide.check('#lafca-script');
     assert.match(await family(wide, '.ex .lf'), /Lafca Geometric/);
+    // 例文は太字のままで、太字の字形を使う。文字の表は標準の太さで出す。
+    const weight = (selector) => wide.locator(selector).first().evaluate((e) => getComputedStyle(e).fontWeight);
+    assert.equal(await weight('.ex .lf'), '700');
+    assert.equal(await weight('.glyph'), '400');
+    await wide.evaluate(() => document.fonts.ready);
+    assert.deepEqual(
+      await wide.evaluate(() => [...document.fonts].map((f) => [f.weight, f.status])),
+      [
+        ['400', 'loaded'],
+        ['700', 'loaded'],
+      ],
+    );
     assert.doesNotMatch(await family(wide, '.ex-j'), /Lafca Geometric/);
     await wide.uncheck('#lafca-script');
     assert.doesNotMatch(await family(wide, '.ex .lf'), /Lafca Geometric/);

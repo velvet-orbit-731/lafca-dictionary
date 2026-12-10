@@ -96,10 +96,17 @@ const LAFCA = /^["']?Lafca Geometric/;
     for (const selector of others) assert.ok(!(await isLafca(selector)), selector);
     // font-family の指定だけでなく、埋め込んだフォントが実際に読み込まれて字形が替わる。
     await page.evaluate(() => document.fonts.ready);
+    // 太字の見出し語には、標準の字形を太らせたものではなく、太字の字形を使う。
     assert.deepEqual(
-      await page.evaluate(() => [...document.fonts].map((f) => [f.family.replace(/["']/g, ''), f.status])),
-      [['Lafca Geometric', 'loaded']],
+      await page.evaluate(() =>
+        [...document.fonts].map((f) => [f.family.replace(/["']/g, ''), f.weight, f.status]),
+      ),
+      [
+        ['Lafca Geometric', '400', 'loaded'],
+        ['Lafca Geometric', '700', 'loaded'],
+      ],
     );
+    assert.equal(await page.locator('.entry h2').first().evaluate((el) => getComputedStyle(el).fontWeight), '700');
     assert.notEqual((await box('.entry h2')).width, latin.head.width);
     // 行と項目の高さは変えない。
     assert.equal((await box('.entry h2')).height, latin.head.height);

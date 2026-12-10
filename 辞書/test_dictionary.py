@@ -796,6 +796,16 @@ class DictionaryTests(unittest.TestCase):
         for name, text in build.artifacts().items():
             self.assertEqual((Path(__file__).parent / name).read_text(), text, name)
 
+    def test_lafca_font_has_regular_and_bold_faces(self):
+        # 太字の見出し語には太字の字形を使う。標準の字形だけを埋め込むと、機械的に太らせた字になる。
+        page = build.artifacts()["ラフカ語辞書.html"]
+        faces = re.findall(r"@font-face \{[^}]*\}", page)
+        self.assertEqual(
+            [re.search(r"font-weight: (\d+);", face).group(1) for face in faces], ["400", "700"]
+        )
+        sources = [re.search(r"base64,([A-Za-z0-9+/=]+)", face).group(1) for face in faces]
+        self.assertEqual(len(set(sources)), 2)
+
     def test_explicit_person_labels_are_idempotent(self):
         for label in ["現在1単数", "現在2単数", "現在3単数", "単数属格"]:
             self.assertEqual(lexicon.label_normalize(label), label)
