@@ -314,7 +314,14 @@ td:last-child {
 /* ラフカ文字表示。フォントに字形のない文字（ハイフンなど）は、もとのフォントで出る。 */
 @font-face {
   font-family: 'Lafca Geometric';
+  font-weight: 400;
   src: url('data:font/woff2;base64,/*__FONT__*/') format('woff2');
+}
+/* 見出し語などの太字には太字の字形を使い、標準の字形を機械的に太らせない。 */
+@font-face {
+  font-family: 'Lafca Geometric';
+  font-weight: 700;
+  src: url('data:font/woff2;base64,/*__FONT_BOLD__*/') format('woff2');
 }
 .lafca-script .entry h2,
 .lafca-script .cell-value,

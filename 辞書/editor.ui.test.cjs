@@ -111,7 +111,8 @@ const out = fs.mkdtempSync(path.join(os.tmpdir(), 'lafca-editor-'));
     await page.reload();
     assert.equal(await page.locator('.entry-edit-controls button').count(), 0);
     await login(page);
-    assert.equal(await page.locator('#stat').textContent(), entryCount + 1 + ' 項目');
+    // 件数は画面と同じく桁区切りを付けて比べる。
+    assert.equal(await page.locator('#stat').textContent(), (entryCount + 1).toLocaleString() + ' 項目');
     assert.equal(await page.locator('.entry h2').textContent(), 'šütest');
     await page.click('#reset');
     await page.selectOption('#pos', '副詞');
@@ -181,7 +182,7 @@ const out = fs.mkdtempSync(path.join(os.tmpdir(), 'lafca-editor-'));
     await login(mobile);
     await mobile.setInputFiles('#import-edits', backupPath);
     await mobile.waitForFunction(
-      (count) => document.getElementById('stat').textContent === count + ' 項目',
+      (count) => document.getElementById('stat').textContent === count.toLocaleString() + ' 項目',
       entryCount + 1,
     );
     await mobile.fill('#query', 'šütest');

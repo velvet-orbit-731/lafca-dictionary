@@ -261,15 +261,22 @@ tbody tr:nth-child(even) td {
 /* ラフカ文字。フォントに字形のない文字（句読点など）は、もとのフォントで出る。 */
 @font-face {
   font-family: 'Lafca Geometric';
+  font-weight: 400;
   src: url('data:font/woff2;base64,/*__FONT__*/') format('woff2');
+}
+/* 太字には太字の字形を使い、標準の字形を機械的に太らせない。 */
+@font-face {
+  font-family: 'Lafca Geometric';
+  font-weight: 700;
+  src: url('data:font/woff2;base64,/*__FONT_BOLD__*/') format('woff2');
 }
 .glyph,
 .lafca-script .lf {
   font-family: 'Lafca Geometric', 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', system-ui, sans-serif;
-  font-weight: 400;
 }
 .glyph {
   font-size: 22px;
+  font-weight: 400;
   line-height: 1;
 }
 .lafca-script .lf {
