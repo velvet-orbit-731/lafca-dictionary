@@ -32,8 +32,8 @@ class DictionaryTests(unittest.TestCase):
         catalog = lexicon.web_source.load()
         public = entry_model.browser_data(self.data)["entries"]
         self.assertEqual(public, catalog["entries"])
-        self.assertEqual(len(public), 1047)
-        self.assertEqual(len({e["id"] for e in public}), 1047)
+        self.assertEqual(len(public), 1147)
+        self.assertEqual(len({e["id"] for e in public}), 1147)
         self.assertNotIn("fissačovin", [e["head"] for e in public])
         self.assertFalse((entry_model.ROOT / "ラフカ語辞書.md").exists())
         self.assertFalse((entry_model.HERE / "edits.json").exists())
@@ -80,7 +80,7 @@ class DictionaryTests(unittest.TestCase):
 
     def test_noun_classes_are_not_umlaut_classes(self):
         classes = Counter(e["class"] for e in self.entries if e["section"] == "名詞")
-        self.assertEqual(classes, {"固定型": 357, "Ⅰ型": 19, "Ⅱ型": 130, "不規則型": 4})
+        self.assertEqual(classes, {"固定型": 396, "Ⅰ型": 19, "Ⅱ型": 137, "不規則型": 5})
         self.assertEqual(self.entry("amalbuh")["class"], "固定型")
         self.assertEqual(self.forms("amalbuh")["単数与格"], "amalbüher")
         self.assertEqual(self.entry("blaclor")["class"], "Ⅱ型")
@@ -272,6 +272,8 @@ class DictionaryTests(unittest.TestCase):
         )
         expected.update(e["head"] for e in self.entries if "人名" in e["tags"])
         expected.update({"pesclota", "šwešäta", "vemp", "Worel"})
+        # 2026-12-10 に登録した基礎語彙のうち、単数のみの名詞。
+        expected.update("gwärs loms luqta pavo tone broč cütiz ciban žak väsple šümom zucek hlohta žif šolžgagüb".split())
         self.assertEqual(
             {e["head"] for e in self.entries if e["numberRestriction"] == "singular"}, expected
         )
@@ -585,15 +587,15 @@ class DictionaryTests(unittest.TestCase):
 
     def test_public_entry_ids_and_relation_targets(self):
         entries = entry_model.browser_data(self.data)["entries"]
-        self.assertEqual(len(entries), 1047)
+        self.assertEqual(len(entries), 1147)
         by_id = {e["id"]: e["head"] for e in entries}
-        self.assertEqual(len(by_id), 1047)
+        self.assertEqual(len(by_id), 1147)
         for entry in entries:
             for relation in entry["relations"]:
                 self.assertEqual(by_id[relation["id"]], relation["head"])
         self.assertIn("banüj", [r["head"] for r in self.entry("banujen")["relations"]])
         titles = Counter(r["title"] for e in entries for r in e["relations"])
-        self.assertEqual(titles, {"派生": 540, "集合名詞": 3, "対応する単数": 3, "類義": 4})
+        self.assertEqual(titles, {"派生": 584, "集合名詞": 3, "対応する単数": 3, "類義": 4})
         # 派生関係は自己参照・重複・片側だけの登録にしない。
         full_by_id = {e["id"]: e for e in entries}
         for entry in entries:
@@ -648,10 +650,10 @@ class DictionaryTests(unittest.TestCase):
         self.assertEqual(
             self.data["counts"],
             {
-                "名詞": 695,
+                "名詞": 742,
                 "代名詞": 2,
-                "動詞": 147,
-                "形容詞": 78,
+                "動詞": 191,
+                "形容詞": 87,
                 "連体詞": 46,
                 "副詞": 13,
                 "前置詞": 23,
@@ -747,7 +749,8 @@ class DictionaryTests(unittest.TestCase):
         self.assertEqual(registered, approved)
         heads = {e["head"] for e in self.entries}
         # vožen は 2026-10-29 に WOLD 300語案で「探す」として登録したので、ニュース案の除外対象から外す。
-        excluded = set("capen cäp žapen šümom šümomen gaguč gagučta šümomcori cwab cwaben šaqad vusned".split())
+        # šümom は 2026-12-10 に基礎語彙の造語案で「力」として登録したので、ニュース案の除外対象から外す。
+        excluded = set("capen cäp žapen šümomen gaguč gagučta šümomcori cwab cwaben šaqad vusned".split())
         self.assertTrue(heads.isdisjoint(excluded))
         for head, expected in {
             "swapräq": {"単数属格": "swaprägen", "複数与格": "swaprägers"},

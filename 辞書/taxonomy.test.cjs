@@ -49,7 +49,7 @@ assert.equal(word('žamra').gender, 'F');
 assert.ok(T.all(word('žamra')).includes('基数'));
 assert.equal(word('cwen').gender, 'N');
 assert.ok(T.all(word('swocvenet')).includes('序数'));
-assert.equal(entries.filter((e) => T.all(e).includes('交替')).length, 73);
+assert.equal(entries.filter((e) => T.all(e).includes('交替')).length, 92);
 assert.ok(entries.filter((e) => e.kind === '接辞').every((e) => !e.tags.includes('接辞')));
 assert.ok(entries.every((e) => !e.tags.includes('語末子音交替')));
 const e = structuredClone(word('mössel')),
