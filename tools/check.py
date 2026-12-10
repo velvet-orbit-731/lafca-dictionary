@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""辞書・生成器の検査をまとめて実行する。公開や外部への保存は行わない。"""
+"""辞書・生成器・文法書の検査をまとめて実行する。公開や外部への保存は行わない。"""
 
 import argparse
 import os
@@ -22,7 +22,7 @@ def is_browser_test(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--build", action="store_true", help="検査の前に両ツールを再生成する")
+    parser.add_argument("--build", action="store_true", help="検査の前に生成物を再生成する")
     parser.add_argument("--ui", action="store_true", help="Playwrightによる画面検査も実行する")
     parser.add_argument(
         "--node",
@@ -32,12 +32,13 @@ def main():
     args = parser.parse_args()
     if not args.node:
         parser.error("Node.jsが必要です。PATH、LAFCA_NODE、または --node で指定してください。")
-    folders = [ROOT / "辞書", ROOT / "語彙生成器"]
+    folders = [ROOT / "辞書", ROOT / "語彙生成器", ROOT / "文法書"]
     if args.build:
         for folder in folders:
             run(folder, sys.executable, "build.py")
     run(ROOT / "tools", sys.executable, "-m", "unittest", "-v")
     run(folders[0], sys.executable, "-m", "unittest", "-v")
+    run(folders[2], sys.executable, "-m", "unittest", "-v")
     for folder in folders:
         run(folder, sys.executable, "build.py", "--check")
         tests = sorted(folder.glob("*.test.*"))

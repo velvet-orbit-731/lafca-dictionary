@@ -1,4 +1,4 @@
-# 生成物（python3 tools/check.py --build で再生成）。公開用は直下の index.html と generator/index.html だけを管理する
+# 生成物（python3 tools/check.py --build で再生成）。公開用は直下の index.html、generator/index.html、grammar/index.html だけを管理する
 辞書/ラフカ語辞書.html
 辞書/data.json
 辞書/収録と未確定事項.md
