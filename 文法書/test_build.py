@@ -81,6 +81,11 @@ class SourceTest(unittest.TestCase):
         for word in ("辞書の見出し", "語形表", "辞書で確認", "構文の型", "ラフカ文字で表示", "用語集"):
             self.assertNotIn(word, TEXT)
 
+    def test_does_not_blur_the_scope_of_rules(self):
+        # 規則の及ぶ範囲は、当てはまるものをすべて挙げるか、条件で述べる。
+        for word in ("など", "といった", "次のような"):
+            self.assertNotIn(word, TEXT)
+
 
 class PageTest(unittest.TestCase):
     @classmethod
