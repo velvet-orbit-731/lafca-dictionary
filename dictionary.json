@@ -65524,7 +65524,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "もし, もしも, 仮に（条件）",
+      "meaning": "もし, もしも, 仮に（条件）\n〜かどうか（間接疑問）",
       "tags": [
         "接続詞"
       ],
@@ -65537,6 +65537,12 @@
           "meaning": "もし, もしも, 仮に（条件）",
           "tags": [
             "条件"
+          ]
+        },
+        {
+          "meaning": "〜かどうか（間接疑問）",
+          "tags": [
+            "補文"
           ]
         }
       ],
@@ -142891,11 +142897,15 @@
       "etymology": "",
       "ald": "ma",
       "relation": "同語根（資料）",
-      "note": "",
+      "note": "現実にありうる条件には直説法、事実に反する仮定には条件法を使う（文法6.2）。知る・尋ねるなどの動詞の後ろでは、「〜かどうか」を表す間接疑問の節を導く（文法6.1）。 2026-12-10、作者の指示で定めた用法を追記。",
       "status": "登録形",
       "stemType": "",
       "stems": {},
-      "usage": []
+      "usage": [
+        "Ma diq, as nö jas ša prüšleš.「雨が降れば、私は市場へ行かない」",
+        "Ma as tanan fissa, as hlendan biret.「もし私に水があれば、それを飲むのに」",
+        "As nö fišas ma bir ša hum trand.「私は彼女が明日来るかどうか知らない」"
+      ]
     },
     "ea11f6dcd5c8ba65": {
       "section": "接続詞・副詞・間投詞",
@@ -149937,7 +149947,7 @@
       "stems": {},
       "usage": [
         "Lafcan Hurad「ラフカ王国」",
-        "Le cwendepenk mosades u Lafcan Huräder.「ラフカ王国には15の州がある」"
+        "Lesi cwendepenk mosades u Lafcan Huräder.「ラフカ王国には15の州がある」"
       ]
     },
     "875617ea21b86a4f": {
