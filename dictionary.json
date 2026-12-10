@@ -3131,7 +3131,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "学ぶ, まなぶ, 学習する, 勉強する",
+      "meaning": "学ぶ, まなぶ, 学習する, 勉強する\n教える, おしえる（žallen ＋与格＋ bannen・使役）",
       "tags": [
         "動詞",
         "a/e交替"
@@ -87833,7 +87833,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "病気, 病, やまい, 疾病",
+      "meaning": "病気, 病, やまい, 疾病\n健康な, 元気な（una risžlo・病気なしで）",
       "tags": [
         "名詞",
         "男性",
@@ -102309,7 +102309,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "上がる, あがる, 昇る",
+      "meaning": "上がる, あがる, 昇る\n持ち上げる, もちあげる（žallen ＋与格＋ solden・使役）",
       "tags": [
         "動詞",
         "o/u交替"
@@ -138566,11 +138566,12 @@
       "etymology": "",
       "ald": "bannen",
       "relation": "同語根（資料）",
-      "note": "",
+      "note": "2026-12-10、作者の指示で構文による語義を第2義として追記。",
       "status": "登録形",
       "stemType": "子音幹",
       "stems": {},
       "usage": [
+        "As žellas ber bannen.「私は彼に教える」（žallen ＋与格＋ bannen）",
         "アオリストは全人称同形。未来は ša ＋現在形、進行は le ＋動名詞、完了は he ＋過去分詞。"
       ]
     },
@@ -144313,11 +144314,13 @@
       "etymology": "Ald. rīsclo",
       "ald": "rīsclo",
       "relation": "同語根（資料）",
-      "note": "Ald. c /ts/ に ž。名詞述語で「病気だ」（Las risžlo.）\n固定の根拠：男性 -o/-e 幹として再編された曲用を継ぐ（音変化再検討案 §6.2）。",
+      "note": "Ald. c /ts/ に ž。名詞述語で「病気だ」（Las risžlo.）\n固定の根拠：男性 -o/-e 幹として再編された曲用を継ぐ（音変化再検討案 §6.2）。 2026-12-10、作者の指示で構文による語義を第2義として追記。",
       "status": "採用済み",
       "stemType": "-o幹",
       "stems": {},
-      "usage": []
+      "usage": [
+        "Bis le una risžlo.「彼は健康だ」（una ＋主格）"
+      ]
     },
     "5d22256879bd82d5": {
       "section": "名詞",
@@ -151773,9 +151776,10 @@
       "etymology": "*sóld-en（東語派固有）",
       "ald": "",
       "relation": "",
-      "note": "東語派固有の不透明な語根。 staqen「登る、よじ登る」とは分ける。 2026-12-10、基礎語彙の造語案（独自語幹・継承・派生）を作者が採用し登録。",
+      "note": "東語派固有の不透明な語根。 staqen「登る、よじ登る」とは分ける。 2026-12-10、基礎語彙の造語案（独自語幹・継承・派生）を作者が採用し登録。 2026-12-10、作者の指示で構文による語義を第2義として追記。",
       "stems": {},
       "usage": [
+        "As žellas šiner solden.「私は石を持ち上げる」（žallen ＋与格＋ solden）",
         "アオリストは全人称同形。未来は ša ＋現在形、進行は le ＋動名詞、完了は he ＋過去分詞。"
       ]
     },
