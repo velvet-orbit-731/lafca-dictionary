@@ -3131,7 +3131,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "学ぶ, まなぶ, 学習する, 勉強する\n（žallen ＋与格＋ bannen の形で）教える, おしえる",
+      "meaning": "学ぶ, まなぶ, 学習する, 勉強する\n(žallen Per bannen) Pに教える, おしえる",
       "tags": [
         "動詞",
         "a/e交替"
@@ -11349,7 +11349,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "singular",
-      "meaning": "悲しみ, 哀しみ, かなしみ, 悲哀\n（časčrä le u ＋与格 の形で）悲しい, かなしい",
+      "meaning": "悲しみ, 哀しみ, かなしみ, 悲哀\n(časčrä le u Per) Pは悲しい, かなしい",
       "tags": [
         "名詞",
         "女性",
@@ -18654,7 +18654,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "感じる, かんじる, 感覚を覚える, 気持ちを覚える\n（criqad の形で）感覚, 感じ",
+      "meaning": "感じる, かんじる, 感覚を覚える, 気持ちを覚える\n(criqad) 感覚, 感じ",
       "tags": [
         "動詞",
         "e/i交替"
@@ -25352,7 +25352,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "singular",
-      "meaning": "今日, きょう, こんにち, 本日\n（enžar distžih の形で）今後, これから",
+      "meaning": "今日, きょう, こんにち, 本日\n(enžar distžih) 今後, これから",
       "tags": [
         "名詞",
         "男性",
@@ -32485,7 +32485,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "話す, はなす, 語る\n（fen mut ＋主格 の形で）協議する, 話し合う",
+      "meaning": "話す, はなす, 語る\n(fen mut P) Pと協議する, 話し合う",
       "tags": [
         "動詞",
         "母音幹"
@@ -41101,7 +41101,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "時間（60分）, 一時間, 1時間\n（Vil gin le? の形で）何時",
+      "meaning": "時間（60分）, 一時間, 1時間\n(Vil gin le?) 何時",
       "tags": [
         "名詞",
         "男性",
@@ -43904,7 +43904,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "起こる, おこる, 起きる, 生じる, 発生する\n（gwelad の形で）出来事",
+      "meaning": "起こる, おこる, 起きる, 生じる, 発生する\n(gwelad) 出来事",
       "tags": [
         "動詞",
         "a/e交替"
@@ -45354,7 +45354,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "競技者, 選手\n（vempen hämpel の形で）陸上選手",
+      "meaning": "競技者, 選手\n(vempen hämpel) 陸上選手",
       "tags": [
         "名詞",
         "男性",
@@ -46282,7 +46282,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "勝つ, かつ, 勝利する\n打ち負かす, 負かす\n（le / lit ＋ diheršet の形で）負ける, まける",
+      "meaning": "勝つ, かつ, 勝利する\n打ち負かす, 負かす\n(le diheršet) 負ける, まける",
       "tags": [
         "動詞",
         "a/e交替"
@@ -49015,7 +49015,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "乾いた, 乾燥した, 乾いている\n（mešä le hloh の形で）喉が渇いた",
+      "meaning": "乾いた, 乾燥した, 乾いている\n(Pen mešä le hloh) Pは喉が渇いた",
       "tags": [
         "形容詞",
         "子音幹",
@@ -52818,7 +52818,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "同じ, おなじ, 同一の\n（hümizu mut ＋主格 の形で）〜のように, 〜と同じように",
+      "meaning": "同じ, おなじ, 同一の\n(hümizu mut P) Pのように, Pと同じように",
       "tags": [
         "形容詞",
         "子音幹",
@@ -56233,7 +56233,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "行く, いく, ゆく, 向かう\n（jen uč ＋奪格 の形で）出る, でる\n（jen nä ＋主格 の形で）入る, はいる",
+      "meaning": "行く, いく, ゆく, 向かう\n(jen uč Pu) Pから出る, でる\n(jen nä P) Pに入る, はいる",
       "tags": [
         "動詞",
         "母音幹",
@@ -57223,7 +57223,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "良い, よい, いい, 善い\n（Jod žih! の形で）こんにちは\n（Jod füsžli! の形で）おはよう\n（Joda sičwa! の形で）こんばんは\n（Jod snett! の形で）おやすみ\n（Jöd fäq! の形で）さようなら\n（Jöd humad! の形で）ようこそ\n（Jod las. の形で）元気です",
+      "meaning": "良い, よい, いい, 善い\n(Jod žih!) こんにちは\n(Jod füsžli!) おはよう\n(Joda sičwa!) こんばんは\n(Jod snett!) おやすみ\n(Jöd fäq!) さようなら\n(Jöd humad!) ようこそ\n(Jod las.) 元気です",
       "tags": [
         "形容詞",
         "子音幹",
@@ -57771,7 +57771,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "〜に逆らって, 〜に抗して, 〜に反して\n（žallen jon ＋主格 の形で）〜に違反する",
+      "meaning": "〜に逆らって, 〜に抗して, 〜に反して\n(žallen jon P) Pに違反する",
       "tags": [
         "前置詞"
       ],
@@ -65574,7 +65574,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "危険, 危なさ, リスク\n（Mäcviq! の形で）危ない",
+      "meaning": "危険, 危なさ, リスク\n(Mäcviq!) 危ない",
       "tags": [
         "名詞",
         "男性",
@@ -68195,7 +68195,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "〜しなければならない, 〜する必要がある（義務）\n（nö mos ＋不定形 の形で）〜しなくてよい\n（mos nö ＋不定形 の形で）〜してはならない",
+      "meaning": "〜しなければならない, 〜する必要がある（義務）\n(nö mos) 〜しなくてよい\n(mos nö) 〜してはならない",
       "tags": [
         "小辞"
       ],
@@ -71711,7 +71711,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "厳格な（規則・基準・その適用について）\n（žallen ＋与格＋ len nesar の形で）厳格化する",
+      "meaning": "厳格な（規則・基準・その適用について）\n(žallen Per len nesar) Pを厳格化する",
       "tags": [
         "形容詞",
         "子音幹",
@@ -72568,7 +72568,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "公認の競技成績, 競技記録\n（ucjöd nirm の形で）最高記録\n（šwaten ucjöd nirm の形で）世界記録",
+      "meaning": "公認の競技成績, 競技記録\n(ucjöd nirm) 最高記録\n(šwaten ucjöd nirm) 世界記録",
       "tags": [
         "名詞",
         "中性",
@@ -74896,7 +74896,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "ニュース, 報道上の知らせ\n（hämpen ör の形で）スポーツニュース",
+      "meaning": "ニュース, 報道上の知らせ\n(hämpen ör) スポーツニュース",
       "tags": [
         "名詞",
         "中性",
@@ -76494,7 +76494,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "婿, むこ, 娘の夫\n（pald de sorna の形で）子の配偶者",
+      "meaning": "婿, むこ, 娘の夫\n(pald de sorna) 子の配偶者",
       "tags": [
         "名詞",
         "男性",
@@ -84545,7 +84545,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "値段, 価格, 値, ねだん\n価値, 値打ち\n（ross preq の形で）値段が高い\n（hlen preq の形で）値段が安い, 安い",
+      "meaning": "値段, 価格, 値, ねだん\n価値, 値打ち\n(ross preq) 値段が高い\n(hlen preq) 値段が安い, 安い",
       "tags": [
         "名詞",
         "男性",
@@ -87833,7 +87833,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "病気, 病, やまい, 疾病\n（una risžlo の形で）健康な, 元気な\n（len ＋ risžlo の形で）病気だ, 病気である",
+      "meaning": "病気, 病, やまい, 疾病\n(una risžlo) 健康な, 元気な\n(len risžlo) 病気だ, 病気である",
       "tags": [
         "名詞",
         "男性",
@@ -88769,7 +88769,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "大きい, 大きな, おおきい, でかい\n（rossu ＋形容詞 の形で）とても, 非常に",
+      "meaning": "大きい, 大きな, おおきい, でかい\n(rossu) とても, 非常に",
       "tags": [
         "形容詞",
         "子音幹",
@@ -90061,7 +90061,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "時, とき, 時間\n（firint buq sah の形で）長い間, 長いあいだ\n（firint huž sah の形で）短い間, 短いあいだ\n（sahu の形で）かつて, 昔",
+      "meaning": "時, とき, 時間\n(firint buq sah) 長い間, 長いあいだ\n(firint huž sah) 短い間, 短いあいだ\n(sahu) かつて, 昔",
       "tags": [
         "名詞",
         "男性",
@@ -102309,7 +102309,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "上がる, あがる, 昇る\n（žallen ＋与格＋ solden の形で）持ち上げる, もちあげる",
+      "meaning": "上がる, あがる, 昇る\n(žallen Per solden) Pを持ち上げる, もちあげる",
       "tags": [
         "動詞",
         "o/u交替"
@@ -105384,7 +105384,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "singular",
-      "meaning": "急ぎ, 大急ぎ, 急ぐこと\n（Sprogäd! の形で）急げ",
+      "meaning": "急ぎ, 大急ぎ, 急ぐこと\n(Sprogäd!) 急げ",
       "tags": [
         "名詞",
         "男性",
@@ -107173,7 +107173,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "〜してよい, 〜してもよい, 〜してもいい（許可）\n（nö sud ＋不定形 の形で）〜してはならない\n（sud nö ＋不定形 の形で）〜しなくてよい",
+      "meaning": "〜してよい, 〜してもよい, 〜してもいい（許可）\n(nö sud) 〜してはならない\n(sud nö) 〜しなくてよい",
       "tags": [
         "小辞"
       ],
@@ -112211,7 +112211,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "〜しよう, 〜するとよい, 〜することを勧める（勧奨）\n（tal ＋命令形 の形で）〜してください",
+      "meaning": "〜しよう, 〜するとよい, 〜することを勧める（勧奨）\n(tal ＋命令形) 〜してください",
       "tags": [
         "小辞"
       ],
@@ -114280,7 +114280,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "言う, いう, 言葉にする, 述べる\n（tengen ar mančar の形で）発表する",
+      "meaning": "言う, いう, 言葉にする, 述べる\n(tengen ar mančar) 発表する",
       "tags": [
         "動詞",
         "e/i交替"
@@ -115206,7 +115206,7 @@
       "kind": "単語",
       "numeralType": "基数",
       "numberRestriction": "",
-      "meaning": "ゼロ, 零, 0, れい, ぜろ\n（till ＋単数名詞 の形で）ひとつもない, 一つも〜ない",
+      "meaning": "ゼロ, 零, 0, れい, ぜろ\n(till P) Pがひとつもない, 一つもない",
       "tags": [
         "連体詞"
       ],
@@ -118013,7 +118013,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "明日, あした, あす, みょうにち\n（Vek trand! の形で）また明日",
+      "meaning": "明日, あした, あす, みょうにち\n(Vek trand!) また明日",
       "tags": [
         "副詞"
       ],
@@ -128578,7 +128578,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "動く, うごく\n（žallen ＋与格＋ žalcosen の形で）動かす, うごかす",
+      "meaning": "動く, うごく\n(žallen Per žalcosen) Pを動かす, うごかす",
       "tags": [
         "動詞",
         "o/u交替"
@@ -129435,7 +129435,7 @@
       "kind": "単語",
       "numeralType": "",
       "numberRestriction": "",
-      "meaning": "考える, かんがえる, 思考する, 思案する\n（frečop žangen の形で）見直す, 再検討する",
+      "meaning": "考える, かんがえる, 思考する, 思案する\n(frečop žangen) 見直す, 再検討する",
       "tags": [
         "動詞",
         "a/e交替"
