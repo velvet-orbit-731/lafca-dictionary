@@ -311,6 +311,35 @@ td:last-child {
   color: var(--accent);
   text-decoration: underline;
 }
+/* ラフカ文字表示。フォントに字形のない文字（ハイフンなど）は等幅フォントで出る。
+   字形が小ぶり（xハイト0.45em）なので、このフォントだけ少し大きくする。 */
+@font-face {
+  font-family: 'Lafca Roman';
+  src: url('data:font/woff2;base64,/*__FONT__*/') format('woff2');
+  size-adjust: 115%;
+}
+.lafca-script .entry h2,
+.lafca-script .cell-value,
+.lafca-script .relation {
+  font-family: 'Lafca Roman', 'SF Mono', Consolas, monospace;
+}
+/* 表の行の高さをラテン文字表示とそろえる。 */
+.lafca-script .cell-value {
+  line-height: 1;
+}
+.script-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  font-size: 13px;
+  color: #3d4652;
+  cursor: pointer;
+}
+.script-toggle input {
+  margin: 0;
+  accent-color: var(--accent);
+}
 .empty {
   padding: 10px 14px;
   border: 1px solid var(--line);

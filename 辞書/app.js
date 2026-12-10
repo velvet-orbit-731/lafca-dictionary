@@ -409,5 +409,21 @@ window.addEventListener('hashchange', () => {
   page = 0;
   render();
 });
+// ラフカ文字表示の切り替え。検索条件ではないので検索フォームの外に置き、リセットでも保つ。
+const SCRIPT_KEY = 'lafca-dictionary:script:v1';
+const scriptToggle = $('lafca-script');
+const applyScript = () => document.body.classList.toggle('lafca-script', scriptToggle.checked);
+try {
+  scriptToggle.checked = localStorage.getItem(SCRIPT_KEY) === 'lafca';
+} catch {}
+applyScript();
+scriptToggle.addEventListener('change', () => {
+  applyScript();
+  // 保存できない環境でも表示は切り替える。既定のラテン文字では何も保存しない。
+  try {
+    if (scriptToggle.checked) localStorage.setItem(SCRIPT_KEY, 'lafca');
+    else localStorage.removeItem(SCRIPT_KEY);
+  } catch {}
+});
 syncFilters();
 render();

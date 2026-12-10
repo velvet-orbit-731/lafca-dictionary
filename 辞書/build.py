@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """語彙データと静的資材をまとめ、辞書データ・単体HTMLを生成する。"""
 import argparse
+import base64
 from collections import Counter
 import json
 from entry_model import DICT, GRAMMAR, HERE, browser_data
@@ -17,6 +18,7 @@ SCRIPT_FILES = [
     "github-save.js",
     "editor.js",
 ]
+FONT_FILE = "LafcaRoman-Regular.woff2"
 
 
 def artifacts(edits=None, catalog=None):
@@ -29,6 +31,8 @@ def artifacts(edits=None, catalog=None):
     html = (
         (HERE / "shell.html").read_text().replace("/*__STYLE__*/", (HERE / "style.css").read_text())
     )
+    # ラフカ文字のフォントも data URI でHTMLに埋め込む。
+    html = html.replace("/*__FONT__*/", base64.b64encode((HERE / FONT_FILE).read_bytes()).decode())
     html = html.replace("/*__DATA__*/", "const DATA = " + encoded + ";")
     html = html.replace(
         "/*__APP__*/",
