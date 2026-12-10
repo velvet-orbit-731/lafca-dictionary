@@ -52,7 +52,7 @@ class SourceTest(unittest.TestCase):
         last = {}
         for number in numbers:
             parent, _, own = number.rpartition(".")
-            expected = last.get(parent, -1 if parent == "" else 0) + 1
+            expected = last.get(parent, 0) + 1
             self.assertEqual(int(own), expected, number)
             last[parent] = int(own)
 
@@ -75,6 +75,11 @@ class SourceTest(unittest.TestCase):
         for word in ("アルディア語", "祖語", "再建形"):
             self.assertNotIn(word, TEXT)
         self.assertIsNone(re.search(r"(?<!\*)\*[a-zäöüšžč]", TEXT))
+
+    def test_does_not_explain_the_dictionary(self):
+        # 辞書やページの見方・使い方は文法ではないので載せない。
+        for word in ("辞書の見出し", "語形表", "辞書で確認", "構文の型", "ラフカ文字で表示", "用語集"):
+            self.assertNotIn(word, TEXT)
 
 
 class PageTest(unittest.TestCase):
