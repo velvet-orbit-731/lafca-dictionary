@@ -311,20 +311,23 @@ td:last-child {
   color: var(--accent);
   text-decoration: underline;
 }
-/* ラフカ文字表示。フォントに字形のない文字（ハイフンなど）は等幅フォントで出る。
-   字形が小ぶり（xハイト0.45em）なので、このフォントだけ少し大きくする。 */
+/* ラフカ文字表示。フォントに字形のない文字（ハイフンなど）は、もとのフォントで出る。 */
 @font-face {
-  font-family: 'Lafca Roman';
+  font-family: 'Lafca Geometric';
   src: url('data:font/woff2;base64,/*__FONT__*/') format('woff2');
-  size-adjust: 115%;
 }
 .lafca-script .entry h2,
 .lafca-script .cell-value,
 .lafca-script .relation {
-  font-family: 'Lafca Roman', 'SF Mono', Consolas, monospace;
+  font-family: 'Lafca Geometric', 'SF Mono', Consolas, monospace;
 }
-/* 表の行の高さをラテン文字表示とそろえる。 */
-.lafca-script .cell-value {
+/* 語義の中のラフカ語。日本語と同じ行に並ぶので、代わりのフォントは本文と同じにする。 */
+.lafca-script .sense-meaning .lafca {
+  font-family: 'Lafca Geometric', 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', system-ui, sans-serif;
+}
+/* 行の高さをラテン文字表示とそろえる。 */
+.lafca-script .cell-value,
+.lafca-script .sense-meaning .lafca {
   line-height: 1;
 }
 .script-toggle {

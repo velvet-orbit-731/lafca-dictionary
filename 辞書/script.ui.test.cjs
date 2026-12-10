@@ -9,6 +9,10 @@ const url = pathToFileURL(path.join(__dirname, 'ラフカ語辞書.html')).href;
 // 語形表・関連語・祖語型がそろった項目で、対象と対象外の両方を確かめる。
 const entry = data.entries.find((e) => e.tables.length && e.relations.length && e.protoForms.length);
 const adjective = data.entries.find((e) => e.pos === '形容詞' && e.tables.length >= 3);
+// 語義に構文（行頭の半角括弧）がある項目。
+const solden = data.entries.find((e) => e.head === 'solden');
+const construct = solden.meaning.split('\n').find((line) => line.startsWith('('));
+const LAFCA = /^["']?Lafca Geometric/;
 (async () => {
   const browser = await chromium.launch({
     headless: true,
@@ -36,7 +40,7 @@ const adjective = data.entries.find((e) => e.pos === '形容詞' && e.tables.len
     });
     const family = (selector) =>
       page.locator(selector).first().evaluate((el) => getComputedStyle(el).fontFamily);
-    const isLafca = async (selector) => /^["']?Lafca Roman/.test(await family(selector));
+    const isLafca = async (selector) => LAFCA.test(await family(selector));
     const enabled = () => page.evaluate(() => document.body.classList.contains('lafca-script'));
     const stored = () => page.evaluate((key) => localStorage.getItem(key), KEY);
     const box = (selector) =>
@@ -78,7 +82,7 @@ const adjective = data.entries.find((e) => e.pos === '形容詞' && e.tables.len
     await page.evaluate(() => document.fonts.ready);
     assert.deepEqual(
       await page.evaluate(() => [...document.fonts].map((f) => [f.family.replace(/["']/g, ''), f.status])),
-      [['Lafca Roman', 'loaded']],
+      [['Lafca Geometric', 'loaded']],
     );
     assert.notEqual((await box('.entry h2')).width, latin.head.width);
     // 行と項目の高さは変えない。
@@ -93,6 +97,35 @@ const adjective = data.entries.find((e) => e.pos === '形容詞' && e.tables.len
     for (const selector of targets) assert.ok(!(await isLafca(selector)), selector);
     assert.deepEqual(await box('.entry h2'), latin.head);
     assert.equal(await page.evaluate(() => localStorage.length), 0);
+
+    // 語義の構文では、ラフカ語の部分だけがラフカ文字になる。日本語と括弧はそのままで、文字列も変わらない。
+    await open(solden);
+    const sense = page.locator('.sense-meaning', {
+      hasText: 'žallen',
+    });
+    const parts = sense.locator('.lafca');
+    const partFamilies = () =>
+      parts.evaluateAll((els) => els.map((el) => getComputedStyle(el).fontFamily));
+    const senseFamily = () => sense.evaluate((el) => getComputedStyle(el).fontFamily);
+    assert.equal(await sense.textContent(), construct);
+    assert.deepEqual(await parts.allTextContents(), ['žallen', 'Per', 'solden', 'P']);
+    assert.ok((await partFamilies()).every((name) => !LAFCA.test(name)));
+    const latinSense = await senseFamily(),
+      latinCard = await box('.entry'),
+      latinText = await page.locator('.entry').textContent();
+    await toggle.check();
+    assert.ok((await partFamilies()).every((name) => LAFCA.test(name)));
+    assert.equal(await senseFamily(), latinSense);
+    assert.equal(await sense.textContent(), construct);
+    assert.equal(await page.locator('.entry').textContent(), latinText);
+    // 祖語型はラフカ文字にしない。
+    assert.ok((await page.locator('.etym').textContent()).includes('*'));
+    assert.equal(await page.locator('.etym .lafca').count(), 0);
+    assert.ok(!(await isLafca('.etym')));
+    assert.deepEqual(await box('.entry'), latinCard);
+    await toggle.uncheck();
+    assert.ok((await partFamilies()).every((name) => !LAFCA.test(name)));
+    await open(entry);
 
     // 再読み込み・リセット・関連語への移動でも状態を保つ。検索条件と詳細表示は変えない。
     await toggle.check();
@@ -126,6 +159,12 @@ const adjective = data.entries.find((e) => e.pos === '形容詞' && e.tables.len
       await open(adjective);
       assert.ok(await isLafca('.cell-value'));
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), width);
+      assert.ok(
+        await page.evaluate(() =>
+          [...document.querySelectorAll('.table-wrap')].every((w) => w.scrollWidth <= w.clientWidth),
+        ),
+        width,
+      );
     }
     await toggle.uncheck();
     assert.equal(await page.evaluate(() => localStorage.length), 0);

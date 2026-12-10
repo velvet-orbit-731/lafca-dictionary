@@ -9,11 +9,13 @@ const Search = globalThis.LafcaSearch;
 const { normalize, meaningSenses, formatMeaning, kindMatches } = Search;
 const makeIndex = () => Search.createIndex(DATA.entries);
 let index = makeIndex(),
-  order = index;
+  order = index,
+  words = Search.scriptWords(index);
 
 function refreshIndex() {
   index = makeIndex();
   order = index;
+  words = Search.scriptWords(index);
   $('stat').textContent = DATA.entries.length.toLocaleString() + ' 項目';
   syncFilters();
   render();
@@ -219,7 +221,11 @@ function meaningView(e) {
   const list = node(multi ? 'ol' : 'p', undefined, multi ? 'meaning senses' : 'meaning');
   senses.forEach((s) => {
     const row = multi ? node('li') : list;
-    row.append(node('span', s.meaning, 'sense-meaning'));
+    // ラフカ語の部分だけを span で包む。文字列は変えず、字形の切り替えは CSS に任せる。
+    const meaning = node('span', undefined, 'sense-meaning');
+    for (const part of Search.scriptParts(s.meaning, words))
+      meaning.append(part.lafca ? node('span', part.text, 'lafca') : part.text);
+    row.append(meaning);
     if (s.tags.length) {
       const tags = node('span', undefined, 'sense-tags');
       s.tags.forEach((t) => tags.append(tagButton(t)));

@@ -106,6 +106,56 @@
       .map((item) => item.entry);
   }
 
+  // ラフカ文字表示用。見出し語と登録済みの語形を語ごとに集める（慣用句は空白で分ける）。
+  const scriptWords = (index) =>
+    new Set(
+      index
+        .flatMap(({ search }) => [...search.head, ...search.forms])
+        .flatMap((value) => value.split(/\s+/)),
+    );
+  const JAPANESE = /^[\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Han}]/u;
+  // URL・祖語形（*）・No.・アルディア語（Ald. から日本語か括弧まで）は読み飛ばす。
+  // 最後の選択肢だけが語の候補で、ラテン文字が続くかぎり1語として取る（数字・斜線・語中のピリオドも含める）。
+  const SCRIPT_TOKEN =
+    /https?:\/\/\S+|\*\S+|No\.|Ald\.[^\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Han}（）()]*|([\p{sc=Latin}\p{M}\d/-]+(?:\.[\p{sc=Latin}\p{M}\d/-]+)*)([.!?,]*)/gu;
+  const SCRIPT_WORD = /^-?[\p{sc=Latin}\p{M}]+(?:-[\p{sc=Latin}\p{M}]+)*-?$/u;
+
+  // 語義の1行を、ラフカ語の部分（lafca: true）とそれ以外に分ける。つなげば元の文字列に戻る。
+  // 行頭の半角括弧の構文では、ラテン文字の語と直後の句読点をすべてラフカ語とみなす。
+  // それ以外では、words にある語と、構文に出た項の記号（P・B・M・F・V）が日本語の直前に単独であるものだけ。
+  function scriptParts(meaning, words) {
+    const parts = [];
+    const push = (text, lafca) => text && parts.push({ text, lafca });
+    const construct = (meaning.match(/^\([^()]*\)/) || [''])[0];
+    const symbols = new Set(
+      (construct.match(/[\p{sc=Latin}\p{M}]+/gu) || [])
+        .map((word) => word[0])
+        .filter((letter) => 'PBMFV'.includes(letter)),
+    );
+    let last = 0;
+    for (const match of meaning.matchAll(SCRIPT_TOKEN)) {
+      const [, word, marks] = match;
+      if (!word || !SCRIPT_WORD.test(word)) continue;
+      // 略語（2文字以上がすべて大文字）はラテン文字のまま。
+      const plain = word.normalize('NFC');
+      if (plain.length > 1 && plain === plain.toUpperCase()) continue;
+      const inConstruct = match.index < construct.length;
+      const end = match.index + word.length;
+      if (
+        !inConstruct &&
+        !words.has(normalize(word)) &&
+        !(symbols.has(word) && JAPANESE.test(meaning.slice(end)))
+      )
+        continue;
+      const stop = inConstruct ? end + marks.length : end;
+      push(meaning.slice(last, match.index), false);
+      push(meaning.slice(match.index, stop), true);
+      last = stop;
+    }
+    push(meaning.slice(last), false);
+    return parts;
+  }
+
   const api = {
     normalize,
     meaningSenses,
@@ -113,6 +163,8 @@
     kindMatches,
     createIndex,
     select,
+    scriptWords,
+    scriptParts,
   };
   if (typeof module !== 'undefined') module.exports = api;
   else root.LafcaSearch = api;

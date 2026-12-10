@@ -18,7 +18,7 @@ SCRIPT_FILES = [
     "github-save.js",
     "editor.js",
 ]
-FONT_FILE = "LafcaRoman-Regular.woff2"
+FONT_FILE = "LafcaGeometric-Regular.woff2"
 
 
 def artifacts(edits=None, catalog=None):
