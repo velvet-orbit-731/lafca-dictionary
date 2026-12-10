@@ -53,6 +53,22 @@ const LAFCA = /^["']?Lafca Geometric/;
       });
     const open = async (e) => {
       await page.goto(url + '#word=' + e.id);
+      // 切り替えは、スクロールしても付いてくる検索パネルの中にある。検索フォームのリセットには含まれない。
+      assert.equal(
+        await toggle.evaluate((el) => Boolean(el.closest('.searchbar .panel')) && el.form?.id !== 'search-form'),
+        true,
+      );
+      // 検索パネルが追従する幅（狭い画面では追従しない設計）では、いちばん下までスクロールしても見えている。
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      assert.equal(
+        await toggle.evaluate((el) => {
+          if (getComputedStyle(el.closest('.searchbar')).position !== 'sticky') return true;
+          const r = el.getBoundingClientRect();
+          return r.top >= 0 && r.bottom <= innerHeight;
+        }),
+        true,
+      );
+      await page.evaluate(() => window.scrollTo(0, 0));
       await page.locator('#entry-' + e.id).waitFor();
     };
     const targets = ['.entry h2', '.cell-value', '.relation'];

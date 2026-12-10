@@ -32,6 +32,7 @@
       </div>
       <div class="opts">
         <label><input id="useinfl" type="checkbox" checked>変化形も探す</label>
+        <label class="script-toggle"><input id="lafca-script" type="checkbox" form="display-form" autocomplete="off">ラフカ文字で表示</label>
       </div>
       <div class="opts filters">
         <label>項目 <select id="kind"><option value="">すべて</option><option>単語</option><option>接辞</option><option>接頭辞</option><option>接尾辞</option><option>慣用句</option></select></label>
@@ -42,8 +43,8 @@
         <label>タグ <select id="tag-filter"><option value="">指定なし</option></select></label>
         <button type="button" id="reset">リセット</button>
       </div>
-    </form></div>
-    <div class="result-bar"><p id="count" role="status" aria-live="polite"></p><button id="shuffle" type="button">シャッフル</button><span id="active-tag"></span><button id="clear-tag" hidden>タグ解除</button><label class="script-toggle"><input id="lafca-script" type="checkbox" autocomplete="off">ラフカ文字で表示</label></div>
+    </form><form id="display-form" hidden></form></div>
+    <div class="result-bar"><p id="count" role="status" aria-live="polite"></p><button id="shuffle" type="button">シャッフル</button><span id="active-tag"></span><button id="clear-tag" hidden>タグ解除</button></div>
     <nav id="pager-top" class="pager" aria-label="検索結果のページ（上）"></nav>
     <div id="results"></div>
     <nav id="pager-bottom" class="pager" aria-label="検索結果のページ（下）"></nav>

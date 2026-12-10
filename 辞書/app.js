@@ -369,6 +369,8 @@ function changed() {
 }
 $('query').addEventListener('input', changed);
 $('search-form').addEventListener('change', (e) => {
+  // 表示の切り替えは検索条件ではないので、検索をやり直さない。
+  if (e.target.id === 'lafca-script') return;
   if (['pos', 'kind'].includes(e.target.id)) {
     $('gender').value = '';
     $('class').value = '';
@@ -415,7 +417,8 @@ window.addEventListener('hashchange', () => {
   page = 0;
   render();
 });
-// ラフカ文字表示の切り替え。検索条件ではないので検索フォームの外に置き、リセットでも保つ。
+// ラフカ文字表示の切り替え。スクロールしても見える検索パネルの中に置く。
+// 検索条件ではないので、form 属性で検索フォームから切り離し、リセットでも保つ。
 const SCRIPT_KEY = 'lafca-dictionary:script:v1';
 const scriptToggle = $('lafca-script');
 const applyScript = () => document.body.classList.toggle('lafca-script', scriptToggle.checked);
