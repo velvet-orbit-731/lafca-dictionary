@@ -317,16 +317,14 @@ td:last-child {
   font-weight: 400;
   src: url('data:font/woff2;base64,/*__FONT__*/') format('woff2');
 }
-/* 見出し語などの太字には太字の字形を使い、標準の字形を機械的に太らせない。 */
-@font-face {
-  font-family: 'Lafca Geometric';
-  font-weight: 700;
-  src: url('data:font/woff2;base64,/*__FONT_BOLD__*/') format('woff2');
-}
 .lafca-script .entry h2,
 .lafca-script .cell-value,
 .lafca-script .relation {
   font-family: 'Lafca Geometric', 'SF Mono', Consolas, monospace;
+}
+/* ラフカ文字の見出し語は太字にしない。標準の字形を機械的に太らせることもしない。 */
+.lafca-script .entry h2 {
+  font-weight: 400;
 }
 /* 語義の中のラフカ語。日本語と同じ行に並ぶので、代わりのフォントは本文と同じにする。 */
 .lafca-script .sense-meaning .lafca {
