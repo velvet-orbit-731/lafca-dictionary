@@ -102,6 +102,11 @@ class PageTest(unittest.TestCase):
         self.assertIsNone(re.search(r'(?:src|href)="(?!#|\.\./"|https://)', self.page))
         self.assertIsNone(re.search(r"<(?:script|link|img)[^>]+(?:src|href)=", self.page))
 
+    def test_page_does_not_link_to_the_source(self):
+        # 原稿のMarkdownやリポジトリへのリンクを、ページに置かない。
+        for word in ("Markdown版", "github.com", ".md\""):
+            self.assertNotIn(word, self.page)
+
     def test_lafca_font_has_regular_and_bold_faces(self):
         # 太字のラフカ文字には太字の字形を使う。標準の字形だけを埋め込むと、機械的に太らせた字になる。
         faces = re.findall(r"@font-face \{[^}]*\}", self.page)
