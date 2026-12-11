@@ -81,6 +81,18 @@ class SourceTest(unittest.TestCase):
         for word in ("辞書の見出し", "語形表", "辞書で確認", "構文の型", "ラフカ文字で表示", "用語集"):
             self.assertNotIn(word, TEXT)
 
+    def test_letter_table_lists_both_cases(self):
+        # 文字の表には大文字と小文字を載せる。k だけは小文字しかない。
+        table = TEXT.split(build.LETTER_TABLE, 1)[1].split("\n\n", 2)[1]
+        letters = [build.cells(line)[0] for line in table.splitlines()[2:]]
+        self.assertEqual(len(letters), 30)
+        for letter in letters:
+            if letter == "k":
+                continue
+            upper, lower = letter.split(" ")
+            self.assertEqual(upper, lower.upper())
+            self.assertNotEqual(upper, lower)
+
     def test_does_not_blur_the_scope_of_rules(self):
         # 規則の及ぶ範囲は、当てはまるものをすべて挙げるか、条件で述べる。
         for word in ("など", "といった", "次のような"):
