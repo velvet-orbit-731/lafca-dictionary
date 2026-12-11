@@ -18,11 +18,8 @@ SCRIPT_FILES = [
     "github-save.js",
     "editor.js",
 ]
-# ラフカ文字のフォント。太字には太字の字形を使う。
-FONT_FILES = {
-    "/*__FONT__*/": "LafcaGeometric-Regular.woff2",
-    "/*__FONT_BOLD__*/": "LafcaGeometric-Bold.woff2",
-}
+# ラフカ文字のフォント。辞書では太字を使わないので、標準の字形だけを埋め込む。
+FONT_FILE = "LafcaGeometric-Regular.woff2"
 
 
 def artifacts(edits=None, catalog=None):
@@ -36,8 +33,7 @@ def artifacts(edits=None, catalog=None):
         (HERE / "shell.html").read_text().replace("/*__STYLE__*/", (HERE / "style.css").read_text())
     )
     # ラフカ文字のフォントも data URI でHTMLに埋め込む。
-    for placeholder, name in FONT_FILES.items():
-        html = html.replace(placeholder, base64.b64encode((HERE / name).read_bytes()).decode())
+    html = html.replace("/*__FONT__*/", base64.b64encode((HERE / FONT_FILE).read_bytes()).decode())
     html = html.replace("/*__DATA__*/", "const DATA = " + encoded + ";")
     html = html.replace(
         "/*__APP__*/",

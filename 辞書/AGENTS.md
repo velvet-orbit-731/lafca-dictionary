@@ -7,7 +7,7 @@
 - `lexicon.py` はウェブ正本の検証・読み込み、`entry_model.py` は表示用データ、`build.py` は生成物を担当する。再生成で保存済みの語形を計算し直したり、関連語を別表から復活させない。
 - 既存の項目ID・語形・所有者の編集を保持する。このフォルダーの HTML・`data.json`・収録一覧はGit管理外の確認用生成物。公開する `../index.html`・`../version.json` は `export_pages.py` で直下の `dictionary.json` から更新する。
 - 変更後は `python3 -m unittest -v` と `python3 build.py --check`。画面を変更した場合は `ui.test.cjs` と `editor.ui.test.cjs`、編集・保存処理を変更した場合は `node editor.test.cjs` でも確認する。
-- ラフカ文字のフォントは Lafca Geometric の標準（`LafcaGeometric-Regular.woff2`）と太字（`LafcaGeometric-Bold.woff2`）を埋め込む。太字の箇所は太字の字形で表示し、標準の字形を機械的に太らせない。
+- ラフカ文字のフォントは Lafca Geometric の標準（`LafcaGeometric-Regular.woff2`）を埋め込む。ラフカ文字で表示する箇所は、見出し語も含めて太字にしない。標準の字形を機械的に太らせない。太字（`LafcaGeometric-Bold.woff2`）は文法書のページが使うので、このフォルダーに置いたままにする。
 
 ## 語形・品詞・収録範囲
 
