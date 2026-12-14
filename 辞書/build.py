@@ -10,6 +10,7 @@ import edit_data
 
 # 閲覧・編集の依存順。HTMLに埋め込むため外部の実行時依存はない。
 SCRIPT_FILES = [
+    "kana.js",
     "morphology.js",
     "taxonomy.js",
     "search.js",

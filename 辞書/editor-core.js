@@ -71,11 +71,15 @@
       'tables',
     ];
     if (
-      Object.keys(e).some((k) => !keys.includes(k) && !['inflection', 'senseTags'].includes(k)) ||
+      Object.keys(e).some(
+        (k) => !keys.includes(k) && !['inflection', 'kana', 'senseTags'].includes(k),
+      ) ||
       keys.some((k) => !Object.hasOwn(e, k))
     )
       fail('語彙データの形式が不正です。');
     T.validate(e);
+    if (Object.hasOwn(e, 'kana') && !(root.LafcaKana || require('./kana.js')).valid(e.kana))
+      fail('カタカナの読みは、カタカナと「ー」「・」で入力してください。');
     if (Object.hasOwn(e, 'inflection'))
       (root.LafcaMorphology || require('./morphology.js')).validate(e.inflection);
     if (

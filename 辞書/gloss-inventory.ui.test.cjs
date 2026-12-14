@@ -80,7 +80,7 @@ const published = JSON.parse(
       ['おかあさん', 'miser'],
       ['第7', 'divet'],
       ['八十', 'cweningev'],
-      ['アリカ', 'Alica'],
+      ['アリーカ', 'Alica'],
     ]) {
       await page.fill('#query', query);
       assert.ok(
