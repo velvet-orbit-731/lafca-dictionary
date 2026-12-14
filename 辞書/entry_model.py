@@ -94,6 +94,9 @@ def browser_data(data):
                 "relations",
             ]
         }
+        if "kana" in entry:
+            # カタカナの読み（任意）は見出しの直後に置く。
+            item = {"id": item.pop("id"), "head": item.pop("head"), "kana": entry["kana"], **item}
         if "senseTags" in entry:
             item["senseTags"] = entry["senseTags"]
         if "inflection" in entry:

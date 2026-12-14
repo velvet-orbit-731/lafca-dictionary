@@ -36,6 +36,7 @@
       const tags = T.all(entry);
       const values = {
         head: [entry.head],
+        kana: entry.kana ? [entry.kana] : [],
         trans: meaningFields(entry.meaning),
         forms: fields(
           entry.tables.flatMap((table) =>
@@ -84,10 +85,10 @@
           return false;
         let values =
           scope === 'head'
-            ? search.head
+            ? [...search.head, ...search.kana]
             : scope === 'trans'
               ? search.trans
-              : [...search.head, ...search.trans];
+              : [...search.head, ...search.kana, ...search.trans];
         if (scope === 'full') values = [...values, ...search.full];
         if (scope !== 'trans' && includeInflections) values = [...values, ...search.forms];
         return (

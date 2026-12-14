@@ -1,6 +1,7 @@
 'use strict';
 (() => {
   const E = LafcaEditor,
+    K = LafcaKana,
     M = LafcaMorphology,
     KEY = 'lafca-dictionary:edits:v1';
   let model = null,
@@ -192,6 +193,13 @@
   }
   const head = field('見出し語', 'edit-head');
   head.required = true;
+  // カタカナの読み。空欄なら見出しと品詞から規則どおりに補う。手で入力した読みは保つ。
+  const kana = field('カタカナの読み', 'edit-kana');
+  kana.placeholder = '見出しから自動';
+  let automaticKana = true;
+  kana.addEventListener('input', () => {
+    automaticKana = !kana.value.trim();
+  });
   const kind = field(
     '項目',
     'edit-kind',
@@ -513,6 +521,18 @@
     };
   }
 
+  function suggestKana(entry) {
+    try {
+      return entry.head ? K.suggest(entry, DATA.entries) : '';
+    } catch {
+      return '';
+    }
+  }
+
+  function fillKana() {
+    if (automaticKana) kana.value = suggestKana(controlsEntry());
+  }
+
   function writeSettings() {
     for (const [key, input] of Object.entries(settingInputs))
       input.value =
@@ -572,6 +592,7 @@
     previousGenerated = [];
     writeSettings();
     autocomplete();
+    fillKana();
   }
   pos.addEventListener('change', changePos);
   kind.addEventListener('change', () => {
@@ -594,6 +615,7 @@
     if (pos.value === '形容詞' && head.value.trim())
       cls.value = /[aeiouäöü]$/.test(head.value.trim()) ? '母音幹' : '子音幹';
     autocomplete();
+    fillKana();
   });
   for (const input of Object.values(settingInputs))
     input.addEventListener(input.tagName === 'SELECT' ? 'change' : 'input', () => autocomplete());
@@ -938,6 +960,7 @@
       working.relations = [];
       working.tables = [];
       delete working.inflection;
+      delete working.kana;
       previousGenerated = [];
     }
     openingChange = E.clone(draft.changes.find((c) => E.changeId(c) === working.id) || null);
@@ -959,6 +982,8 @@
       ];
     drawSenses();
     proto.value = working.protoForms.join('\n');
+    kana.value = working.kana || '';
+    automaticKana = !working.kana || working.kana === suggestKana(working);
     personName.value = working.tags.includes('人名') ? 'yes' : '';
     irregular.value = working.tags.some((t) => ['不規則', '不規則活用'].includes(t)) ? 'yes' : '';
     syncEditor();
@@ -1092,6 +1117,9 @@
       ].filter(Boolean);
       if (['名詞', '動詞', '形容詞', '代名詞'].includes(e.pos)) e.inflection = E.clone(model);
       else delete e.inflection;
+      const reading = kana.value.trim() || suggestKana(e);
+      if (reading) e.kana = reading;
+      else delete e.kana;
       e.tags = E.tags(e, extraValues);
       E.validate(e);
       E.apply(DATA.entries, [e]);

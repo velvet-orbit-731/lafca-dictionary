@@ -26,6 +26,8 @@ PUBLIC_KEYS = [
     "tables",
 ]
 RELATION_TYPES = {"派生", "類義", "対義"}
+# カタカナの読み（任意）。語の区切りは「・」。規則は ラフカ語カタカナ転写規則.md。
+KANA = "[ァ-ヴー]+(?:・[ァ-ヴー]+)*"
 
 
 def canonical_tags(entry):
@@ -157,8 +159,12 @@ def apply(data, edits):
     result = copy.deepcopy(data)
     entries = {e["id"]: e for e in result["entries"]}
     for edit in edits["entries"]:
-        if set(edit) - {"inflection", "senseTags"} != set(PUBLIC_KEYS):
+        if set(edit) - {"inflection", "kana", "senseTags"} != set(PUBLIC_KEYS):
             raise ValueError("編集項目のフィールドが不正: " + str(edit.get("head")))
+        if "kana" in edit and not (
+            isinstance(edit["kana"], str) and re.fullmatch(KANA, edit["kana"])
+        ):
+            raise ValueError("カタカナの読みが不正: " + str(edit.get("head")))
 
         taxonomy.validate(edit)
         if "inflection" in edit:

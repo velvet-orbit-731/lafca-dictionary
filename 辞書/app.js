@@ -241,6 +241,7 @@ function entryView(e, open = false) {
   card.id = 'entry-' + e.id;
   const heading = node('div', undefined, 'entry-head');
   heading.append(node('h2', e.head));
+  if (e.kana) heading.append(node('span', e.kana, 'kana'));
   if (e.tables.length) {
     const toggle = node('button', e.pos === '動詞' ? '活用' : '曲用', 'conjbtn');
     toggle.type = 'button';

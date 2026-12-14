@@ -195,6 +195,12 @@ select {
   font-family: 'SF Mono', Consolas, monospace;
   color: var(--accent);
 }
+/* カタカナの読み。行の高さを見出し語に任せ、ラフカ文字表示でも項目の高さを変えない。 */
+.entry-head .kana {
+  font-size: 13px;
+  line-height: 1;
+  color: var(--meta);
+}
 .conjbtn {
   font-size: 11.5px;
   color: var(--accent);
