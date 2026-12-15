@@ -39,6 +39,18 @@ assert.deepEqual(
 assert.ok(T.all(word('fissa')).includes('不可算'));
 assert.ok(word('fissa').tags.includes('単数のみ'));
 assert.ok(!T.all(word('Ämhor')).includes('不可算'));
+// 名は「人名」、姓は「苗字」。両方は付かない。
+assert.ok(word('Ämhor').tags.includes('人名') && !word('Ämhor').tags.includes('苗字'));
+assert.ok(word('Nesis').tags.includes('苗字') && !word('Nesis').tags.includes('人名'));
+assert.deepEqual(E.tags(word('Nesis'), ['人名', '苗字']), [
+  '名詞',
+  '男性',
+  '固定型',
+  '子音幹型',
+  '単数のみ',
+  '人名',
+]);
+assert.deepEqual(E.tags(word('Nesis'), ['苗字']).at(-1), '苗字');
 assert.ok(!T.all(word('banüja')).includes('集合'));
 assert.ok(T.all(word('vipu')).includes('疑問'));
 assert.ok(T.all(word('we')).includes('疑問'));

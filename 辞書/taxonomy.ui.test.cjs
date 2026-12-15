@@ -47,6 +47,7 @@ const source = fs.readFileSync('ラフカ語辞書.html', 'utf8'),
       '格支配',
       '不可算',
       '人名',
+      '苗字',
       '短語尾母音型',
     ]) {
       await page.click('#reset');

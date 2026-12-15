@@ -85,6 +85,12 @@ class EditorDataTest(unittest.TestCase):
         files = export_pages.pages_files({"version": 1, "entries": [name]})
         saved = next(e for e in json.loads(files["dictionary.json"])["entries"] if e["id"] == name["id"])
         self.assertEqual(saved, normalized)
+        surname = self.entry("Nesis")
+        surname["tags"] = ["苗字", "名詞", "男性", "固定型", "単数のみ", "苗字"]
+        self.assertEqual(
+            edit_data.canonical_tags(surname),
+            ["名詞", "男性", "固定型", "子音幹型", "単数のみ", "苗字"],
+        )
         verb = self.entry("bannen")
         verb["tags"] = ["女性", "II型", "-a幹", "中性ウムラウト", "人名", "確認用", "確認用"]
         self.assertEqual(edit_data.canonical_tags(verb), ["動詞", "a/e交替"])

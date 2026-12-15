@@ -66,6 +66,21 @@ const out = fs.mkdtempSync(path.join(os.tmpdir(), 'lafca-editor-'));
       '単数のみ',
       '人名',
     ]);
+    // A surname keeps its own 苗字 tag instead of 人名.
+    await page.fill('#query', 'Nesis');
+    await page.check('input[name=mode][value=exact]');
+    assert.deepEqual(await page.locator('.entry h2').allTextContents(), ['Nesis']);
+    await editFirst();
+    assert.equal(await page.inputValue('#edit-person-name'), 'surname');
+    await page.click('#save-draft');
+    assert.deepEqual(await page.locator('.tags button').allTextContents(), [
+      '名詞',
+      '男性',
+      '固定型',
+      '子音幹型',
+      '単数のみ',
+      '苗字',
+    ]);
     // Clear this fixture independently of the editor/backups test below.
     await page.evaluate(() => localStorage.removeItem('lafca-dictionary:edits:v1'));
     await page.reload();

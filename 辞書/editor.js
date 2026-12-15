@@ -290,9 +290,10 @@
   grid.append(addSense);
   const proto = field('祖語型（1行に1つ）', 'edit-proto', 'textarea');
   proto.rows = 2;
-  const personName = field('人名', 'edit-person-name', 'select', [
+  const personName = field('人名・苗字', 'edit-person-name', 'select', [
     ['', '—'],
     ['yes', '人名'],
+    ['surname', '苗字'],
   ]);
   const irregular = field('不規則活用', 'edit-irregular', 'select', [
     ['', '—'],
@@ -984,7 +985,11 @@
     proto.value = working.protoForms.join('\n');
     kana.value = working.kana || '';
     automaticKana = !working.kana || working.kana === suggestKana(working);
-    personName.value = working.tags.includes('人名') ? 'yes' : '';
+    personName.value = working.tags.includes('人名')
+      ? 'yes'
+      : working.tags.includes('苗字')
+        ? 'surname'
+        : '';
     irregular.value = working.tags.some((t) => ['不規則', '不規則活用'].includes(t)) ? 'yes' : '';
     syncEditor();
     cls.value = working.class;
@@ -1111,7 +1116,7 @@
           .map((s) => (s.startsWith('*') ? s : '*' + s)),
       };
       const extraValues = [
-        e.pos === '名詞' && personName.value ? '人名' : '',
+        e.pos === '名詞' && personName.value ? { yes: '人名', surname: '苗字' }[personName.value] : '',
         e.pos === '動詞' && irregular.value ? '不規則活用' : '',
         e.pos === '動詞' && model.settings.impersonal ? '無主語' : '',
       ].filter(Boolean);

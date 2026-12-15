@@ -115,7 +115,7 @@ def tags(entry):
             label(entry["class"]),
             CONFIG["patterns"][noun_pattern(entry)],
             {"singular": "単数のみ", "plural": "複数のみ"}.get(entry["numberRestriction"]),
-            "人名" if "人名" in extra else "",
+            "人名" if "人名" in extra else "苗字" if "苗字" in extra else "",
         ]
     if p == "動詞":
         result += [entry["class"], *[t for t in ["不規則活用", "無主語"] if t in extra]]

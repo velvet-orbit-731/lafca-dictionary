@@ -91,7 +91,7 @@
           singular: '単数のみ',
           plural: '複数のみ',
         }[e.numberRestriction],
-        extra.includes('人名') ? '人名' : '',
+        extra.includes('人名') ? '人名' : extra.includes('苗字') ? '苗字' : '',
       );
     if (p === '動詞')
       result.push(e.class, ...['不規則活用', '無主語'].filter((t) => extra.includes(t)));

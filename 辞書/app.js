@@ -154,6 +154,7 @@ function chooseTag(value, sourcePos = '') {
     '単数のみ',
     '複数のみ',
     '人名',
+    '苗字',
   ].includes(value)
     ? '名詞'
     : ['不規則活用', '無主語', '交替', 'a/e交替', 'e/i交替', 'o/u交替', '非交替'].includes(value)
