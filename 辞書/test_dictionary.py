@@ -32,8 +32,8 @@ class DictionaryTests(unittest.TestCase):
         catalog = lexicon.web_source.load()
         public = entry_model.browser_data(self.data)["entries"]
         self.assertEqual(public, catalog["entries"])
-        self.assertEqual(len(public), 1147)
-        self.assertEqual(len({e["id"] for e in public}), 1147)
+        self.assertEqual(len(public), 1214)
+        self.assertEqual(len({e["id"] for e in public}), 1214)
         self.assertNotIn("fissačovin", [e["head"] for e in public])
         self.assertFalse((entry_model.ROOT / "ラフカ語辞書.md").exists())
         self.assertFalse((entry_model.HERE / "edits.json").exists())
@@ -192,7 +192,7 @@ class DictionaryTests(unittest.TestCase):
         names = [e for e in self.entries if e["section"] == "固有人名"]
         self.assertEqual({e["head"] for e in names if e["gender"] == "M"}, male)
         self.assertEqual({e["head"] for e in names if e["gender"] == "F"}, female)
-        self.assertEqual(sum("人名" in e["tags"] for e in self.entries), 150)
+        self.assertEqual(sum("人名" in e["tags"] for e in self.entries), 217)
         for e in self.entries:
             self.assertFalse({"借用人名", "固有人名"} & set(e["tags"]))
         for e in names:
@@ -231,6 +231,44 @@ class DictionaryTests(unittest.TestCase):
             {"Tervos", "Ordan", "Zinzu", "Zacel", "Balvhor", "Bälvžiber", "Sivbront"}
             .isdisjoint(e["head"] for e in self.entries)
         )
+
+    def test_ardia_sphere_names_keep_reconstructed_forms(self):
+        given_m = set(
+            "Ärik Brijü Colf Dajü Els Tet Isum Lülin Lič Nil Šelin Elven Derik Frenn Toven Leven Čävan Renil Üdel Berniž Zelme Hällan".split()
+        )
+        given_f = set("Fina Vina Steqa Mälija Ešna Nilca Ordeja Vešca Senna Ilena Cwenija".split())
+        surnames = set(
+            "Aca Drett Slop Cära Tilben Jesben Colon Triben Sölijen Ganra Nemörija Cäšijäm Telmova Imaben "
+            "Waden Heštel Cornež Bresten Šalik Drahel Cwestan Milšen Haldrež Fonik Zersten Strelven Manell Velšat Greven Norden Plešik Avež Dremšel Trevin".split()
+        )
+        names = [e for e in self.entries if e["section"] == "アルディア語圏の人名"]
+        self.assertEqual({e["head"] for e in names}, given_m | given_f | surnames)
+        for e in names:
+            self.assertIn("人名", e["tags"])
+            self.assertEqual(
+                (e["pos"], e["class"], e["numberRestriction"]), ("名詞", "固定型", "singular")
+            )
+            self.assertEqual(len(e["protoForms"]), 1)
+            self.assertEqual(e["gender"], "F" if e["head"].endswith("a") else "M")
+            kind = "姓" if e["head"] in surnames else "女性人名" if e["head"] in given_f else "男性人名"
+            self.assertRegex(e["meaning"], r"^[ァ-ヺー]+（" + kind + r"）$")
+            self.assertEqual(
+                {f["label"] for f in entry_model.all_forms(e)},
+                {"単数" + c for c in entry_model.CASES},
+            )
+        for head, expected in {
+            "Ärik": ["Ärik", "Äricen", "Äricer", "Äricu", "Äricel"],
+            "Brijü": ["Brijü", "Brijün", "Brijür", "Briju", "Brijül"],
+            "Zelme": ["Zelme", "Zelmen", "Zelmer", "Zelmu", "Zelmel"],
+            "Colon": ["Colon", "Colonen", "Colöner", "Colonu", "Colonel"],
+            "Steqa": ["Steqa", "Steqan", "Steqar", "Steqo", "Steqal"],
+        }.items():
+            self.assertEqual(
+                self.forms(head), dict(zip(["単数" + c for c in entry_model.CASES], expected))
+            )
+        self.assertEqual(self.entry("Imaben")["protoForms"], ["*ímā-ben"])
+        self.assertEqual(self.entry("Waden")["protoForms"], ["*wādén"])
+        self.assertTrue({"Felt", "Misk"}.isdisjoint(e["head"] for e in names))
 
     def test_collective_nouns_have_their_own_plural_only_paradigms(self):
         fixtures = {
@@ -587,9 +625,9 @@ class DictionaryTests(unittest.TestCase):
 
     def test_public_entry_ids_and_relation_targets(self):
         entries = entry_model.browser_data(self.data)["entries"]
-        self.assertEqual(len(entries), 1147)
+        self.assertEqual(len(entries), 1214)
         by_id = {e["id"]: e["head"] for e in entries}
-        self.assertEqual(len(by_id), 1147)
+        self.assertEqual(len(by_id), 1214)
         for entry in entries:
             for relation in entry["relations"]:
                 self.assertEqual(by_id[relation["id"]], relation["head"])
@@ -650,7 +688,7 @@ class DictionaryTests(unittest.TestCase):
         self.assertEqual(
             self.data["counts"],
             {
-                "名詞": 742,
+                "名詞": 809,
                 "代名詞": 2,
                 "動詞": 191,
                 "形容詞": 87,
