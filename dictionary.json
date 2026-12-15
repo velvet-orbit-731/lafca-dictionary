@@ -1409,6 +1409,94 @@
       ]
     },
     {
+      "id": "59af30fa115e93ce",
+      "head": "Ärica",
+      "kana": "エリーカ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "エリーカ（女性人名）",
+      "tags": [
+        "名詞",
+        "女性",
+        "固定型",
+        "-a型",
+        "単数のみ",
+        "人名"
+      ],
+      "gender": "F",
+      "class": "固定型",
+      "protoForms": [
+        "*árik-ā"
+      ],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "Ärica"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "Ärican"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "Äricar"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "Ärico"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "Ärical"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "712046127e5ed321",
       "head": "Ärik",
       "kana": "エーリック",
@@ -5497,6 +5585,94 @@
       ]
     },
     {
+      "id": "32bb03dbe4855f66",
+      "head": "Berniža",
+      "kana": "ベルニーツァ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "ベルニーツァ（女性人名）",
+      "tags": [
+        "名詞",
+        "女性",
+        "固定型",
+        "-a型",
+        "単数のみ",
+        "人名"
+      ],
+      "gender": "F",
+      "class": "固定型",
+      "protoForms": [
+        "*bájrnits-ā"
+      ],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "Berniža"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "Bernižan"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "Bernižar"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "Bernižo"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "Bernižal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "3db9233f4b31412e",
       "head": "bič",
       "kana": "ビチ",
@@ -9093,6 +9269,94 @@
                 {
                   "label": "単数再帰格",
                   "value": "Brestenel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8fb95476ca19319c",
+      "head": "Brijeva",
+      "kana": "ブリイェーヴァ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "ブリイェーヴァ（女性人名）",
+      "tags": [
+        "名詞",
+        "女性",
+        "固定型",
+        "-a型",
+        "単数のみ",
+        "人名"
+      ],
+      "gender": "F",
+      "class": "固定型",
+      "protoForms": [
+        "*brī́jew-ā"
+      ],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "Brijeva"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "Brijevan"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "Brijevar"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "Brijevo"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "Brijeval"
                 }
               ]
             }
@@ -12784,6 +13048,94 @@
                 {
                   "label": "単数再帰格",
                   "value": "Čävanel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "83386c85af62b1e0",
+      "head": "Čävana",
+      "kana": "チェヴァーナ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "チェヴァーナ（女性人名）",
+      "tags": [
+        "名詞",
+        "女性",
+        "固定型",
+        "-a型",
+        "単数のみ",
+        "人名"
+      ],
+      "gender": "F",
+      "class": "固定型",
+      "protoForms": [
+        "*tʃḗwan-ā"
+      ],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "Čävana"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "Čävanan"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "Čävanar"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "Čävano"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "Čävanal"
                 }
               ]
             }
@@ -17463,6 +17815,94 @@
                 {
                   "label": "単数再帰格",
                   "value": "Colfel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e1b752082711303d",
+      "head": "Colfa",
+      "kana": "コルファ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "コルファ（女性人名）",
+      "tags": [
+        "名詞",
+        "女性",
+        "固定型",
+        "-a型",
+        "単数のみ",
+        "人名"
+      ],
+      "gender": "F",
+      "class": "固定型",
+      "protoForms": [
+        "*kólf-ā"
+      ],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "Colfa"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "Colfan"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "Colfar"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "Colfo"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "Colfal"
                 }
               ]
             }
@@ -24292,6 +24732,94 @@
       ]
     },
     {
+      "id": "a3b82e81b9b84606",
+      "head": "Dajeva",
+      "kana": "ダイェーヴァ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "ダイェーヴァ（女性人名）",
+      "tags": [
+        "名詞",
+        "女性",
+        "固定型",
+        "-a型",
+        "単数のみ",
+        "人名"
+      ],
+      "gender": "F",
+      "class": "固定型",
+      "protoForms": [
+        "*dā́jew-ā"
+      ],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "Dajeva"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "Dajevan"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "Dajevar"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "Dajevo"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "Dajeval"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "68d48fd29f5798fa",
       "head": "Dajü",
       "kana": "ダーユ",
@@ -26243,6 +26771,94 @@
                 {
                   "label": "複数再帰格",
                   "value": "derels"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "42f5e6fa0ccff819",
+      "head": "Derica",
+      "kana": "デリーカ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "デリーカ（女性人名）",
+      "tags": [
+        "名詞",
+        "女性",
+        "固定型",
+        "-a型",
+        "単数のみ",
+        "人名"
+      ],
+      "gender": "F",
+      "class": "固定型",
+      "protoForms": [
+        "*dájrik-ā"
+      ],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "Derica"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "Derican"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "Dericar"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "Derico"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "Derical"
                 }
               ]
             }
@@ -31342,6 +31958,94 @@
       ]
     },
     {
+      "id": "194eac49d23cef87",
+      "head": "Elsa",
+      "kana": "エルサ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "エルサ（女性人名）",
+      "tags": [
+        "名詞",
+        "女性",
+        "固定型",
+        "-a型",
+        "単数のみ",
+        "人名"
+      ],
+      "gender": "F",
+      "class": "固定型",
+      "protoForms": [
+        "*éls-ā"
+      ],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "Elsa"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "Elsan"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "Elsar"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "Elso"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "Elsal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "a8ddf76770d3b24d",
       "head": "elsüd",
       "kana": "エルスュド",
@@ -31920,6 +32624,94 @@
                 {
                   "label": "単数再帰格",
                   "value": "Elvenel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3371422e9bc6b3bb",
+      "head": "Elvena",
+      "kana": "エルヴェーナ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "エルヴェーナ（女性人名）",
+      "tags": [
+        "名詞",
+        "女性",
+        "固定型",
+        "-a型",
+        "単数のみ",
+        "人名"
+      ],
+      "gender": "F",
+      "class": "固定型",
+      "protoForms": [
+        "*alwén-ā"
+      ],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "Elvena"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "Elvenan"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "Elvenar"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "Elveno"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "Elvenal"
                 }
               ]
             }
@@ -34774,6 +35566,94 @@
       ]
     },
     {
+      "id": "5a8a8a99a7803591",
+      "head": "Felt",
+      "kana": "フェルト",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "フェルト（男性人名）",
+      "tags": [
+        "名詞",
+        "男性",
+        "固定型",
+        "子音幹型",
+        "単数のみ",
+        "人名"
+      ],
+      "gender": "M",
+      "class": "固定型",
+      "protoForms": [
+        "*félt-u"
+      ],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "Felt"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "Felten"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "Felter"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "Feltu"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "Feltel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "f8d6ca42bb2187f5",
       "head": "felt",
       "kana": "フェルト",
@@ -34798,6 +35678,94 @@
         }
       ],
       "tables": []
+    },
+    {
+      "id": "82433137cf225752",
+      "head": "Felta",
+      "kana": "フェルタ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "フェルタ（女性人名）",
+      "tags": [
+        "名詞",
+        "女性",
+        "固定型",
+        "-a型",
+        "単数のみ",
+        "人名"
+      ],
+      "gender": "F",
+      "class": "固定型",
+      "protoForms": [
+        "*félt-ā"
+      ],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "Felta"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "Feltan"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "Feltar"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "Felto"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "Feltal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "d36b53871109ca02",
@@ -39537,6 +40505,94 @@
                 {
                   "label": "単数再帰格",
                   "value": "Frennel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "43c0b0601dfd8cd4",
+      "head": "Frenna",
+      "kana": "フレンナ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "フレンナ（女性人名）",
+      "tags": [
+        "名詞",
+        "女性",
+        "固定型",
+        "-a型",
+        "単数のみ",
+        "人名"
+      ],
+      "gender": "F",
+      "class": "固定型",
+      "protoForms": [
+        "*frénn-ā"
+      ],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "Frenna"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "Frennan"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "Frennar"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "Frenno"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "Frennal"
                 }
               ]
             }
@@ -48014,6 +49070,94 @@
                 {
                   "label": "単数再帰格",
                   "value": "Hällanel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3548aca88ef0879c",
+      "head": "Hällana",
+      "kana": "ヘルラーナ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "ヘルラーナ（女性人名）",
+      "tags": [
+        "名詞",
+        "女性",
+        "固定型",
+        "-a型",
+        "単数のみ",
+        "人名"
+      ],
+      "gender": "F",
+      "class": "固定型",
+      "protoForms": [
+        "*xḗljan-ā"
+      ],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "Hällana"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "Hällanan"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "Hällanar"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "Hällano"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "Hällanal"
                 }
               ]
             }
@@ -58466,6 +59610,94 @@
       ]
     },
     {
+      "id": "14697f72d0a1b8d8",
+      "head": "Isuma",
+      "kana": "イスーマ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "イスーマ（女性人名）",
+      "tags": [
+        "名詞",
+        "女性",
+        "固定型",
+        "-a型",
+        "単数のみ",
+        "人名"
+      ],
+      "gender": "F",
+      "class": "固定型",
+      "protoForms": [
+        "*ísum-ā"
+      ],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "Isuma"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "Isuman"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "Isumar"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "Isumo"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "Isumal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "dfeecf87b1ad9996",
       "head": "itten",
       "kana": "イッテン",
@@ -65533,6 +66765,94 @@
       ]
     },
     {
+      "id": "897695fa70563fd5",
+      "head": "Levena",
+      "kana": "レヴェーナ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "レヴェーナ（女性人名）",
+      "tags": [
+        "名詞",
+        "女性",
+        "固定型",
+        "-a型",
+        "単数のみ",
+        "人名"
+      ],
+      "gender": "F",
+      "class": "固定型",
+      "protoForms": [
+        "*lájwen-ā"
+      ],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "Levena"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "Levenan"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "Levenar"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "Leveno"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "Levenal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "e0af7ef593da5bc2",
       "head": "Lič",
       "kana": "リチ",
@@ -65613,6 +66933,94 @@
                 {
                   "label": "単数再帰格",
                   "value": "Ličel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "780e1db6768e02ed",
+      "head": "Liča",
+      "kana": "リーチャ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "リーチャ（女性人名）",
+      "tags": [
+        "名詞",
+        "女性",
+        "固定型",
+        "-a型",
+        "単数のみ",
+        "人名"
+      ],
+      "gender": "F",
+      "class": "固定型",
+      "protoForms": [
+        "*lítʃ-ā"
+      ],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "Liča"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "Ličan"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "Ličar"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "Ličo"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "Ličal"
                 }
               ]
             }
@@ -67563,6 +68971,94 @@
                 {
                   "label": "単数再帰格",
                   "value": "Lülinel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "44f41db19d4869ee",
+      "head": "Lülina",
+      "kana": "リュリーナ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "リュリーナ（女性人名）",
+      "tags": [
+        "名詞",
+        "女性",
+        "固定型",
+        "-a型",
+        "単数のみ",
+        "人名"
+      ],
+      "gender": "F",
+      "class": "固定型",
+      "protoForms": [
+        "*léwlin-ā"
+      ],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "Lülina"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "Lülinan"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "Lülinar"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "Lülino"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "Lülinal"
                 }
               ]
             }
@@ -76956,6 +78452,94 @@
                 {
                   "label": "単数再帰格",
                   "value": "Nilel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "155c0ee87cec48e6",
+      "head": "Nila",
+      "kana": "ニーラ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "ニーラ（女性人名）",
+      "tags": [
+        "名詞",
+        "女性",
+        "固定型",
+        "-a型",
+        "単数のみ",
+        "人名"
+      ],
+      "gender": "F",
+      "class": "固定型",
+      "protoForms": [
+        "*nī́l-ā"
+      ],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "Nila"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "Nilan"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "Nilar"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "Nilo"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "Nilal"
                 }
               ]
             }
@@ -92536,6 +94120,94 @@
       ]
     },
     {
+      "id": "4babbe54da787680",
+      "head": "Renila",
+      "kana": "レニーラ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "レニーラ（女性人名）",
+      "tags": [
+        "名詞",
+        "女性",
+        "固定型",
+        "-a型",
+        "単数のみ",
+        "人名"
+      ],
+      "gender": "F",
+      "class": "固定型",
+      "protoForms": [
+        "*rénīl-ā"
+      ],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "Renila"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "Renilan"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "Renilar"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "Renilo"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "Renilal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "3c38eb28b81b4868",
       "head": "reš",
       "kana": "レシュ",
@@ -94469,6 +96141,94 @@
                 {
                   "label": "単数再帰格",
                   "value": "Rüsbenel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8aebee64e4350fa3",
+      "head": "Rüsbena",
+      "kana": "リュスベナ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "リュスベナ（女性人名）",
+      "tags": [
+        "名詞",
+        "女性",
+        "固定型",
+        "-a型",
+        "単数のみ",
+        "人名"
+      ],
+      "gender": "F",
+      "class": "固定型",
+      "protoForms": [
+        "*rū́s-ben-ā"
+      ],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "Rüsbena"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "Rüsbenan"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "Rüsbenar"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "Rüsbeno"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "Rüsbenal"
                 }
               ]
             }
@@ -101348,6 +103108,94 @@
                 {
                   "label": "単数再帰格",
                   "value": "Šelinel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fa710beb5c2bc53c",
+      "head": "Šelina",
+      "kana": "シェリーナ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "シェリーナ（女性人名）",
+      "tags": [
+        "名詞",
+        "女性",
+        "固定型",
+        "-a型",
+        "単数のみ",
+        "人名"
+      ],
+      "gender": "F",
+      "class": "固定型",
+      "protoForms": [
+        "*šélin-ā"
+      ],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "Šelina"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "Šelinan"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "Šelinar"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "Šelino"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "Šelinal"
                 }
               ]
             }
@@ -121165,6 +123013,94 @@
       ]
     },
     {
+      "id": "d978dee5bed12698",
+      "head": "Teta",
+      "kana": "テータ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "テータ（女性人名）",
+      "tags": [
+        "名詞",
+        "女性",
+        "固定型",
+        "-a型",
+        "単数のみ",
+        "人名"
+      ],
+      "gender": "F",
+      "class": "固定型",
+      "protoForms": [
+        "*tét-ā"
+      ],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "Teta"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "Tetan"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "Tetar"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "Teto"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "Tetal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "27981ce5a1228cdb",
       "head": "tevirak",
       "kana": "テヴィーラック",
@@ -123931,6 +125867,94 @@
       ]
     },
     {
+      "id": "a273758f61196827",
+      "head": "Tovena",
+      "kana": "トヴェーナ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "トヴェーナ（女性人名）",
+      "tags": [
+        "名詞",
+        "女性",
+        "固定型",
+        "-a型",
+        "単数のみ",
+        "人名"
+      ],
+      "gender": "F",
+      "class": "固定型",
+      "protoForms": [
+        "*tōwén-ā"
+      ],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "Tovena"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "Tovenan"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "Tovenar"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "Toveno"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "Tovenal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "d1c451e0f4541eed",
       "head": "trä",
       "kana": "トレー",
@@ -126402,6 +128426,94 @@
                 {
                   "label": "単数再帰格",
                   "value": "Üdelel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8ca6ea3e94efa299",
+      "head": "Üdela",
+      "kana": "ユデーラ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "ユデーラ（女性人名）",
+      "tags": [
+        "名詞",
+        "女性",
+        "固定型",
+        "-a型",
+        "単数のみ",
+        "人名"
+      ],
+      "gender": "F",
+      "class": "固定型",
+      "protoForms": [
+        "*ūdél-ā"
+      ],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "Üdela"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "Üdelan"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "Üdelar"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "Üdelo"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "Üdelal"
                 }
               ]
             }
@@ -137853,6 +139965,94 @@
       ]
     },
     {
+      "id": "66cda3bb6392d3f1",
+      "head": "Zelmäja",
+      "kana": "ゼルメーヤ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "ゼルメーヤ（女性人名）",
+      "tags": [
+        "名詞",
+        "女性",
+        "固定型",
+        "-a型",
+        "単数のみ",
+        "人名"
+      ],
+      "gender": "F",
+      "class": "固定型",
+      "protoForms": [
+        "*zélmaj-ā"
+      ],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "Zelmäja"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "Zelmäjan"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "Zelmäjar"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "Zelmäjo"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "Zelmäjal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "02d2669184e558f7",
       "head": "Zelme",
       "kana": "ゼルメ",
@@ -141096,6 +143296,94 @@
                 {
                   "label": "単数再帰格",
                   "value": "Zinzel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "86d3bed61b885d74",
+      "head": "Zinza",
+      "kana": "ジンザ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "ジンザ（女性人名）",
+      "tags": [
+        "名詞",
+        "女性",
+        "固定型",
+        "-a型",
+        "単数のみ",
+        "人名"
+      ],
+      "gender": "F",
+      "class": "固定型",
+      "protoForms": [
+        "*zínzj-ā"
+      ],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "Zinza"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "Zinzan"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "Zinzar"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "Zinzo"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "Zinzal"
                 }
               ]
             }
@@ -161250,6 +163538,318 @@
       "note": "2026-12-15 作者の辞書登録指示により採用。出典：作者が示した古アルディア語またはアルディア語の人名（カナのみ。4人とも男性）。祖語型はアルディア語形から音対応で戻した再建案で、ラフカ語形は音変化再検討案 §2 の H0〜H7 による。苗字。カインバ・ナイシスとルースベン・ナイシスの苗字。",
       "status": "採用済み",
       "stemType": "子音幹",
+      "stems": {},
+      "usage": []
+    },
+    "5a8a8a99a7803591": {
+      "section": "アルディア語圏の人名",
+      "grammar": "M / 固 / 単数のみ",
+      "etymology": "*félt-u\nアルディア語 フェルト（綴りは推定：Felt） から再建した祖語型",
+      "ald": "フェルト（綴りは推定：Felt）",
+      "relation": "",
+      "note": "2026-12-15 作者の辞書登録指示により採用。出典：亜空世界Wiki「アルモナ」と学習書『アルディア語_学習』に基づくアルディア語圏の人名一覧（カナのみ）。祖語型はアルディア語形から音対応で戻した再建案で、ラフカ語形は音変化再検討案 §2 の H0〜H7 による。小辞 felt と同じ綴りだが、作者の指示により人名として登録する。",
+      "status": "採用済み",
+      "stemType": "子音幹",
+      "stems": {},
+      "usage": []
+    },
+    "59af30fa115e93ce": {
+      "section": "アルディア語圏の人名",
+      "grammar": "F / 固 / 単数のみ",
+      "etymology": "*árik-ā\n男性名 Ärik（*árik）の祖語型に女性の *-ā を付けた形",
+      "ald": "アリク（綴りは推定：Arrik）",
+      "relation": "",
+      "note": "2026-12-15 作者の辞書登録指示により採用。アルディア語由来の男性名 Ärik の祖語型に *-ā を付けて女性名にする処理による（女性の *-ā を付けた）。ラフカ語形は音変化再検討案 §2 の H0〜H7 による。",
+      "status": "採用済み",
+      "stemType": "-a幹",
+      "stems": {},
+      "usage": []
+    },
+    "32bb03dbe4855f66": {
+      "section": "アルディア語圏の人名",
+      "grammar": "F / 固 / 単数のみ",
+      "etymology": "*bájrnits-ā\n男性名 Berniž（*bájrnits）の祖語型に女性の *-ā を付けた形",
+      "ald": "Bárnicz（ベイルニツ）",
+      "relation": "",
+      "note": "2026-12-15 作者の辞書登録指示により採用。アルディア語由来の男性名 Berniž の祖語型に *-ā を付けて女性名にする処理による（女性の *-ā を付けた）。ラフカ語形は音変化再検討案 §2 の H0〜H7 による。",
+      "status": "採用済み",
+      "stemType": "-a幹",
+      "stems": {},
+      "usage": []
+    },
+    "8fb95476ca19319c": {
+      "section": "アルディア語圏の人名",
+      "grammar": "F / 固 / 単数のみ",
+      "etymology": "*brī́jew-ā\n男性名 Brijü（*brī́jew）の祖語型に女性の *-ā を付けた形",
+      "ald": "ブリーユ（綴りは推定：Brieye）",
+      "relation": "",
+      "note": "2026-12-15 作者の辞書登録指示により採用。アルディア語由来の男性名 Brijü の祖語型に *-ā を付けて女性名にする処理による（女性の *-ā を付けた）。ラフカ語形は音変化再検討案 §2 の H0〜H7 による。",
+      "status": "採用済み",
+      "stemType": "-a幹",
+      "stems": {},
+      "usage": []
+    },
+    "83386c85af62b1e0": {
+      "section": "アルディア語圏の人名",
+      "grammar": "F / 固 / 単数のみ",
+      "etymology": "*tʃḗwan-ā\n男性名 Čävan（*tʃḗwan）の祖語型に女性の *-ā を付けた形",
+      "ald": "Chēvan（チェーヴァン）",
+      "relation": "",
+      "note": "2026-12-15 作者の辞書登録指示により採用。アルディア語由来の男性名 Čävan の祖語型に *-ā を付けて女性名にする処理による（女性の *-ā を付けた）。ラフカ語形は音変化再検討案 §2 の H0〜H7 による。",
+      "status": "採用済み",
+      "stemType": "-a幹",
+      "stems": {},
+      "usage": []
+    },
+    "e1b752082711303d": {
+      "section": "アルディア語圏の人名",
+      "grammar": "F / 固 / 単数のみ",
+      "etymology": "*kólf-ā\n男性名 Colf（*kólf-u）の祖語型に男性の語幹母音 *-u を女性の *-ā に替えた形",
+      "ald": "コルフ（綴りは推定：Kolph）",
+      "relation": "",
+      "note": "2026-12-15 作者の辞書登録指示により採用。アルディア語由来の男性名 Colf の祖語型に *-ā を付けて女性名にする処理による（男性の語幹母音 *-u を女性の *-ā に替えた）。ラフカ語形は音変化再検討案 §2 の H0〜H7 による。",
+      "status": "採用済み",
+      "stemType": "-a幹",
+      "stems": {},
+      "usage": []
+    },
+    "a3b82e81b9b84606": {
+      "section": "アルディア語圏の人名",
+      "grammar": "F / 固 / 単数のみ",
+      "etymology": "*dā́jew-ā\n男性名 Dajü（*dā́jew）の祖語型に女性の *-ā を付けた形",
+      "ald": "ダージュ（綴りは推定：Darye）",
+      "relation": "",
+      "note": "2026-12-15 作者の辞書登録指示により採用。アルディア語由来の男性名 Dajü の祖語型に *-ā を付けて女性名にする処理による（女性の *-ā を付けた）。ラフカ語形は音変化再検討案 §2 の H0〜H7 による。",
+      "status": "採用済み",
+      "stemType": "-a幹",
+      "stems": {},
+      "usage": []
+    },
+    "42f5e6fa0ccff819": {
+      "section": "アルディア語圏の人名",
+      "grammar": "F / 固 / 単数のみ",
+      "etymology": "*dájrik-ā\n男性名 Derik（*dájrik）の祖語型に女性の *-ā を付けた形",
+      "ald": "Dárik（デイリク）",
+      "relation": "",
+      "note": "2026-12-15 作者の辞書登録指示により採用。アルディア語由来の男性名 Derik の祖語型に *-ā を付けて女性名にする処理による（女性の *-ā を付けた）。ラフカ語形は音変化再検討案 §2 の H0〜H7 による。",
+      "status": "採用済み",
+      "stemType": "-a幹",
+      "stems": {},
+      "usage": []
+    },
+    "194eac49d23cef87": {
+      "section": "アルディア語圏の人名",
+      "grammar": "F / 固 / 単数のみ",
+      "etymology": "*éls-ā\n男性名 Els（*éls-u）の祖語型に男性の語幹母音 *-u を女性の *-ā に替えた形",
+      "ald": "エルス（綴りは推定：Elss）",
+      "relation": "",
+      "note": "2026-12-15 作者の辞書登録指示により採用。アルディア語由来の男性名 Els の祖語型に *-ā を付けて女性名にする処理による（男性の語幹母音 *-u を女性の *-ā に替えた）。ラフカ語形は音変化再検討案 §2 の H0〜H7 による。",
+      "status": "採用済み",
+      "stemType": "-a幹",
+      "stems": {},
+      "usage": []
+    },
+    "3371422e9bc6b3bb": {
+      "section": "アルディア語圏の人名",
+      "grammar": "F / 固 / 単数のみ",
+      "etymology": "*alwén-ā\n男性名 Elven（*alwén）の祖語型に女性の *-ā を付けた形",
+      "ald": "Alvén（アルヴェン）",
+      "relation": "",
+      "note": "2026-12-15 作者の辞書登録指示により採用。アルディア語由来の男性名 Elven の祖語型に *-ā を付けて女性名にする処理による（女性の *-ā を付けた）。ラフカ語形は音変化再検討案 §2 の H0〜H7 による。",
+      "status": "採用済み",
+      "stemType": "-a幹",
+      "stems": {},
+      "usage": []
+    },
+    "43c0b0601dfd8cd4": {
+      "section": "アルディア語圏の人名",
+      "grammar": "F / 固 / 単数のみ",
+      "etymology": "*frénn-ā\n男性名 Frenn（*frénn）の祖語型に女性の *-ā を付けた形",
+      "ald": "Frenn（フラン）",
+      "relation": "",
+      "note": "2026-12-15 作者の辞書登録指示により採用。アルディア語由来の男性名 Frenn の祖語型に *-ā を付けて女性名にする処理による（女性の *-ā を付けた）。ラフカ語形は音変化再検討案 §2 の H0〜H7 による。",
+      "status": "採用済み",
+      "stemType": "-a幹",
+      "stems": {},
+      "usage": []
+    },
+    "3548aca88ef0879c": {
+      "section": "アルディア語圏の人名",
+      "grammar": "F / 固 / 単数のみ",
+      "etymology": "*xḗljan-ā\n男性名 Hällan（*xḗljan）の祖語型に女性の *-ā を付けた形",
+      "ald": "Hēllan（ヘーリャン）",
+      "relation": "",
+      "note": "2026-12-15 作者の辞書登録指示により採用。アルディア語由来の男性名 Hällan の祖語型に *-ā を付けて女性名にする処理による（女性の *-ā を付けた）。ラフカ語形は音変化再検討案 §2 の H0〜H7 による。",
+      "status": "採用済み",
+      "stemType": "-a幹",
+      "stems": {},
+      "usage": []
+    },
+    "14697f72d0a1b8d8": {
+      "section": "アルディア語圏の人名",
+      "grammar": "F / 固 / 単数のみ",
+      "etymology": "*ísum-ā\n男性名 Isum（*ísum）の祖語型に女性の *-ā を付けた形",
+      "ald": "イスム（綴りは推定：Jesum）",
+      "relation": "",
+      "note": "2026-12-15 作者の辞書登録指示により採用。アルディア語由来の男性名 Isum の祖語型に *-ā を付けて女性名にする処理による（女性の *-ā を付けた）。ラフカ語形は音変化再検討案 §2 の H0〜H7 による。",
+      "status": "採用済み",
+      "stemType": "-a幹",
+      "stems": {},
+      "usage": []
+    },
+    "897695fa70563fd5": {
+      "section": "アルディア語圏の人名",
+      "grammar": "F / 固 / 単数のみ",
+      "etymology": "*lájwen-ā\n男性名 Leven（*lájwen）の祖語型に女性の *-ā を付けた形",
+      "ald": "Láven（レイヴァン）",
+      "relation": "",
+      "note": "2026-12-15 作者の辞書登録指示により採用。アルディア語由来の男性名 Leven の祖語型に *-ā を付けて女性名にする処理による（女性の *-ā を付けた）。ラフカ語形は音変化再検討案 §2 の H0〜H7 による。",
+      "status": "採用済み",
+      "stemType": "-a幹",
+      "stems": {},
+      "usage": []
+    },
+    "780e1db6768e02ed": {
+      "section": "アルディア語圏の人名",
+      "grammar": "F / 固 / 単数のみ",
+      "etymology": "*lítʃ-ā\n男性名 Lič（*lítʃ-u）の祖語型に男性の語幹母音 *-u を女性の *-ā に替えた形",
+      "ald": "リッチ（綴りは推定：Lich）",
+      "relation": "",
+      "note": "2026-12-15 作者の辞書登録指示により採用。アルディア語由来の男性名 Lič の祖語型に *-ā を付けて女性名にする処理による（男性の語幹母音 *-u を女性の *-ā に替えた）。ラフカ語形は音変化再検討案 §2 の H0〜H7 による。",
+      "status": "採用済み",
+      "stemType": "-a幹",
+      "stems": {},
+      "usage": []
+    },
+    "44f41db19d4869ee": {
+      "section": "アルディア語圏の人名",
+      "grammar": "F / 固 / 単数のみ",
+      "etymology": "*léwlin-ā\n男性名 Lülin（*léwlin）の祖語型に女性の *-ā を付けた形",
+      "ald": "リュリン（綴りは推定：Luilin）",
+      "relation": "",
+      "note": "2026-12-15 作者の辞書登録指示により採用。アルディア語由来の男性名 Lülin の祖語型に *-ā を付けて女性名にする処理による（女性の *-ā を付けた）。ラフカ語形は音変化再検討案 §2 の H0〜H7 による。",
+      "status": "採用済み",
+      "stemType": "-a幹",
+      "stems": {},
+      "usage": []
+    },
+    "155c0ee87cec48e6": {
+      "section": "アルディア語圏の人名",
+      "grammar": "F / 固 / 単数のみ",
+      "etymology": "*nī́l-ā\n男性名 Nil（*nī́l-u）の祖語型に男性の語幹母音 *-u を女性の *-ā に替えた形",
+      "ald": "ニール（綴りは推定：Niel）",
+      "relation": "",
+      "note": "2026-12-15 作者の辞書登録指示により採用。アルディア語由来の男性名 Nil の祖語型に *-ā を付けて女性名にする処理による（男性の語幹母音 *-u を女性の *-ā に替えた）。ラフカ語形は音変化再検討案 §2 の H0〜H7 による。",
+      "status": "採用済み",
+      "stemType": "-a幹",
+      "stems": {},
+      "usage": []
+    },
+    "4babbe54da787680": {
+      "section": "アルディア語圏の人名",
+      "grammar": "F / 固 / 単数のみ",
+      "etymology": "*rénīl-ā\n男性名 Renil（*rénīl）の祖語型に女性の *-ā を付けた形",
+      "ald": "Réniel（レニール）",
+      "relation": "",
+      "note": "2026-12-15 作者の辞書登録指示により採用。アルディア語由来の男性名 Renil の祖語型に *-ā を付けて女性名にする処理による（女性の *-ā を付けた）。ラフカ語形は音変化再検討案 §2 の H0〜H7 による。",
+      "status": "採用済み",
+      "stemType": "-a幹",
+      "stems": {},
+      "usage": []
+    },
+    "8aebee64e4350fa3": {
+      "section": "アルディア語圏の人名",
+      "grammar": "F / 固 / 単数のみ",
+      "etymology": "*rū́s-ben-ā\n男性名 Rüsben（*rū́s-ben）の祖語型に女性の *-ā を付けた形",
+      "ald": "ルースベン（綴りは推定：Ruesben）",
+      "relation": "",
+      "note": "2026-12-15 作者の辞書登録指示により採用。アルディア語由来の男性名 Rüsben の祖語型に *-ā を付けて女性名にする処理による（女性の *-ā を付けた）。ラフカ語形は音変化再検討案 §2 の H0〜H7 による。二つの要素からなる名として最初の音節に強勢を置く。",
+      "status": "採用済み",
+      "stemType": "-a幹",
+      "stems": {},
+      "usage": []
+    },
+    "fa710beb5c2bc53c": {
+      "section": "アルディア語圏の人名",
+      "grammar": "F / 固 / 単数のみ",
+      "etymology": "*šélin-ā\n男性名 Šelin（*šélin）の祖語型に女性の *-ā を付けた形",
+      "ald": "Shélin（シェリン）",
+      "relation": "",
+      "note": "2026-12-15 作者の辞書登録指示により採用。アルディア語由来の男性名 Šelin の祖語型に *-ā を付けて女性名にする処理による（女性の *-ā を付けた）。ラフカ語形は音変化再検討案 §2 の H0〜H7 による。",
+      "status": "採用済み",
+      "stemType": "-a幹",
+      "stems": {},
+      "usage": []
+    },
+    "d978dee5bed12698": {
+      "section": "アルディア語圏の人名",
+      "grammar": "F / 固 / 単数のみ",
+      "etymology": "*tét-ā\n男性名 Tet（*tét-u）の祖語型に男性の語幹母音 *-u を女性の *-ā に替えた形",
+      "ald": "テト（綴りは推定：Tet）",
+      "relation": "",
+      "note": "2026-12-15 作者の辞書登録指示により採用。アルディア語由来の男性名 Tet の祖語型に *-ā を付けて女性名にする処理による（男性の語幹母音 *-u を女性の *-ā に替えた）。ラフカ語形は音変化再検討案 §2 の H0〜H7 による。",
+      "status": "採用済み",
+      "stemType": "-a幹",
+      "stems": {},
+      "usage": []
+    },
+    "a273758f61196827": {
+      "section": "アルディア語圏の人名",
+      "grammar": "F / 固 / 単数のみ",
+      "etymology": "*tōwén-ā\n男性名 Toven（*tōwén）の祖語型に女性の *-ā を付けた形",
+      "ald": "Torvén（トーヴェン）",
+      "relation": "",
+      "note": "2026-12-15 作者の辞書登録指示により採用。アルディア語由来の男性名 Toven の祖語型に *-ā を付けて女性名にする処理による（女性の *-ā を付けた）。ラフカ語形は音変化再検討案 §2 の H0〜H7 による。",
+      "status": "採用済み",
+      "stemType": "-a幹",
+      "stems": {},
+      "usage": []
+    },
+    "8ca6ea3e94efa299": {
+      "section": "アルディア語圏の人名",
+      "grammar": "F / 固 / 単数のみ",
+      "etymology": "*ūdél-ā\n男性名 Üdel（*ūdél）の祖語型に女性の *-ā を付けた形",
+      "ald": "Wēdél（ウーデル）",
+      "relation": "",
+      "note": "2026-12-15 作者の辞書登録指示により採用。アルディア語由来の男性名 Üdel の祖語型に *-ā を付けて女性名にする処理による（女性の *-ā を付けた）。ラフカ語形は音変化再検討案 §2 の H0〜H7 による。",
+      "status": "採用済み",
+      "stemType": "-a幹",
+      "stems": {},
+      "usage": []
+    },
+    "66cda3bb6392d3f1": {
+      "section": "アルディア語圏の人名",
+      "grammar": "F / 固 / 単数のみ",
+      "etymology": "*zélmaj-ā\n男性名 Zelme（*zélmaj）の祖語型に女性の *-ā を付けた形",
+      "ald": "Zelmá（ザルメイ）",
+      "relation": "",
+      "note": "2026-12-15 作者の辞書登録指示により採用。アルディア語由来の男性名 Zelme の祖語型に *-ā を付けて女性名にする処理による（女性の *-ā を付けた）。ラフカ語形は音変化再検討案 §2 の H0〜H7 による。",
+      "status": "採用済み",
+      "stemType": "-a幹",
+      "stems": {},
+      "usage": []
+    },
+    "86d3bed61b885d74": {
+      "section": "アルディア語圏の人名",
+      "grammar": "F / 固 / 単数のみ",
+      "etymology": "*zínzj-ā\n男性名 Zinz（*zínzj）の祖語型に女性の *-ā を付けた形",
+      "ald": "ジンジュ（作者の推定音：/zinzj/・/zjinzj/・/zinʒ/・/ʒinʒ/）",
+      "relation": "",
+      "note": "2026-12-15 作者の辞書登録指示により採用。アルディア語由来の男性名 Zinz の祖語型に *-ā を付けて女性名にする処理による（女性の *-ā を付けた）。ラフカ語形は音変化再検討案 §2 の H0〜H7 による。",
+      "status": "採用済み",
+      "stemType": "-a幹",
+      "stems": {},
+      "usage": []
+    },
+    "82433137cf225752": {
+      "section": "アルディア語圏の人名",
+      "grammar": "F / 固 / 単数のみ",
+      "etymology": "*félt-ā\n男性名 Felt（*félt-u）の祖語型に男性の語幹母音 *-u を女性の *-ā に替えた形",
+      "ald": "フェルト（綴りは推定：Felt）",
+      "relation": "",
+      "note": "2026-12-15 作者の辞書登録指示により採用。アルディア語由来の男性名 Felt の祖語型に *-ā を付けて女性名にする処理による（男性の語幹母音 *-u を女性の *-ā に替えた）。ラフカ語形は音変化再検討案 §2 の H0〜H7 による。",
+      "status": "採用済み",
+      "stemType": "-a幹",
       "stems": {},
       "usage": []
     }

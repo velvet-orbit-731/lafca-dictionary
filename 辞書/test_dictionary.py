@@ -32,8 +32,8 @@ class DictionaryTests(unittest.TestCase):
         catalog = lexicon.web_source.load()
         public = entry_model.browser_data(self.data)["entries"]
         self.assertEqual(public, catalog["entries"])
-        self.assertEqual(len(public), 1218)
-        self.assertEqual(len({e["id"] for e in public}), 1218)
+        self.assertEqual(len(public), 1244)
+        self.assertEqual(len({e["id"] for e in public}), 1244)
         self.assertNotIn("fissačovin", [e["head"] for e in public])
         self.assertFalse((entry_model.ROOT / "ラフカ語辞書.md").exists())
         self.assertFalse((entry_model.HERE / "edits.json").exists())
@@ -192,7 +192,7 @@ class DictionaryTests(unittest.TestCase):
         names = [e for e in self.entries if e["section"] == "固有人名"]
         self.assertEqual({e["head"] for e in names if e["gender"] == "M"}, male)
         self.assertEqual({e["head"] for e in names if e["gender"] == "F"}, female)
-        self.assertEqual(sum("人名" in e["tags"] for e in self.entries), 186)
+        self.assertEqual(sum("人名" in e["tags"] for e in self.entries), 212)
         self.assertEqual(sum("苗字" in e["tags"] for e in self.entries), 35)
         self.assertFalse(any({"人名", "苗字"} <= set(e["tags"]) for e in self.entries))
         for e in self.entries:
@@ -237,9 +237,18 @@ class DictionaryTests(unittest.TestCase):
     def test_ardia_sphere_names_keep_reconstructed_forms(self):
         given_m = set(
             "Ärik Brijü Colf Dajü Els Tet Isum Lülin Lič Nil Šelin Elven Derik Frenn Toven Leven Čävan Renil Üdel Berniž Zelme Hällan "
-            "Cenba Rüsben Zinz".split()
+            "Cenba Rüsben Zinz Felt".split()
         )
         given_f = set("Fina Vina Steqa Mälija Ešna Nilca Ordeja Vešca Senna Ilena Cwenija".split())
+        # 男性名の祖語型に *-ā を付けた女性名（Cenba は同形になるので作らない）。
+        feminine = {
+            "Ärik": "Ärica", "Berniž": "Berniža", "Brijü": "Brijeva", "Čävan": "Čävana", "Colf": "Colfa",
+            "Dajü": "Dajeva", "Derik": "Derica", "Els": "Elsa", "Elven": "Elvena", "Frenn": "Frenna",
+            "Hällan": "Hällana", "Isum": "Isuma", "Leven": "Levena", "Lič": "Liča", "Lülin": "Lülina",
+            "Nil": "Nila", "Renil": "Renila", "Rüsben": "Rüsbena", "Šelin": "Šelina", "Tet": "Teta",
+            "Toven": "Tovena", "Üdel": "Üdela", "Zelme": "Zelmäja", "Zinz": "Zinza", "Felt": "Felta",
+        }
+        given_f |= set(feminine.values())
         surnames = set(
             "Aca Drett Slop Cära Tilben Jesben Colon Triben Sölijen Ganra Nemörija Cäšijäm Telmova Imaben "
             "Waden Heštel Cornež Bresten Šalik Drahel Cwestan Milšen Haldrež Fonik Zersten Strelven Manell Velšat Greven Norden Plešik Avež Dremšel Trevin "
@@ -273,6 +282,8 @@ class DictionaryTests(unittest.TestCase):
             "Steqa": ["Steqa", "Steqan", "Steqar", "Steqo", "Steqal"],
             "Cenba": ["Cenba", "Cenban", "Cenbar", "Cenbu", "Cenbal"],
             "Zinz": ["Zinz", "Zinzen", "Zinzer", "Zinzu", "Zinzel"],
+            "Brijeva": ["Brijeva", "Brijevan", "Brijevar", "Brijevo", "Brijeval"],
+            "Zelmäja": ["Zelmäja", "Zelmäjan", "Zelmäjar", "Zelmäjo", "Zelmäjal"],
         }.items():
             self.assertEqual(
                 self.forms(head), dict(zip(["単数" + c for c in entry_model.CASES], expected))
@@ -283,7 +294,17 @@ class DictionaryTests(unittest.TestCase):
         self.assertEqual(self.entry("Nesis")["meaning"], "ネーシス（苗字）")
         self.assertEqual(self.entry("Lumit")["meaning"], "ルーミット（男性人名）")
         self.assertTrue({"Lümit", "Zinzü"}.isdisjoint(e["head"] for e in self.entries))
-        self.assertTrue({"Felt", "Misk"}.isdisjoint(e["head"] for e in names))
+        self.assertNotIn("Misk", {e["head"] for e in names})
+        self.assertEqual(self.entry("Felt")["meaning"], "フェルト（男性人名）")
+        self.assertEqual(self.entry("felt")["pos"], "小辞")
+        self.assertEqual(set(feminine), given_m - {"Cenba"})
+        for male, female in feminine.items():
+            with self.subTest(female=female):
+                base = self.entry(male)["protoForms"][0]
+                expected = base[:-2] + "-ā" if base.endswith("-u") else base + "-ā"
+                self.assertEqual(self.entry(female)["protoForms"], [expected])
+        self.assertEqual(self.entry("Šelina")["kana"], "シェリーナ")
+        self.assertEqual(self.entry("Rüsbena")["kana"], "リュスベナ")
 
     def test_collective_nouns_have_their_own_plural_only_paradigms(self):
         fixtures = {
@@ -640,9 +661,9 @@ class DictionaryTests(unittest.TestCase):
 
     def test_public_entry_ids_and_relation_targets(self):
         entries = entry_model.browser_data(self.data)["entries"]
-        self.assertEqual(len(entries), 1218)
+        self.assertEqual(len(entries), 1244)
         by_id = {e["id"]: e["head"] for e in entries}
-        self.assertEqual(len(by_id), 1218)
+        self.assertEqual(len(by_id), 1244)
         for entry in entries:
             for relation in entry["relations"]:
                 self.assertEqual(by_id[relation["id"]], relation["head"])
@@ -703,7 +724,7 @@ class DictionaryTests(unittest.TestCase):
         self.assertEqual(
             self.data["counts"],
             {
-                "名詞": 813,
+                "名詞": 839,
                 "代名詞": 2,
                 "動詞": 191,
                 "形容詞": 87,
