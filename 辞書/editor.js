@@ -124,18 +124,27 @@
     token.focus();
   }
 
+  // ブラウザの設定で保存領域が使えなくても、記憶しないログインは妨げない。
   function rememberToken(value) {
-    localStorage.setItem(
-      TOKEN_KEY,
-      JSON.stringify({
-        token: value,
-        expires: Date.now() + REMEMBER_MS,
-      }),
-    );
+    try {
+      localStorage.setItem(
+        TOKEN_KEY,
+        JSON.stringify({
+          token: value,
+          expires: Date.now() + REMEMBER_MS,
+        }),
+      );
+    } catch {
+      // 保存できなければ、このページの間だけ保持する。
+    }
   }
 
   function forgetToken() {
-    localStorage.removeItem(TOKEN_KEY);
+    try {
+      localStorage.removeItem(TOKEN_KEY);
+    } catch {
+      // 保存領域が使えなければ、消すものもない。
+    }
   }
 
   function readRemembered() {
@@ -1302,6 +1311,8 @@
       changesList.replaceChildren();
     } catch (error) {
       if (error.code === 'AUTH') {
+        // 公開時に無効と分かったトークンも、記憶から消す。
+        forgetToken();
         logout();
         showLogin(error.message);
       } else publishStatus.textContent = error.message;
