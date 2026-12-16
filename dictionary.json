@@ -172,6 +172,31 @@
       "tables": []
     },
     {
+      "id": "c7bdbd73157d3381",
+      "head": "-ess",
+      "kana": "エス",
+      "pos": "",
+      "kind": "接辞",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "宗教を表す接尾辞, 〜教\n主義を表す接尾辞, 〜主義",
+      "tags": [
+        "接尾辞"
+      ],
+      "gender": "",
+      "class": "",
+      "protoForms": [],
+      "relations": [
+        {
+          "title": "派生",
+          "head": "vijess",
+          "id": "6e0fee0c79cb5309"
+        }
+      ],
+      "senseTags": [],
+      "tables": []
+    },
+    {
       "id": "879826555bd03286",
       "head": "-ta",
       "kana": "タ",
@@ -131635,6 +131660,201 @@
       ]
     },
     {
+      "id": "9c26797fd82b6b06",
+      "head": "Vije",
+      "kana": "ヴィーイェ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "ヴィーイェ（男性人名）",
+      "tags": [
+        "名詞",
+        "男性",
+        "固定型",
+        "短語尾母音型",
+        "単数のみ",
+        "人名"
+      ],
+      "gender": "M",
+      "class": "固定型",
+      "protoForms": [],
+      "relations": [
+        {
+          "title": "派生",
+          "head": "vijess",
+          "id": "6e0fee0c79cb5309"
+        }
+      ],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "Vije"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "Vijen"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "Vijer"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "Viju"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "Vijel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6e0fee0c79cb5309",
+      "head": "vijess",
+      "kana": "ヴィーイェス",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "ヴィーエ教, ヴィーエきょう",
+      "tags": [
+        "名詞",
+        "男性",
+        "固定型",
+        "子音幹型",
+        "単数のみ"
+      ],
+      "gender": "M",
+      "class": "固定型",
+      "protoForms": [],
+      "relations": [
+        {
+          "title": "派生",
+          "head": "-ess",
+          "id": "c7bdbd73157d3381"
+        },
+        {
+          "title": "派生",
+          "head": "Vije",
+          "id": "9c26797fd82b6b06"
+        }
+      ],
+      "senseTags": [
+        {
+          "meaning": "ヴィーエ教, ヴィーエきょう",
+          "tags": [
+            "不可算"
+          ]
+        }
+      ],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "vijess"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "vijessen"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "vijesser"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "vijessu"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "vijessel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "a26885992d0903ef",
       "head": "vilira",
       "kana": "ヴィリーラ",
@@ -163850,6 +164070,43 @@
       "note": "2026-12-15 作者の辞書登録指示により採用。アルディア語由来の男性名 Felt の祖語型に *-ā を付けて女性名にする処理による（男性の語幹母音 *-u を女性の *-ā に替えた）。ラフカ語形は音変化再検討案 §2 の H0〜H7 による。",
       "status": "採用済み",
       "stemType": "-a幹",
+      "stems": {},
+      "usage": []
+    },
+    "9c26797fd82b6b06": {
+      "section": "借用人名",
+      "grammar": "M / 固 / -e幹・短語尾 / 単数のみ",
+      "etymology": "OA *Vije（推定）からの文語借用",
+      "ald": "",
+      "relation": "",
+      "note": "ヴィーエ教の開祖ヴィーエ（亜空世界Wiki「ヴィーエ教(新)」）。経典では、名は「旅」を意味するとされる。OA の形 *Vije は推定で、政治語彙の造語案第3版 §2.1 の対応により語末の短い -e を保つ（pfade と同じ。継承語なら hor のように落ちる）。在来語 vij「旅」と同源の二重語で、斜格 Vijen・Vijer・Viju・Vijel は vij の単数斜格と同形。2026-12-16、作者の辞書登録指示により採用。",
+      "status": "採用済み",
+      "stemType": "-e幹",
+      "stems": {},
+      "usage": []
+    },
+    "c7bdbd73157d3381": {
+      "section": "接辞・派生表現",
+      "grammar": "名詞接尾辞",
+      "etymology": "OA *-ess（推定）からの文語借用",
+      "ald": "",
+      "relation": "",
+      "note": "文法8.1 から独立項目として収録。人名に付けてその人を開祖とする宗教を、名詞に付けて主義・教義を表す男性名詞（固定型）を作る。母音で終わる語に付けるときは末尾の母音を落とす（Vije → vijess）。アルディア語の宗教名 viess（ヴィーエ教）・hatiess（アーティア教）・quechess（空教）・skewess（イスミズラーク）に見える -ess を、古アルディア語経由の宗教・学術語の接尾辞として借りたもの。s 一つで取り入れると複数語尾 -es と区別できなくなるため、書かれた形に倣って ss とした。読みは作者の指定で促音を入れない。2026-12-16、作者の辞書登録指示により採用。",
+      "status": "文法記載",
+      "stemType": "",
+      "stems": {},
+      "usage": [],
+      "derivation": "男性名詞"
+    },
+    "6e0fee0c79cb5309": {
+      "section": "名詞",
+      "grammar": "M / 固 / 単数のみ",
+      "etymology": "Vije ＋ -ess",
+      "ald": "",
+      "relation": "",
+      "note": "Vije の末尾の母音を落として -ess を付けた語。アルディア語の viess（ヴィーエ教）に当たる。読み「ヴィーイェス」は作者の指定（転写規則では ss を促音で写すが、-ess では入れない）。2026-12-16、作者の辞書登録指示により採用。",
+      "status": "採用済み",
+      "stemType": "子音幹",
       "stems": {},
       "usage": []
     }

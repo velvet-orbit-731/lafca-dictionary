@@ -32,8 +32,8 @@ class DictionaryTests(unittest.TestCase):
         catalog = lexicon.web_source.load()
         public = entry_model.browser_data(self.data)["entries"]
         self.assertEqual(public, catalog["entries"])
-        self.assertEqual(len(public), 1244)
-        self.assertEqual(len({e["id"] for e in public}), 1244)
+        self.assertEqual(len(public), 1247)
+        self.assertEqual(len({e["id"] for e in public}), 1247)
         self.assertNotIn("fissačovin", [e["head"] for e in public])
         self.assertFalse((entry_model.ROOT / "ラフカ語辞書.md").exists())
         self.assertFalse((entry_model.HERE / "edits.json").exists())
@@ -80,7 +80,7 @@ class DictionaryTests(unittest.TestCase):
 
     def test_noun_classes_are_not_umlaut_classes(self):
         classes = Counter(e["class"] for e in self.entries if e["section"] == "名詞")
-        self.assertEqual(classes, {"固定型": 396, "Ⅰ型": 19, "Ⅱ型": 137, "不規則型": 5})
+        self.assertEqual(classes, {"固定型": 397, "Ⅰ型": 19, "Ⅱ型": 137, "不規則型": 5})
         self.assertEqual(self.entry("amalbuh")["class"], "固定型")
         self.assertEqual(self.forms("amalbuh")["単数与格"], "amalbüher")
         self.assertEqual(self.entry("blaclor")["class"], "Ⅱ型")
@@ -88,7 +88,7 @@ class DictionaryTests(unittest.TestCase):
 
     def test_borrowed_personal_names_preserve_source_gender_and_stems(self):
         male = set(
-            "Vih Fetel Ivos Dalten Cerzes Hort Cral Jüven Jomer Begit Rur Gošmen Gör Solük Magel Gavert Ulad Halnük Conoh Davarük Mis Petres Oš Calmon Igul Idrit Badre Lumit Jutvan Cevan Javen".split()
+            "Vih Fetel Ivos Dalten Cerzes Hort Cral Jüven Jomer Begit Rur Gošmen Gör Solük Magel Gavert Ulad Halnük Conoh Davarük Mis Petres Oš Calmon Igul Idrit Badre Lumit Jutvan Cevan Javen Vije".split()
         )
         female = set(
             "Halša Fläja Lena Maleš Alica Izveša Amina Trina Cohana Tena Soviza Nazvisa Lepel Jörgina Šena".split()
@@ -115,6 +115,7 @@ class DictionaryTests(unittest.TestCase):
             "Badre": ["Badre", "Badren", "Badrer", "Badru", "Badrel"],
             "Oš": ["Oš", "Ošen", "Öšer", "Ošu", "Ošel"],
             "Šena": ["Šena", "Šenan", "Šenar", "Šeno", "Šenal"],
+            "Vije": ["Vije", "Vijen", "Vijer", "Viju", "Vijel"],
         }.items():
             self.assertEqual(
                 self.forms(head), dict(zip(["単数" + c for c in entry_model.CASES], forms))
@@ -192,7 +193,7 @@ class DictionaryTests(unittest.TestCase):
         names = [e for e in self.entries if e["section"] == "固有人名"]
         self.assertEqual({e["head"] for e in names if e["gender"] == "M"}, male)
         self.assertEqual({e["head"] for e in names if e["gender"] == "F"}, female)
-        self.assertEqual(sum("人名" in e["tags"] for e in self.entries), 212)
+        self.assertEqual(sum("人名" in e["tags"] for e in self.entries), 213)
         self.assertEqual(sum("苗字" in e["tags"] for e in self.entries), 35)
         self.assertFalse(any({"人名", "苗字"} <= set(e["tags"]) for e in self.entries))
         for e in self.entries:
@@ -348,6 +349,8 @@ class DictionaryTests(unittest.TestCase):
         expected.update({"pesclota", "šwešäta", "vemp", "Worel"})
         # 2026-12-10 に登録した基礎語彙のうち、単数のみの名詞。
         expected.update("gwärs loms luqta pavo tone broč cütiz ciban žak väsple šümom zucek hlohta žif šolžgagüb".split())
+        # 2026-12-16 に登録した宗教名。
+        expected.add("vijess")
         self.assertEqual(
             {e["head"] for e in self.entries if e["numberRestriction"] == "singular"}, expected
         )
@@ -661,15 +664,15 @@ class DictionaryTests(unittest.TestCase):
 
     def test_public_entry_ids_and_relation_targets(self):
         entries = entry_model.browser_data(self.data)["entries"]
-        self.assertEqual(len(entries), 1244)
+        self.assertEqual(len(entries), 1247)
         by_id = {e["id"]: e["head"] for e in entries}
-        self.assertEqual(len(by_id), 1244)
+        self.assertEqual(len(by_id), 1247)
         for entry in entries:
             for relation in entry["relations"]:
                 self.assertEqual(by_id[relation["id"]], relation["head"])
         self.assertIn("banüj", [r["head"] for r in self.entry("banujen")["relations"]])
         titles = Counter(r["title"] for e in entries for r in e["relations"])
-        self.assertEqual(titles, {"派生": 584, "集合名詞": 3, "対応する単数": 3, "類義": 4})
+        self.assertEqual(titles, {"派生": 588, "集合名詞": 3, "対応する単数": 3, "類義": 4})
         # 派生関係は自己参照・重複・片側だけの登録にしない。
         full_by_id = {e["id"]: e for e in entries}
         for entry in entries:
@@ -724,7 +727,7 @@ class DictionaryTests(unittest.TestCase):
         self.assertEqual(
             self.data["counts"],
             {
-                "名詞": 839,
+                "名詞": 841,
                 "代名詞": 2,
                 "動詞": 191,
                 "形容詞": 87,
@@ -734,7 +737,7 @@ class DictionaryTests(unittest.TestCase):
                 "接続詞": 10,
                 "小辞": 16,
                 "間投詞": 8,
-                "接辞": 6,
+                "接辞": 7,
                 "慣用句": 3,
             },
         )
@@ -853,10 +856,35 @@ class DictionaryTests(unittest.TestCase):
             self.assertIn({"title": "派生", "head": child, "id": b["id"]}, a["relations"])
             self.assertIn({"title": "派生", "head": parent, "id": a["id"]}, b["relations"])
 
+    def test_religion_suffix_ess_and_vijess(self):
+        # 2026-12-16 登録。-ess は宗教・主義を表す男性名詞を作り、母音で終わる語では末尾の母音を落とす。
+        ess, vije, vijess = self.entry("-ess"), self.entry("Vije"), self.entry("vijess")
+        self.assertEqual((ess["kind"], ess["pos"]), ("接辞", ""))
+        self.assertEqual(
+            (vijess["pos"], vijess["gender"], vijess["class"], vijess["numberRestriction"]),
+            ("名詞", "M", "固定型", "singular"),
+        )
+        self.assertEqual(
+            self.forms("vijess"),
+            dict(zip(["単数" + c for c in entry_model.CASES],
+                     ["vijess", "vijessen", "vijesser", "vijessu", "vijessel"])),
+        )
+        # 斜格は vij「旅」の単数斜格と同形になる。
+        vij = self.forms("vij")
+        for case in entry_model.CASES[1:]:
+            self.assertEqual(self.forms("Vije")["単数" + case].lower(), vij["単数" + case])
+        # 読みは作者の指定で ss を促音にしない。
+        self.assertEqual((ess["kana"], vije["kana"], vijess["kana"]), ("エス", "ヴィーイェ", "ヴィーイェス"))
+        self.assertEqual(vije["meaning"], "ヴィーイェ（男性人名）")
+        for parent in ("-ess", "Vije"):
+            a = self.entry(parent)
+            self.assertIn({"title": "派生", "head": "vijess", "id": vijess["id"]}, a["relations"])
+            self.assertIn({"title": "派生", "head": parent, "id": a["id"]}, vijess["relations"])
+
     def test_entry_kinds_are_independent_of_pos(self):
         affixes = [e for e in self.entries if e["kind"] == "接辞"]
         self.assertEqual(
-            {e["head"] for e in affixes}, {"el-", "-a", "-el", "-ela", "-en", "-ta"}
+            {e["head"] for e in affixes}, {"el-", "-a", "-el", "-ela", "-en", "-ess", "-ta"}
         )
         self.assertTrue(all(e["pos"] == "" and e["gender"] == "" for e in affixes))
         e = self.entry("zen pfor")

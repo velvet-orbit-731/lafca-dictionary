@@ -184,7 +184,7 @@ const out = fs.mkdtempSync(path.join(os.tmpdir(), 'lafca-dictionary-'));
       })
       .click();
     await page.fill('#query', '');
-    assert.match(await page.locator('#count').textContent(), /^212 件/);
+    assert.match(await page.locator('#count').textContent(), /^213 件/);
     await page.selectOption('#gender', 'F');
     assert.match(await page.locator('#count').textContent(), /^64 件/);
     await search('Öšer');
