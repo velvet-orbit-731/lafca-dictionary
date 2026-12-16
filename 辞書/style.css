@@ -665,6 +665,14 @@ textarea {
 #owner-login label {
   margin-top: 16px;
 }
+#owner-login .remember-token {
+  margin-top: 10px;
+}
+#owner-login .remember-token input {
+  width: auto;
+  margin: 0 4px 0 0;
+  vertical-align: middle;
+}
 #owner-login button {
   margin-right: 8px;
 }

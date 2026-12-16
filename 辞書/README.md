@@ -59,7 +59,7 @@ GitHub Pages版：[ラフカ語辞書](https://velvet-orbit-731.github.io/lafca-
 
 編集できるのは所有者 `velvet-orbit-731`（GitHubユーザーID `337917858`）のみ。GitHubの認証済みユーザーAPIと専用リポジトリの所有者・編集権限を確認して編集画面を開き、公開保存のたびに再確認する。第三者による公開ファイルの変更はGitHub側のリポジトリ権限で拒否される。共同編集者・書き込み用デプロイキーを追加しない。
 
-所有者ログインには、この専用リポジトリだけを対象にしたfine-grained personal access tokenを使う。必要な権限はContentsのRead and write。作成リンクはログイン画面にある。トークンをチャットや辞書データへ記載しない。トークンはそのページのメモリー内だけで保持し、入力欄・ブラウザーの保存領域・バックアップ・公開データに残さない。「編集を終了」またはページを移動すると破棄し、再読み込み後は再認証する。未公開の下書きは端末に保持し、所有者が再認証した後で復元する。[GitHub公式のトークン管理](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)を参照。
+所有者ログインには、この専用リポジトリだけを対象にしたfine-grained personal access tokenを使う。必要な権限はContentsのRead and write。作成リンクはログイン画面にある。トークンをチャットや辞書データへ記載しない。トークンは通常そのページのメモリー内だけで保持し、入力欄・バックアップ・公開データには残さない。ページを移動すると破棄し、再読み込み後は再認証する。ログイン画面で「このブラウザに30日間記憶する」を選んだときだけ、そのブラウザーの保存領域に30日の期限つきで残し、次に開いたとき自動で所有者を確認して編集を始める。期限切れ・無効になったトークンと「編集を終了」を押したときは消す。共用の端末では記憶しない。未公開の下書きは端末に保持し、所有者が再認証した後で復元する。[GitHub公式のトークン管理](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)を参照。
 
 保存時は最新mainを読み、別の語の変更を統合する。同じ語が他の端末で更新されていたら上書きを止める。削除は下書きの after:null と公開版 dictionary.json の deletedIds で保持し、再生成時にも適用する。HTML・dictionary.json・version.jsonは一つのコミットにまとめ、mainを強制更新しない。通信失敗時は端末の変更を保持する。途中で応答が失われた場合も再保存できる。
 
