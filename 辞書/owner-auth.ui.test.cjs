@@ -182,9 +182,88 @@ const { mockOwner, login } = require('./editor-auth.test-helper.cjs');
     });
     assert.ok(await page.locator('.editor-toolbar').isHidden());
     assert.equal(await page.locator('.sense-meaning').textContent(), before.meaning);
+    // Remembering the token is opt-in, limited to 30 days, and cleared by ending editing,
+    // expiry or a rejected token.
+    const TOKEN_KEY = 'lafca-dictionary:owner-token:v1',
+      DAY = 24 * 60 * 60 * 1000;
+    const stored = () => page.evaluate((k) => localStorage.getItem(k), TOKEN_KEY);
+    const toolbarShown = () =>
+      page.waitForFunction(() => !document.querySelector('.editor-toolbar').hidden);
+    const store = (value) =>
+      page.evaluate(([k, v]) => localStorage.setItem(k, JSON.stringify(v)), [TOKEN_KEY, value]);
+    await page.click('#edit-mode');
+    assert.equal(await page.isChecked('#remember-token'), false);
+    await page.fill('#github-token', 'remembered-token');
+    await page.check('#remember-token');
+    await page.click('#owner-login-submit');
+    await toolbarShown();
+    const saved = JSON.parse(await stored());
+    assert.equal(saved.token, 'remembered-token');
+    assert.ok(saved.expires > Date.now() + 29 * DAY && saved.expires <= Date.now() + 30 * DAY);
+    assert.equal(await page.inputValue('#github-token'), '');
+    await page.reload();
+    await toolbarShown();
+    assert.equal(await page.textContent('#edit-mode'), '編集を終了');
+    await page.fill('#query', 'fissa');
+    await page.check('input[name=mode][value=exact]');
+    assert.equal(await page.locator('.sense-meaning').textContent(), after.meaning);
+    await page.evaluate(() => {
+      window.dispatchEvent(
+        new PageTransitionEvent('pagehide', {
+          persisted: true,
+        }),
+      );
+    });
+    assert.ok(await page.locator('.editor-toolbar').isHidden());
+    await page.evaluate(() => {
+      window.dispatchEvent(
+        new PageTransitionEvent('pageshow', {
+          persisted: true,
+        }),
+      );
+    });
+    await toolbarShown();
+    await page.click('#edit-mode');
+    assert.equal(await stored(), null);
+    await page.reload();
+    assert.ok(await page.locator('.editor-toolbar').isHidden());
+    requests.length = 0;
+    await store({
+      token: 'old-token',
+      expires: Date.now() - 1000,
+    });
+    await page.reload();
+    assert.equal(await stored(), null);
+    assert.ok(await page.locator('.editor-toolbar').isHidden());
+    await store({
+      token: 'far-future-token',
+      expires: Date.now() + 365 * DAY,
+    });
+    await page.reload();
+    assert.equal(await stored(), null);
+    assert.deepEqual(requests, []);
+    await page.unrouteAll({
+      behavior: 'wait',
+    });
+    await page.route('https://api.github.com/**', (route) =>
+      route.fulfill({
+        status: 401,
+        contentType: 'application/json',
+        body: '{}',
+      }),
+    );
+    await store({
+      token: 'revoked-token',
+      expires: Date.now() + DAY,
+    });
+    await page.reload();
+    await page.waitForFunction(() => document.querySelector('#owner-login').open);
+    assert.ok((await page.textContent('#login-status')).includes('記憶していたトークン'));
+    assert.equal(await stored(), null);
+    assert.ok(await page.locator('.editor-toolbar').isHidden());
     assert.deepEqual(errors, []);
     console.log(
-      'Owner authentication: anonymous/foreign accounts blocked, drafts protected, cancellation/reload/logout lock editor; no stored credentials: OK',
+      'Owner authentication: anonymous/foreign accounts blocked, drafts protected, cancellation/reload/logout lock editor; credentials stored only when remembered, for 30 days at most: OK',
     );
   } finally {
     await browser.close();

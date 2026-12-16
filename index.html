@@ -674,6 +674,14 @@ textarea {
 #owner-login label {
   margin-top: 16px;
 }
+#owner-login .remember-token {
+  margin-top: 10px;
+}
+#owner-login .remember-token input {
+  width: auto;
+  margin: 0 4px 0 0;
+  vertical-align: middle;
+}
 #owner-login button {
   margin-right: 8px;
 }
@@ -3130,7 +3138,11 @@ render();
   const E = LafcaEditor,
     K = LafcaKana,
     M = LafcaMorphology,
-    KEY = 'lafca-dictionary:edits:v1';
+    KEY = 'lafca-dictionary:edits:v1',
+    // 所有者が「記憶する」を選んだときだけ、このブラウザにトークンを期限つきで保存する。
+    TOKEN_KEY = 'lafca-dictionary:owner-token:v1',
+    REMEMBER_DAYS = 30,
+    REMEMBER_MS = REMEMBER_DAYS * 24 * 60 * 60 * 1000;
   let model = null,
     previousGenerated = [],
     automaticError = '';
@@ -3156,8 +3168,11 @@ render();
     return b;
   }
   const mode = button('所有者ログイン', () => {
-    if (ownerToken) logout();
-    else showLogin();
+    if (ownerToken) {
+      // 明示的に編集を終了したときは、記憶したトークンも消す。
+      forgetToken();
+      logout();
+    } else showLogin();
   });
   mode.id = 'edit-mode';
   $('stat').after(mode);
@@ -3212,6 +3227,11 @@ render();
   token.spellcheck = false;
   token.required = true;
   tokenLabel.append(token);
+  const rememberLabel = node('label', '', 'remember-token'),
+    remember = node('input');
+  remember.type = 'checkbox';
+  remember.id = 'remember-token';
+  rememberLabel.append(remember, ' このブラウザに' + REMEMBER_DAYS + '日間記憶する');
   const loginButton = node('button', 'ログイン', 'primary');
   loginButton.type = 'submit';
   loginButton.id = 'owner-login-submit';
@@ -3219,7 +3239,13 @@ render();
     authInfo,
     link,
     tokenLabel,
-    node('p', 'トークンは保存せず、編集を終了すると破棄します。'),
+    rememberLabel,
+    node(
+      'p',
+      '記憶しない場合、トークンは保存せず、ページを閉じるか編集を終了すると破棄します。記憶した場合は' +
+        REMEMBER_DAYS +
+        '日間このブラウザに残り、「編集を終了」で消えます。共用の端末では記憶しないでください。',
+    ),
     loginStatus,
     loginButton,
     button('キャンセル', () => loginDialog.close()),
@@ -3228,8 +3254,78 @@ render();
 
   function showLogin(message = '') {
     loginStatus.textContent = message;
+    remember.checked = false;
     loginDialog.showModal();
     token.focus();
+  }
+
+  function rememberToken(value) {
+    localStorage.setItem(
+      TOKEN_KEY,
+      JSON.stringify({
+        token: value,
+        expires: Date.now() + REMEMBER_MS,
+      }),
+    );
+  }
+
+  function forgetToken() {
+    localStorage.removeItem(TOKEN_KEY);
+  }
+
+  function readRemembered() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(TOKEN_KEY) || 'null');
+      if (
+        saved &&
+        typeof saved.token === 'string' &&
+        saved.token.trim() &&
+        Number.isFinite(saved.expires) &&
+        saved.expires > Date.now() &&
+        saved.expires <= Date.now() + REMEMBER_MS
+      )
+        return saved.token.trim();
+    } catch {
+      // 壊れた値は下で消す。
+    }
+    forgetToken();
+    return '';
+  }
+
+  function startEditing(credential) {
+    ownerToken = credential;
+    editing = true;
+    toolbar.hidden = false;
+    mode.textContent = '編集を終了';
+    if (loginDialog.open) loginDialog.close();
+    try {
+      draft = readDraft();
+      refresh();
+    } catch {
+      fail(new Error('保存済みの変更を読み込めません。元の保存内容は保持しています。'));
+    }
+  }
+
+  // 記憶したトークンがあれば、開いたときに所有者を確かめて編集を始める。
+  async function resumeRemembered() {
+    if (ownerToken) return;
+    let credential = readRemembered();
+    if (!credential) return;
+    const attempt = ++loginAttempt;
+    try {
+      await LafcaGitHub.authenticate(credential);
+      if (attempt !== loginAttempt || ownerToken) return;
+      startEditing(credential);
+    } catch (error) {
+      if (attempt !== loginAttempt) return;
+      if (error.code === 'AUTH') {
+        // 期限切れや取り消されたトークンは残さない。通信の失敗なら次に開いたとき再度試す。
+        forgetToken();
+        showLogin('記憶していたトークンが使えなくなりました。' + error.message);
+      }
+    } finally {
+      credential = '';
+    }
   }
 
   function requireOwner() {
@@ -3250,17 +3346,9 @@ render();
     try {
       await LafcaGitHub.authenticate(credential);
       if (attempt !== loginAttempt || !loginDialog.open) return;
-      ownerToken = credential;
-      editing = true;
-      toolbar.hidden = false;
-      mode.textContent = '編集を終了';
-      loginDialog.close();
-      try {
-        draft = readDraft();
-        refresh();
-      } catch {
-        fail(new Error('保存済みの変更を読み込めません。元の保存内容は保持しています。'));
-      }
+      if (remember.checked) rememberToken(credential);
+      else forgetToken();
+      startEditing(credential);
     } catch (error) {
       if (attempt === loginAttempt) loginStatus.textContent = error.message;
     } finally {
@@ -3290,8 +3378,12 @@ render();
     changesList.replaceChildren();
     refresh();
   }
-  // Clear the credential on navigation, including a page kept in the back/forward cache.
+  // Clear the in-memory credential on navigation, including a page kept in the back/forward cache.
+  // A remembered token stays in this browser until it expires or the owner ends editing.
   window.addEventListener('pagehide', logout);
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) resumeRemembered();
+  });
   const editor = dialog('entry-editor', '語彙を編集'),
     form = node('form');
   const errors = node('p', '', 'edit-error');
@@ -4411,6 +4503,7 @@ render();
     return controls;
   };
   refresh();
+  resumeRemembered();
 })();
 </script>
 </body>
