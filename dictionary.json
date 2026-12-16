@@ -191,6 +191,21 @@
           "title": "派生",
           "head": "vijess",
           "id": "6e0fee0c79cb5309"
+        },
+        {
+          "title": "派生",
+          "head": "hatijess",
+          "id": "8034d35907768931"
+        },
+        {
+          "title": "派生",
+          "head": "cwečess",
+          "id": "27299d5fb69ff80a"
+        },
+        {
+          "title": "派生",
+          "head": "scevess",
+          "id": "290832453f46ad81"
         }
       ],
       "senseTags": [],
@@ -21906,6 +21921,104 @@
                 {
                   "label": "単数再帰格",
                   "value": "cütizel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "27299d5fb69ff80a",
+      "head": "cwečess",
+      "kana": "クウェーチェス",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "空教, くうきょう",
+      "tags": [
+        "名詞",
+        "男性",
+        "固定型",
+        "子音幹型",
+        "単数のみ"
+      ],
+      "gender": "M",
+      "class": "固定型",
+      "protoForms": [],
+      "relations": [
+        {
+          "title": "派生",
+          "head": "-ess",
+          "id": "c7bdbd73157d3381"
+        }
+      ],
+      "senseTags": [
+        {
+          "meaning": "空教, くうきょう",
+          "tags": [
+            "不可算"
+          ]
+        }
+      ],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "cwečess"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "cwečessen"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "cwečesser"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "cwečessu"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "cwečessel"
                 }
               ]
             }
@@ -50747,6 +50860,104 @@
                 {
                   "label": "動名詞複数再帰格",
                   "value": "heršädils"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8034d35907768931",
+      "head": "hatijess",
+      "kana": "ハティーイェス",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "アーティア教, アーティアきょう",
+      "tags": [
+        "名詞",
+        "男性",
+        "固定型",
+        "子音幹型",
+        "単数のみ"
+      ],
+      "gender": "M",
+      "class": "固定型",
+      "protoForms": [],
+      "relations": [
+        {
+          "title": "派生",
+          "head": "-ess",
+          "id": "c7bdbd73157d3381"
+        }
+      ],
+      "senseTags": [
+        {
+          "meaning": "アーティア教, アーティアきょう",
+          "tags": [
+            "不可算"
+          ]
+        }
+      ],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "hatijess"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "hatijessen"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "hatijesser"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "hatijessu"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "hatijessel"
                 }
               ]
             }
@@ -100015,6 +100226,104 @@
                 {
                   "label": "複数再帰格",
                   "value": "scernels"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "290832453f46ad81",
+      "head": "scevess",
+      "kana": "スケーヴェス",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "singular",
+      "meaning": "イスミズラーク",
+      "tags": [
+        "名詞",
+        "男性",
+        "固定型",
+        "子音幹型",
+        "単数のみ"
+      ],
+      "gender": "M",
+      "class": "固定型",
+      "protoForms": [],
+      "relations": [
+        {
+          "title": "派生",
+          "head": "-ess",
+          "id": "c7bdbd73157d3381"
+        }
+      ],
+      "senseTags": [
+        {
+          "meaning": "イスミズラーク",
+          "tags": [
+            "不可算"
+          ]
+        }
+      ],
+      "inflection": {
+        "version": 1,
+        "settings": {
+          "nounPattern": "auto"
+        },
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "scevess"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "scevessen"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "scevesser"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "scevessu"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "scevessel"
                 }
               ]
             }
@@ -164105,6 +164414,42 @@
       "ald": "",
       "relation": "",
       "note": "Vije の末尾の母音を落として -ess を付けた語。アルディア語の viess（ヴィーエ教）に当たる。読み「ヴィーイェス」は作者の指定（転写規則では ss を促音で写すが、-ess では入れない）。2026-12-16、作者の辞書登録指示により採用。",
+      "status": "採用済み",
+      "stemType": "子音幹",
+      "stems": {},
+      "usage": []
+    },
+    "8034d35907768931": {
+      "section": "名詞",
+      "grammar": "M / 固 / 単数のみ",
+      "etymology": "OA *hatijess（推定。Ald. hatiess）",
+      "ald": "",
+      "relation": "",
+      "note": "アーティア教（亜空世界Wiki「アーティア教」。Hatia は古グレノム語で「祝福」）。古アルディア語の宗教名を政治語彙の造語案第3版 §2.1 の対応で写した文語借用。Hatia の末尾の a を落として -ess を付け、i の後に緩衝子音 j を挟んだ形（文法書 1.7.4）。東の古グレノム語から直接借りたとしても同じ形になる。アルディア語の viess・hatiess に対し、ラフカ語では vijess・hatijess が並ぶ。読みは -ess の規則（作者の指定）で促音を入れない。2026-12-16、作者の辞書登録指示により採用。",
+      "status": "採用済み",
+      "stemType": "子音幹",
+      "stems": {},
+      "usage": []
+    },
+    "27299d5fb69ff80a": {
+      "section": "名詞",
+      "grammar": "M / 固 / 単数のみ",
+      "etymology": "OA *quechess（推定。Ald. quechess）",
+      "ald": "",
+      "relation": "",
+      "note": "空教（亜空世界Wiki「空教」。ドゥール語 Khudo、クゥード）。古アルディア語の宗教名を政治語彙の造語案第3版 §2.1 の対応で写した文語借用。qu［kʷ］を cw（cwen と同じ綴り）、ch を č に写す。読みは -ess の規則（作者の指定）で促音を入れない。2026-12-16、作者の辞書登録指示により採用。",
+      "status": "採用済み",
+      "stemType": "子音幹",
+      "stems": {},
+      "usage": []
+    },
+    "290832453f46ad81": {
+      "section": "名詞",
+      "grammar": "M / 固 / 単数のみ",
+      "etymology": "OA *skewess（推定。Ald. skewess）",
+      "ald": "",
+      "relation": "",
+      "note": "イスミズラーク（亜空世界Wiki「イスミズラーク」。アルディア語の skewess はイシビテン語などの呼び名スケウェドゥに由来）。古アルディア語の宗教名を政治語彙の造語案第3版 §2.1 の対応で写した文語借用。sk を sc に写す。母音間の w は作者の指定で v とした（音をそのまま写せば scewess）。読みは -ess の規則（作者の指定）で促音を入れない。2026-12-16、作者の辞書登録指示により採用。",
       "status": "採用済み",
       "stemType": "子音幹",
       "stems": {},

@@ -32,8 +32,8 @@ class DictionaryTests(unittest.TestCase):
         catalog = lexicon.web_source.load()
         public = entry_model.browser_data(self.data)["entries"]
         self.assertEqual(public, catalog["entries"])
-        self.assertEqual(len(public), 1247)
-        self.assertEqual(len({e["id"] for e in public}), 1247)
+        self.assertEqual(len(public), 1250)
+        self.assertEqual(len({e["id"] for e in public}), 1250)
         self.assertNotIn("fissačovin", [e["head"] for e in public])
         self.assertFalse((entry_model.ROOT / "ラフカ語辞書.md").exists())
         self.assertFalse((entry_model.HERE / "edits.json").exists())
@@ -80,7 +80,7 @@ class DictionaryTests(unittest.TestCase):
 
     def test_noun_classes_are_not_umlaut_classes(self):
         classes = Counter(e["class"] for e in self.entries if e["section"] == "名詞")
-        self.assertEqual(classes, {"固定型": 397, "Ⅰ型": 19, "Ⅱ型": 137, "不規則型": 5})
+        self.assertEqual(classes, {"固定型": 400, "Ⅰ型": 19, "Ⅱ型": 137, "不規則型": 5})
         self.assertEqual(self.entry("amalbuh")["class"], "固定型")
         self.assertEqual(self.forms("amalbuh")["単数与格"], "amalbüher")
         self.assertEqual(self.entry("blaclor")["class"], "Ⅱ型")
@@ -350,7 +350,7 @@ class DictionaryTests(unittest.TestCase):
         # 2026-12-10 に登録した基礎語彙のうち、単数のみの名詞。
         expected.update("gwärs loms luqta pavo tone broč cütiz ciban žak väsple šümom zucek hlohta žif šolžgagüb".split())
         # 2026-12-16 に登録した宗教名。
-        expected.add("vijess")
+        expected.update({"vijess", "hatijess", "cwečess", "scevess"})
         self.assertEqual(
             {e["head"] for e in self.entries if e["numberRestriction"] == "singular"}, expected
         )
@@ -664,15 +664,15 @@ class DictionaryTests(unittest.TestCase):
 
     def test_public_entry_ids_and_relation_targets(self):
         entries = entry_model.browser_data(self.data)["entries"]
-        self.assertEqual(len(entries), 1247)
+        self.assertEqual(len(entries), 1250)
         by_id = {e["id"]: e["head"] for e in entries}
-        self.assertEqual(len(by_id), 1247)
+        self.assertEqual(len(by_id), 1250)
         for entry in entries:
             for relation in entry["relations"]:
                 self.assertEqual(by_id[relation["id"]], relation["head"])
         self.assertIn("banüj", [r["head"] for r in self.entry("banujen")["relations"]])
         titles = Counter(r["title"] for e in entries for r in e["relations"])
-        self.assertEqual(titles, {"派生": 588, "集合名詞": 3, "対応する単数": 3, "類義": 4})
+        self.assertEqual(titles, {"派生": 594, "集合名詞": 3, "対応する単数": 3, "類義": 4})
         # 派生関係は自己参照・重複・片側だけの登録にしない。
         full_by_id = {e["id"]: e for e in entries}
         for entry in entries:
@@ -727,7 +727,7 @@ class DictionaryTests(unittest.TestCase):
         self.assertEqual(
             self.data["counts"],
             {
-                "名詞": 841,
+                "名詞": 844,
                 "代名詞": 2,
                 "動詞": 191,
                 "形容詞": 87,
@@ -880,6 +880,21 @@ class DictionaryTests(unittest.TestCase):
             a = self.entry(parent)
             self.assertIn({"title": "派生", "head": "vijess", "id": vijess["id"]}, a["relations"])
             self.assertIn({"title": "派生", "head": parent, "id": a["id"]}, vijess["relations"])
+        # 古アルディア語から語全体を借りた宗教名。読みは -ess の規則で促音を入れない。
+        for head, kana in {"hatijess": "ハティーイェス", "cwečess": "クウェーチェス", "scevess": "スケーヴェス"}.items():
+            with self.subTest(head=head):
+                e = self.entry(head)
+                self.assertEqual(
+                    (e["pos"], e["gender"], e["class"], e["numberRestriction"], e["kana"]),
+                    ("名詞", "M", "固定型", "singular", kana),
+                )
+                self.assertEqual(
+                    self.forms(head),
+                    dict(zip(["単数" + c for c in entry_model.CASES],
+                             [head, head + "en", head + "er", head + "u", head + "el"])),
+                )
+                self.assertIn({"title": "派生", "head": head, "id": e["id"]}, ess["relations"])
+                self.assertIn({"title": "派生", "head": "-ess", "id": ess["id"]}, e["relations"])
 
     def test_entry_kinds_are_independent_of_pos(self):
         affixes = [e for e in self.entries if e["kind"] == "接辞"]
