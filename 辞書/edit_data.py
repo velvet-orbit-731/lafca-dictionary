@@ -28,6 +28,29 @@ PUBLIC_KEYS = [
 RELATION_TYPES = {"派生", "類義", "対義"}
 # カタカナの読み（任意）。語の区切りは「・」。規則は ラフカ語カタカナ転写規則.md。
 KANA = "[ァ-ヴー]+(?:・[ァ-ヴー]+)*"
+# 強勢の型（任意）。規則どおりでない語だけが持つ。判定は rhyme.js の validStress と同じ。
+STRESS_TYPES = {"古い複合語", "新しい複合語", "接頭辞"}
+
+
+def valid_stress(stress, head):
+    def norm(text):
+        return unicodedata.normalize("NFC", text).lower().replace("k", "c")
+
+    if not isinstance(stress, dict) or stress.get("type") not in STRESS_TYPES:
+        return False
+    if stress["type"] == "古い複合語":
+        return set(stress) == {"type"}
+    elements = stress.get("elements")
+    if set(stress) != {"type", "elements"} or not isinstance(elements, list) or len(elements) < 2:
+        return False
+    if any(
+        not isinstance(e, str) or not re.fullmatch(r"[^\W\d_]+", e) or not re.search("[aäeioöuü]", norm(e))
+        for e in elements
+    ):
+        return False
+    if stress["type"] == "接頭辞" and (len(elements) != 2 or elements[0] not in ("di", "uc")):
+        return False
+    return norm("".join(elements)) == norm(head)
 
 
 def canonical_tags(entry):
@@ -159,12 +182,14 @@ def apply(data, edits):
     result = copy.deepcopy(data)
     entries = {e["id"]: e for e in result["entries"]}
     for edit in edits["entries"]:
-        if set(edit) - {"inflection", "kana", "senseTags"} != set(PUBLIC_KEYS):
+        if set(edit) - {"inflection", "kana", "senseTags", "stress"} != set(PUBLIC_KEYS):
             raise ValueError("編集項目のフィールドが不正: " + str(edit.get("head")))
         if "kana" in edit and not (
             isinstance(edit["kana"], str) and re.fullmatch(KANA, edit["kana"])
         ):
             raise ValueError("カタカナの読みが不正: " + str(edit.get("head")))
+        if "stress" in edit and not valid_stress(edit["stress"], edit["head"]):
+            raise ValueError("強勢の型が不正: " + str(edit.get("head")))
 
         taxonomy.validate(edit)
         if "inflection" in edit:

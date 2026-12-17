@@ -1055,6 +1055,7 @@
       working.tables = [];
       delete working.inflection;
       delete working.kana;
+      delete working.stress;
       previousGenerated = [];
     }
     openingChange = E.clone(draft.changes.find((c) => E.changeId(c) === working.id) || null);

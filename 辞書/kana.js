@@ -176,9 +176,36 @@
     );
   }
 
-  // 規則どおりの読み。複合語と、強勢が規則と異なる語は、編集画面で読みを直す。
+  const vowelCount = (text) => syllables(text).syllables.length;
+
+  // 項目の任意フィールド stress（強勢の型）から、読みの生成の設定を作る。
+  function stressOptions(entry) {
+    const stress = entry.stress;
+    if (stress?.type === '古い複合語') return { stress: { main: 0 } };
+    if (stress?.type === '接頭辞') {
+      const [prefix, rest] = stress.elements;
+      return { stress: { main: vowelCount(prefix) + Math.max(0, vowelCount(rest) - 2) } };
+    }
+    if (stress?.type === '新しい複合語') {
+      const elements = stress.elements,
+        before = elements.slice(0, -1).reduce((n, e) => n + vowelCount(e), 0);
+      return {
+        elements,
+        keepBoundary: true,
+        stress: {
+          main: Math.max(0, vowelCount(elements[0]) - 2),
+          secondary: before + Math.max(0, vowelCount(elements.at(-1)) - 2),
+        },
+      };
+    }
+    return undefined;
+  }
+
+  // 規則どおりの読み。強勢の型（stress）があればそれに従う。ない語で強勢が規則と異なるものは、編集画面で読みを直す。
   function suggest(entry, entries = []) {
     const words = entry.head.trim().split(/\s+/);
+    const special = words.length === 1 && stressOptions(entry);
+    if (special) return word(words[0], special);
     if (words.length === 1) return word(words[0], { stress: unstressed(entry) ? 'none' : undefined });
     return reading(entry.head, {
       stress: words.map((w) => {

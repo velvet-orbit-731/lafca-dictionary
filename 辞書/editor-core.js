@@ -72,7 +72,7 @@
     ];
     if (
       Object.keys(e).some(
-        (k) => !keys.includes(k) && !['inflection', 'kana', 'senseTags'].includes(k),
+        (k) => !keys.includes(k) && !['inflection', 'kana', 'senseTags', 'stress'].includes(k),
       ) ||
       keys.some((k) => !Object.hasOwn(e, k))
     )
@@ -80,6 +80,8 @@
     T.validate(e);
     if (Object.hasOwn(e, 'kana') && !(root.LafcaKana || require('./kana.js')).valid(e.kana))
       fail('カタカナの読みは、カタカナと「ー」「・」で入力してください。');
+    if (Object.hasOwn(e, 'stress') && !(root.LafcaRhyme || require('./rhyme.js')).validStress(e.stress, e.head))
+      fail('強勢の型が不正です：' + e.head);
     if (Object.hasOwn(e, 'inflection'))
       (root.LafcaMorphology || require('./morphology.js')).validate(e.inflection);
     if (
