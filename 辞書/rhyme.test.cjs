@@ -31,7 +31,14 @@ const k = (form, entry = {}) => R.key(form, entry);
 // 完全韻と不完全韻。
 assert.ok(R.rhymes(k('tonn'), k('conn'), 'full'));
 assert.ok(!R.rhymes(k('fett'), k('šwet'), 'full'), '重子音と単子音は踏まない');
-assert.ok(!R.rhymes(k('firr'), k('čir'), 'full'));
+// 鼻音・流音の重子音は、語末と子音の前では単子音と同じ。母音の前では区別する。
+assert.ok(R.rhymes(k('firr'), k('čir'), 'full'));
+assert.ok(R.rhymes(k('firr'), k('der'), 'near'));
+assert.ok(R.rhymes(k('tonn'), k('ton'), 'full'));
+assert.ok(R.rhymes(k('fimm'), k('rim'), 'full'));
+assert.ok(R.rhymes(k('fallt'), k('galt'), 'full'), '子音の前');
+assert.ok(!R.rhymes(k('bonna'), k('lona'), 'full'), '母音の前では区別する');
+assert.ok(!R.rhymes(k('fett'), k('šwet'), 'full'), '阻害音は語末でも区別する');
 assert.ok(R.rhymes(k('gass'), k('gess'), 'near'), '同じ語の別の語形は相手にできる');
 assert.ok(R.rhymes(k('nuq'), k('toq'), 'near'));
 assert.ok(!R.rhymes(k('nuq'), k('toq'), 'full'));
@@ -78,7 +85,9 @@ assert.throws(
 const index = S.createIndex(entries.map((e) => ({ tables: [], protoForms: [], ...e })));
 const found = (query, mode, includeInflections = true) =>
   S.select(index, { query, mode, includeInflections }).map((e) => e.head);
-assert.deepEqual(found('firr', 'rhyme'), [], 'firr には相手がない');
+assert.ok(found('firr', 'rhyme').includes('čir'));
+assert.ok(found('firr', 'nearRhyme').includes('der'));
+assert.ok(!found('firr', 'rhyme').includes('firr'));
 assert.ok(found('tonn', 'rhyme').includes('conn'));
 assert.ok(!found('lun', 'rhyme').includes('aralun'));
 assert.ok(found('aralun', 'rhyme').includes('cun'));

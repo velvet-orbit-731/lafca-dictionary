@@ -31,8 +31,10 @@ const { chromium } = require(process.env.LAFCA_PLAYWRIGHT_MODULE || 'playwright'
     assert.ok((await heads()).includes('conn'));
     assert.ok(!(await heads()).includes('tonn'), '同じ語形は出さない');
     assert.equal(await note('conn'), '韻を踏む語形：conn');
+    // 語末の鼻音・流音の重子音は単子音と踏む。
     await page.fill('#query', 'firr');
-    assert.equal(await page.locator('.entry').count(), 0);
+    assert.ok((await heads()).includes('čir'));
+    assert.equal(await note('čir'), '韻を踏む語形：čir');
     // 語形を含めると、変化形で韻を踏む項目も出る。
     await page.fill('#query', 'läger');
     assert.match(await note('fäq'), /fäger（単数与格）/);

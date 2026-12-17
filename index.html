@@ -1974,11 +1974,16 @@ textarea {
     return penult(rest.length ? rest : vowels);
   }
 
-  // 韻の部分：最後の強勢の母音から語末まで。
+  // 鼻音・流音の重子音は、語末と子音の前では単子音と同じに比べる（韻律規則案 6節 第3項）。
+  const sound = (part) => part.replace(/([mnlr])\1(?![aäeioöuü])/g, '$1');
+
+  // 韻の部分：最後の強勢の母音から語末まで。sound は比べるときの形。
   function key(form, entry, label) {
     const word = normalize(lastWord(form)),
       at = lastStress(word, entry, label);
-    return at < 0 ? null : { form: word, part: word.slice(at), vowels: count(word.slice(at)) };
+    if (at < 0) return null;
+    const part = word.slice(at);
+    return { form: word, part, sound: sound(part), vowels: count(part) };
   }
 
   function unstressed(entry) {
@@ -2016,9 +2021,9 @@ textarea {
   // 'full'＝完全韻、'near'＝不完全韻。
   function rhymes(a, b, kind) {
     if (a.form === b.form || contains(a.form, b.form) || contains(b.form, a.form)) return false;
-    if (kind === 'full') return a.part === b.part;
-    if (a.vowels !== 1 || b.vowels !== 1 || a.part.slice(1) !== b.part.slice(1)) return false;
-    return PAIRS.includes(a.part[0] + b.part[0]) || PAIRS.includes(b.part[0] + a.part[0]);
+    if (kind === 'full') return a.sound === b.sound;
+    if (a.vowels !== 1 || b.vowels !== 1 || a.sound.slice(1) !== b.sound.slice(1)) return false;
+    return PAIRS.includes(a.sound[0] + b.sound[0]) || PAIRS.includes(b.sound[0] + a.sound[0]);
   }
 
   // 検索語の韻の部分。辞書にある語形なら、その項目の強勢に従う。known は各項目の keys の結果。
@@ -2027,7 +2032,7 @@ textarea {
     if (!word) return [];
     const found = known.flat().filter((k) => k.form === word);
     const list = found.length ? found : [key(word)].filter(Boolean);
-    return list.filter((k, i) => list.findIndex((o) => o.part === k.part) === i);
+    return list.filter((k, i) => list.findIndex((o) => o.sound === k.sound) === i);
   }
 
   // 項目の語形のうち、検索語と韻を踏むもの。
