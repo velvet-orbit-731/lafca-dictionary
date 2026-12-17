@@ -31,6 +31,20 @@ class EditorDataTest(unittest.TestCase):
         self.assertEqual(saved["metadata"], {i:m for i,m in original["metadata"].items() if i in ids})
         return saved
 
+    def test_stress_type_is_kept_and_validated(self):
+        entry = self.entry("aralun")
+        self.assertEqual(entry["stress"], {"type": "新しい複合語", "elements": ["ara", "lun"]})
+        saved = edit_data.apply(self.base, {"version": 1, "entries": [entry]})
+        self.assertEqual(next(e for e in saved["entries"] if e["id"] == entry["id"])["stress"], entry["stress"])
+        for stress in (
+            {"type": "新しい複合語", "elements": ["ara", "lon"]},
+            {"type": "古い複合語", "elements": ["ara", "lun"]},
+            {"type": "接頭辞", "elements": ["ar", "alun"]},
+            {"type": "派生語"},
+        ):
+            with self.subTest(stress=stress), self.assertRaisesRegex(ValueError, "強勢の型"):
+                edit_data.apply(self.base, {"version": 1, "entries": [{**entry, "stress": stress}]})
+
     def test_export_keeps_destination_edits_and_removes_only_retired_grammar(self):
         entry = self.entry("fissa")
         entry.update(id="1234567890abcdef", head="fissaxa", meaning="書き出し検証用")

@@ -13,6 +13,7 @@ SCRIPT_FILES = [
     "kana.js",
     "morphology.js",
     "taxonomy.js",
+    "rhyme.js",
     "search.js",
     "app.js",
     "editor-core.js",

@@ -826,6 +826,9 @@
         "*ḗm-xore"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -1100,6 +1103,9 @@
         "*ḗm-tsold-i"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -1362,6 +1368,13 @@
           "head": "lun"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "ara",
+          "lun"
+        ]
+      },
       "inflection": {
         "version": 1,
         "settings": {
@@ -3211,6 +3224,9 @@
         "*bálw-"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -3398,6 +3414,9 @@
         "*bálw-ēm"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -4129,6 +4148,13 @@
           "id": "b8126f4913d8f769"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "banüj",
+          "hranta"
+        ]
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -4526,6 +4552,13 @@
           "head": "gisi"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "bažod",
+          "gisi"
+        ]
+      },
       "inflection": {
         "version": 1,
         "settings": {
@@ -5122,6 +5155,13 @@
           "head": "rölič"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "beld",
+          "rölič"
+        ]
+      },
       "inflection": {
         "version": 1,
         "settings": {
@@ -5458,6 +5498,9 @@
           "id": "a166c3d53dd2c808"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "tables": [
         {
@@ -8428,6 +8471,9 @@
         "*brā́k-ēm"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -8516,6 +8562,9 @@
         "*brā́k-šīn-i"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -8604,6 +8653,9 @@
         "*brā́k-tsif"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -8877,6 +8929,9 @@
         "*brḗm-seb-i"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -8965,6 +9020,9 @@
         "*brḗm-tar"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -15606,6 +15664,9 @@
         "*tʃī́r-wers-i"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -15694,6 +15755,9 @@
         "*tʃī́r-wawl"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -15782,6 +15846,9 @@
         "*tʃī́r-tsel-i"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -15870,6 +15937,9 @@
         "*kíw-"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -16057,6 +16127,9 @@
         "*kíw-tar"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -16145,6 +16218,9 @@
         "*kíw-tsold-i"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -16894,6 +16970,9 @@
           "id": "9bd2650c1c6cd789"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "tables": [
         {
@@ -18364,6 +18443,9 @@
         "*kónn-bront"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -18452,6 +18534,9 @@
         "*kónn-tsibr"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -18833,6 +18918,13 @@
           "id": "002f9c517829f057"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "cori",
+          "vusned"
+        ]
+      },
       "senseTags": [
         {
           "meaning": "薬物検査（競技者・検体の禁止薬物使用を調べる検査）",
@@ -19306,6 +19398,13 @@
           "id": "337b2aca8eaba573"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "čossan",
+          "manž"
+        ]
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -22491,6 +22590,9 @@
           "id": "f74f7f451858a348"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "十七, 17",
@@ -22598,6 +22700,9 @@
           "id": "3ef71026b4d91aab"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "第十七, 17番目",
@@ -22640,6 +22745,9 @@
           "id": "73e070610efb3a8f"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "十一, 11",
@@ -22672,6 +22780,9 @@
           "id": "06b74aaa35fb6685"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "第十一, 11番目",
@@ -22717,6 +22828,9 @@
           "id": "0b121b99e5a03185"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "十八, 18",
@@ -22824,6 +22938,9 @@
           "id": "c42a942bdbedc5e0"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "第十八, 18番目",
@@ -22869,6 +22986,9 @@
           "id": "6b621f2dd9f35181"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "十九, 19",
@@ -22976,6 +23096,9 @@
           "id": "916b30fc22b169aa"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "第十九, 19番目",
@@ -23008,6 +23131,9 @@
           "id": "7c30b65a332cb9b8"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "第十五, 15番目",
@@ -23050,6 +23176,9 @@
           "id": "3a95e1e25b6b4e51"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "十五, 15",
@@ -23092,6 +23221,9 @@
           "id": "e4c5ef610bced356"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "十四, 14",
@@ -23124,6 +23256,9 @@
           "id": "22e384375ad38b8e"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "第十四, 14番目",
@@ -23166,6 +23301,9 @@
           "id": "5015cf54c7db896f"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "十三, 13",
@@ -23198,6 +23336,9 @@
           "id": "ddd04734219d134f"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "第十三, 13番目",
@@ -23240,6 +23381,9 @@
           "id": "34f5369230c8c685"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "十二, 12",
@@ -23272,6 +23416,9 @@
           "id": "b4742b3a6deca752"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "第十二, 12番目",
@@ -23314,6 +23461,9 @@
           "id": "3600ff4fbaa0a057"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "十六, 16",
@@ -23346,6 +23496,9 @@
           "id": "719680ae185939df"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "第十六, 16番目",
@@ -23511,6 +23664,9 @@
           "id": "f74f7f451858a348"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "七十, 70",
@@ -23618,6 +23774,9 @@
           "id": "0cba5487a1badf06"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "第七十, 70番目",
@@ -23663,6 +23822,9 @@
           "id": "0b121b99e5a03185"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "八十, 80",
@@ -23770,6 +23932,9 @@
           "id": "707c64f1f2471064"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "第八十, 80番目",
@@ -23815,6 +23980,9 @@
           "id": "6b621f2dd9f35181"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "九十, 90",
@@ -23922,6 +24090,9 @@
           "id": "50c702653807a02f"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "第九十, 90番目",
@@ -27238,6 +27409,13 @@
           "id": "c6a52fef6768d93b"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "devoh",
+          "pär"
+        ]
+      },
       "senseTags": [
         {
           "meaning": "ハードル競走",
@@ -27726,6 +27904,13 @@
           "id": "b7fdd83546ceced6"
         }
       ],
+      "stress": {
+        "type": "接頭辞",
+        "elements": [
+          "di",
+          "šelft"
+        ]
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -27857,6 +28042,9 @@
           "id": "02ac2156361ec56b"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "tables": [
         {
@@ -29993,6 +30181,9 @@
         "*dráwn-firr"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -30081,6 +30272,9 @@
         "*dráwn-xore"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -30169,6 +30363,9 @@
         "*dráwn-lum"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -30257,6 +30454,9 @@
         "*dráwn-tar"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -30345,6 +30545,9 @@
         "*dráwn-wers-i"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -32334,6 +32537,13 @@
           "id": "ef51c918afd25c5f"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "elsüd",
+          "cori"
+        ]
+      },
       "senseTags": [
         {
           "meaning": "競技上の禁止薬物, 競技規則が使用を禁止する薬物",
@@ -32979,6 +33189,9 @@
         "*éml-xore"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -33067,6 +33280,9 @@
         "*éml-wers-i"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -33267,6 +33483,13 @@
           "head": "šeliva"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "emla",
+          "šeliva"
+        ]
+      },
       "inflection": {
         "version": 1,
         "settings": {
@@ -33624,6 +33847,9 @@
         "*ért-"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -33969,6 +34195,9 @@
         "*ért-wers-i"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -34057,6 +34286,9 @@
         "*ért-tsold-i"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -35462,6 +35694,9 @@
         "*fátt-ēm"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -35550,6 +35785,9 @@
         "*fátt-lum"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -35638,6 +35876,9 @@
         "*fátt-wers-i"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -36427,6 +36668,13 @@
           "id": "fe0e6ddb5424190e"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "fett",
+          "äm"
+        ]
+      },
       "senseTags": [],
       "tables": [
         {
@@ -36535,6 +36783,13 @@
           "head": "avena"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "fett",
+          "avena"
+        ]
+      },
       "inflection": {
         "version": 1,
         "settings": {
@@ -36894,6 +37149,9 @@
         "*fī́x-bront"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -36982,6 +37240,9 @@
         "*fī́x-tar"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -38064,6 +38325,13 @@
           "head": "coza"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "fissa",
+          "coza"
+        ]
+      },
       "inflection": {
         "version": 1,
         "settings": {
@@ -38180,6 +38448,13 @@
           "head": "larba"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "fissa",
+          "larba"
+        ]
+      },
       "inflection": {
         "version": 1,
         "settings": {
@@ -38296,6 +38571,13 @@
           "head": "rölič"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "fissa",
+          "rölič"
+        ]
+      },
       "inflection": {
         "version": 1,
         "settings": {
@@ -38412,6 +38694,13 @@
           "head": "säriva"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "fissa",
+          "säriva"
+        ]
+      },
       "inflection": {
         "version": 1,
         "settings": {
@@ -38620,6 +38909,9 @@
         "*fī́t-bront"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -38708,6 +39000,9 @@
         "*fī́t-xore"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -40265,6 +40560,14 @@
           "head": "gidal"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "fos",
+          "waša",
+          "gidal"
+        ]
+      },
       "inflection": {
         "version": 1,
         "settings": {
@@ -41361,6 +41664,9 @@
         "*gádl-fīxā"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -41449,6 +41755,9 @@
         "*gádl-šīn-i"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -41537,6 +41846,9 @@
         "*gádl-tar"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -41625,6 +41937,9 @@
         "*gádl-wers-i"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -42959,6 +43274,13 @@
           "id": "9ddc93c188f02312"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "ganta",
+          "gažal"
+        ]
+      },
       "senseTags": [
         {
           "meaning": "連邦, 連邦国家",
@@ -43082,6 +43404,13 @@
           "id": "6aaf875aec36e394"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "ganta",
+          "zilm"
+        ]
+      },
       "senseTags": [
         {
           "meaning": "連盟の正式な加盟団体",
@@ -45034,6 +45363,9 @@
           "id": "02ac2156361ec56b"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "tables": []
     },
@@ -53201,6 +53533,13 @@
           "id": "15a45696c2cf35cf"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "hlen",
+          "qorn"
+        ]
+      },
       "senseTags": [],
       "tables": [
         {
@@ -53307,6 +53646,13 @@
           "id": "5f7a655d3baefa15"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "hlen",
+          "tengen"
+        ]
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -54586,6 +54932,9 @@
         "*xór-kiwā"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -54928,6 +55277,9 @@
         "*xór-értā"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -55109,6 +55461,9 @@
         "*xór-lawm-ā"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -55197,6 +55552,9 @@
         "*xór-rīdā"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -55462,6 +55820,9 @@
         "*xór-tar"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -55550,6 +55911,9 @@
         "*xór-wawl"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -55638,6 +56002,9 @@
         "*xór-tsēgex"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -55726,6 +56093,9 @@
         "*xór-tsold-i"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -56615,6 +56985,13 @@
           "head": "larba"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "hrum",
+          "larba"
+        ]
+      },
       "inflection": {
         "version": 1,
         "settings": {
@@ -57303,6 +57680,13 @@
           "head": "goft"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "huls",
+          "goft"
+        ]
+      },
       "inflection": {
         "version": 1,
         "settings": {
@@ -59516,6 +59900,9 @@
         "*írfat-ēm"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -59604,6 +59991,9 @@
         "*írfat-xore"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -59692,6 +60082,9 @@
         "*írfat-šīn-i"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -60656,6 +61049,13 @@
           "head": "fož"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "jap",
+          "fož"
+        ]
+      },
       "inflection": {
         "version": 1,
         "settings": {
@@ -62203,6 +62603,9 @@
         "*jód-šarnā"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -62590,6 +62993,9 @@
         "*jód-firr"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -62678,6 +63084,9 @@
         "*jód-lum"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -63150,6 +63559,9 @@
         "*jód-seb-i"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -63949,6 +64361,9 @@
         "*júraj-bront"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -64037,6 +64452,9 @@
         "*júraj-xore"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -64125,6 +64543,9 @@
         "*júraj-seb-i"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -64213,6 +64634,9 @@
         "*júraj-tsold-i"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -64854,6 +65278,9 @@
         "*lág-lum"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -64942,6 +65369,9 @@
         "*lág-wers-i"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -68073,6 +68503,9 @@
         "*láwn-rīdā"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -68161,6 +68594,9 @@
         "*láwn-šīn-i"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -68249,6 +68685,9 @@
         "*láwn-tar"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -68337,6 +68776,9 @@
         "*láwn-tar-ā"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -69918,6 +70360,13 @@
           "id": "a166c3d53dd2c808"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "lum",
+          "galt"
+        ]
+      },
       "senseTags": [
         {
           "meaning": "公国, 侯国, 領邦（領主が君主として治める国）",
@@ -75526,6 +75975,9 @@
         "*náx-ēm"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -75614,6 +76066,9 @@
         "*náx-wers-i"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -75702,6 +76157,9 @@
         "*náx-tsibr"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -76178,6 +76636,9 @@
         "*nárd-ēm"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -76266,6 +76727,9 @@
         "*nárd-xore"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -76354,6 +76818,9 @@
         "*nárd-xor-tʃā"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -76442,6 +76909,9 @@
         "*nárd-lum"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -76530,6 +77000,9 @@
         "*nárd-wers-i"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -80567,6 +81040,9 @@
         "*ód-šarnā"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -84036,6 +84512,13 @@
           "id": "5bb6da6bba47da4c"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "pär",
+          "hämp"
+        ]
+      },
       "senseTags": [
         {
           "meaning": "競走, 走ることを競う競技",
@@ -84792,6 +85275,9 @@
           "id": "aca96afd5d09bf47"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "五十, 50",
@@ -84899,6 +85385,9 @@
           "id": "c0cb8c1c86fb9dbb"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "第五十, 50番目",
@@ -86305,6 +86794,9 @@
           "id": "aca96afd5d09bf47"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "四十, 40",
@@ -86412,6 +86904,9 @@
           "id": "6398082fab5193df"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "第四十, 40番目",
@@ -93929,6 +94424,9 @@
         "*réft-ēm"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -94017,6 +94515,9 @@
         "*réft-bront"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -94105,6 +94606,9 @@
         "*réft-lum"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -94667,6 +95171,9 @@
         "*rī́d-xore"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -94755,6 +95262,9 @@
         "*rī́d-wers-i"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -97957,6 +98467,9 @@
         "*sḗnan-xore"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -98045,6 +98558,9 @@
         "*sḗnan-tar"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -98722,6 +99238,9 @@
         "*šárn-"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -98909,6 +99428,9 @@
         "*šárn-xore"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -98997,6 +99519,9 @@
         "*šárn-tsibr"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -106638,6 +107163,9 @@
         "*síw"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -106984,6 +107512,9 @@
         "*síw-xore"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -107361,6 +107892,9 @@
           "id": "aca96afd5d09bf47"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "三十, 30",
@@ -107468,6 +108002,9 @@
           "id": "daaab4685b9e3d99"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "第三十, 30番目",
@@ -109006,6 +109543,13 @@
           "head": "gidal"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "snett",
+          "gidal"
+        ]
+      },
       "inflection": {
         "version": 1,
         "settings": {
@@ -111165,6 +111709,13 @@
           "id": "fcfc0323b83f57c1"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "šolž",
+          "gagüb"
+        ]
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -111260,6 +111811,13 @@
           "head": "neriva"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "šolž",
+          "neriva"
+        ]
+      },
       "inflection": {
         "version": 1,
         "settings": {
@@ -112445,6 +113003,13 @@
           "head": "rölič"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "spra",
+          "rölič"
+        ]
+      },
       "inflection": {
         "version": 1,
         "settings": {
@@ -114287,6 +114852,13 @@
           "head": "larba"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "stlevaž",
+          "larba"
+        ]
+      },
       "inflection": {
         "version": 1,
         "settings": {
@@ -118021,6 +118593,9 @@
           "id": "aca96afd5d09bf47"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "二十, 20",
@@ -118128,6 +118703,9 @@
           "id": "ef6b3560afbe3ac9"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "第二十, 20番目",
@@ -118594,6 +119172,13 @@
           "head": "sžlimössela"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "sžli",
+          "mössel"
+        ]
+      },
       "senseTags": [
         {
           "meaning": "議長, 座長",
@@ -118710,6 +119295,13 @@
           "id": "fbfba4105c7a1a82"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "sžli",
+          "mössela"
+        ]
+      },
       "senseTags": [
         {
           "meaning": "女性の議長, 女性の座長",
@@ -119997,6 +120589,9 @@
           "id": "aca96afd5d09bf47"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "六十, 60",
@@ -120104,6 +120699,9 @@
           "id": "33088a03f24aa299"
         }
       ],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [
         {
           "meaning": "第六十, 60番目",
@@ -121460,6 +122058,9 @@
         "*tár-bront"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -121548,6 +122149,9 @@
         "*tár-šīn-i"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -121694,6 +122298,13 @@
           "id": "2d348a93c6199755"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "tata",
+          "cun"
+        ]
+      },
       "senseTags": [
         {
           "meaning": "女性の議員, 女性の代議員",
@@ -121815,6 +122426,13 @@
           "head": "tatacun"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "tata",
+          "manž"
+        ]
+      },
       "senseTags": [
         {
           "meaning": "議員, 代議員",
@@ -125362,6 +125980,9 @@
         "*tónn-nard-ā"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -125450,6 +126071,9 @@
         "*tónn-mūšaw"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -125538,6 +126162,9 @@
         "*tónn-tēbir"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -125626,6 +126253,9 @@
         "*tónn-wers-i"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -125714,6 +126344,9 @@
         "*tónn-tsibr"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -126517,6 +127150,13 @@
           "id": "7400b184bf38fe03"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "trada",
+          "cun"
+        ]
+      },
       "senseTags": [
         {
           "meaning": "女性の国民, 女性の市民",
@@ -126643,6 +127283,13 @@
           "head": "tradacun"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "trada",
+          "manž"
+        ]
+      },
       "senseTags": [
         {
           "meaning": "国民, 市民",
@@ -133510,6 +134157,9 @@
         "*wáwl-firr"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -133598,6 +134248,9 @@
         "*wáwl-rīdā"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -133686,6 +134339,9 @@
         "*wáwl-šīn-i"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -133774,6 +134430,9 @@
         "*wáwl-siw"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -133862,6 +134521,9 @@
         "*wáwl-tsibr"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -135095,6 +135757,9 @@
         "*wáwl-bront"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -135341,6 +136006,9 @@
         "*wáwl-xore"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -135429,6 +136097,9 @@
         "*wáwl-xor-tʃā"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -135517,6 +136188,9 @@
         "*wáwl-tar"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -136545,6 +137219,13 @@
           "id": "5bdfb6047ba86585"
         }
       ],
+      "stress": {
+        "type": "新しい複合語",
+        "elements": [
+          "wul",
+          "žaf"
+        ]
+      },
       "senseTags": [],
       "tables": [
         {
@@ -138556,6 +139237,9 @@
         "*tsā́l-xore"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,
@@ -138793,6 +139477,9 @@
         "*tsā́l-šīn-i"
       ],
       "relations": [],
+      "stress": {
+        "type": "古い複合語"
+      },
       "senseTags": [],
       "inflection": {
         "version": 1,

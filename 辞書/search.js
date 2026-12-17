@@ -2,6 +2,10 @@
 (function (root) {
   'use strict';
   const T = root.LafcaTaxonomy || require('./taxonomy.js');
+  const R = root.LafcaRhyme || require('./rhyme.js');
+  // 韻で探す方式。完全韻（rhyme）と不完全韻（nearRhyme）。
+  const RHYME_MODES = { rhyme: 'full', nearRhyme: 'near' };
+  const isRhymeMode = (mode) => Object.hasOwn(RHYME_MODES, mode);
   const normalize = (text) => text.normalize('NFC').toLowerCase();
   const meaningSenses = T.lines;
   const formatMeaning = (value) => meaningSenses(value).join('\n');
@@ -52,8 +56,27 @@
         entry,
         tags,
         search,
+        rhymes: { head: R.keys(entry, false), forms: R.keys(entry, true) },
       };
     });
+  }
+
+  // 検索語の韻の部分。辞書にある語形なら、その項目の強勢の型に従う。
+  function rhymeQuery(index, query) {
+    return R.queryKeys(
+      query,
+      index.map((item) => item.rhymes.forms),
+    );
+  }
+
+  // 項目の語形のうち、検索語と韻を踏むもの（表示用）。queryKeys は rhymeQuery の結果。
+  function rhymingForms(item, queryKeys, mode, includeInflections = true) {
+    if (!isRhymeMode(mode) || !queryKeys?.length) return [];
+    return R.matches(
+      queryKeys,
+      includeInflections ? item.rhymes.forms : item.rhymes.head,
+      RHYME_MODES[mode],
+    );
   }
 
   function select(index, options = {}) {
@@ -71,8 +94,10 @@
     } = options;
     const query = normalize((options.query || '').trim());
     const tokens = query.split(/\s+/).filter(Boolean);
+    const rhyme =
+      isRhymeMode(mode) && query ? options.rhymeKeys || rhymeQuery(index, query) : null;
     return index
-      .filter(({ entry, tags, search }) => {
+      .filter(({ entry, tags, search, rhymes }) => {
         if (
           (id && entry.id !== id) ||
           !kindMatches(entry, kind) ||
@@ -83,6 +108,13 @@
           (numeral && !tags.includes(numeral === 'all' ? '数詞' : numeral))
         )
           return false;
+        // 韻の方式は、見出し語と語形だけを対象にする（対象の選択は使わない）。
+        if (rhyme)
+          return (
+            R.matches(rhyme, includeInflections ? rhymes.forms : rhymes.head, RHYME_MODES[mode])
+              .length > 0
+          );
+        if (isRhymeMode(mode) && !query) return true;
         let values =
           scope === 'head'
             ? [...search.head, ...search.kana]
@@ -99,7 +131,9 @@
                 ? value === token
                 : mode === 'prefix'
                   ? value.startsWith(token)
-                  : value.includes(token),
+                  : mode === 'suffix'
+                    ? value.endsWith(token)
+                    : value.includes(token),
             ),
           )
         );
@@ -163,6 +197,9 @@
     formatMeaning,
     kindMatches,
     createIndex,
+    isRhymeMode,
+    rhymeQuery,
+    rhymingForms,
     select,
     scriptWords,
     scriptParts,

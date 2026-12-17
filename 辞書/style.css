@@ -196,6 +196,11 @@ select {
   color: var(--accent);
 }
 /* カタカナの読み。行の高さを見出し語に任せ、ラフカ文字表示でも項目の高さを変えない。 */
+.rhyme-forms {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--meta);
+}
 .entry-head .kana {
   font-size: 13px;
   line-height: 1;

@@ -55,6 +55,11 @@ const expected = '家, 建物, 住居, 家屋',
       await page.check('input[name=mode][value=prefix]');
       await page.fill('#query', '建');
       assert.equal(await card().count(), 1);
+      await page.check('input[name=mode][value=suffix]');
+      await page.fill('#query', '屋');
+      assert.equal(await card().count(), 1, 'suffix match finds 家屋');
+      await page.fill('#query', '建');
+      assert.equal(await card().count(), 0, 'suffix match does not match the start');
       await page.check('input[name=mode][value=partial]');
       await page.fill('#query', '物');
       assert.equal(await card().count(), 1);

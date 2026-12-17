@@ -97,6 +97,9 @@ def browser_data(data):
         if "kana" in entry:
             # カタカナの読み（任意）は見出しの直後に置く。
             item = {"id": item.pop("id"), "head": item.pop("head"), "kana": entry["kana"], **item}
+        if "stress" in entry:
+            # 強勢の型（任意）。韻の判定と読みの補完に使う。
+            item["stress"] = entry["stress"]
         if "senseTags" in entry:
             item["senseTags"] = entry["senseTags"]
         if "inflection" in entry:

@@ -237,7 +237,17 @@ function meaningView(e) {
   return list;
 }
 
-function entryView(e, open = false) {
+// 韻の方式で見つかった項目に、韻を踏む語形を示す。
+function rhymeView(forms) {
+  return node(
+    'p',
+    '韻を踏む語形：' +
+      forms.map((k) => k.text + (k.label ? '（' + k.label + '）' : '')).join('、'),
+    'rhyme-forms',
+  );
+}
+
+function entryView(e, open = false, rhymes = []) {
   const card = node('article', undefined, 'entry');
   card.id = 'entry-' + e.id;
   const heading = node('div', undefined, 'entry-head');
@@ -264,6 +274,7 @@ function entryView(e, open = false) {
   T.tags(e).forEach((t) => tags.append(tagButton(t, e.pos)));
   const meaning = meaningView(e);
   heading.after(tags, meaning);
+  if (rhymes.length) heading.after(rhymeView(rhymes));
   if (e.protoForms.length) meaning.after(node('p', '祖語型：' + e.protoForms.join(' / '), 'etym'));
   if (e.relations.length) {
     const relations = node('div', undefined, 'relations');
@@ -329,12 +340,18 @@ function renderPager(id, pages) {
 
 function render() {
   const scope = document.querySelector('input[name="scope"]:checked').value;
-  $('useinfl').disabled = scope === 'trans';
+  const mode = document.querySelector('input[name="mode"]:checked').value;
+  const rhyme = Search.isRhymeMode(mode);
+  const rhymeKeys = rhyme ? Search.rhymeQuery(index, $('query').value) : null;
+  // 韻の方式は見出し語と語形だけを調べるので、対象の選択を使わない。
+  document.querySelectorAll('input[name="scope"]').forEach((input) => (input.disabled = rhyme));
+  $('useinfl').disabled = !rhyme && scope === 'trans';
   const id = location.hash.startsWith('#word=') ? location.hash.slice(6) : '';
   const matched = Search.select(order, {
     query: $('query').value,
     scope,
-    mode: document.querySelector('input[name="mode"]:checked').value,
+    mode,
+    rhymeKeys,
     includeInflections: $('useinfl').checked,
     id,
     kind: $('kind').value,
@@ -353,7 +370,7 @@ function render() {
   $('results').replaceChildren(
     ...matched
       .slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE)
-      .map((e) => entryView(e, Boolean(id))),
+      .map((e) => entryView(e, Boolean(id), rhymingForms(e, mode, rhymeKeys))),
   );
   if (!matched.length)
     $('results').append(
@@ -362,6 +379,13 @@ function render() {
   $('shuffle').disabled = matched.length < 2;
   renderPager('pager-top', pages);
   renderPager('pager-bottom', pages);
+}
+
+// 表示中の項目について、検索語と韻を踏む語形を返す。
+function rhymingForms(e, mode, rhymeKeys) {
+  if (!rhymeKeys) return [];
+  const item = order.find((i) => i.entry === e);
+  return item ? Search.rhymingForms(item, rhymeKeys, mode, $('useinfl').checked) : [];
 }
 
 function changed() {
