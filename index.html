@@ -821,6 +821,7 @@ textarea {
         </fieldset>
         <fieldset><legend>方式</legend>
           <label><input type="radio" name="mode" value="prefix">前方一致</label>
+          <label><input type="radio" name="mode" value="suffix">後方一致</label>
           <label><input type="radio" name="mode" value="partial" checked>部分一致</label>
           <label><input type="radio" name="mode" value="exact">完全一致</label>
         </fieldset>
@@ -2003,7 +2004,9 @@ textarea {
                 ? value === token
                 : mode === 'prefix'
                   ? value.startsWith(token)
-                  : value.includes(token),
+                  : mode === 'suffix'
+                    ? value.endsWith(token)
+                    : value.includes(token),
             ),
           )
         );

@@ -237,6 +237,11 @@ const out = fs.mkdtempSync(path.join(os.tmpdir(), 'lafca-dictionary-'));
     assert.ok((await page.locator('.entry h2').allTextContents()).includes('blaclor'));
     await page.fill('#query', 'aclor');
     assert.equal(await page.locator('.entry').count(), 0);
+    await page.check('input[name="mode"][value="suffix"]');
+    assert.deepEqual(await page.locator('.entry h2').allTextContents(), ['blaclor']);
+    await page.fill('#query', 'blacl');
+    assert.equal(await page.locator('.entry').count(), 0);
+    await page.fill('#query', 'aclor');
     await page.check('input[name="mode"][value="partial"]');
     assert.deepEqual(await page.locator('.entry h2').allTextContents(), ['blaclor']);
     await search('兵士');
@@ -253,7 +258,7 @@ const out = fs.mkdtempSync(path.join(os.tmpdir(), 'lafca-dictionary-'));
     await search('am');
     await page.check('input[name="scope"][value="head"]');
     await page.uncheck('#useinfl');
-    for (const mode of ['partial', 'prefix', 'exact']) {
+    for (const mode of ['partial', 'prefix', 'suffix', 'exact']) {
       await page.check('input[name="mode"][value="' + mode + '"]');
       await page.fill('#query', 'am');
       assert.ok(!(await page.locator('.entry h2').allTextContents()).includes('äm'));

@@ -99,7 +99,9 @@
                 ? value === token
                 : mode === 'prefix'
                   ? value.startsWith(token)
-                  : value.includes(token),
+                  : mode === 'suffix'
+                    ? value.endsWith(token)
+                    : value.includes(token),
             ),
           )
         );
