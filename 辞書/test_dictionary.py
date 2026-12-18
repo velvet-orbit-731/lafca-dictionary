@@ -351,6 +351,8 @@ class DictionaryTests(unittest.TestCase):
         expected.update("gwärs loms luqta pavo tone broč cütiz ciban žak väsple šümom zucek hlohta žif šolžgagüb".split())
         # 2026-12-16 に登録した宗教名。
         expected.update({"vijess", "hatijess", "cwečess", "scevess"})
+        # 2026-12-18 に登録した相関詞のうち、疑問・不定・全称の語（文法2.2.2）。
+        expected.update("vil plil ücil več pleč uceč".split())
         self.assertEqual(
             {e["head"] for e in self.entries if e["numberRestriction"] == "singular"}, expected
         )
@@ -678,6 +680,19 @@ class DictionaryTests(unittest.TestCase):
             self.assertEqual(
                 [forms["単数" + c] for c in ["主格", "属格", "与格", "奪格"]], values.split()
             )
+        # 複数形を持つのは近称と遠称の語と wotil だけ。疑問・不定・全称の語は単数だけを持つ。
+        for head, plural in [
+            ("distil", "distili"),
+            ("stil", "stili"),
+            ("disteč", "distečes"),
+            ("steč", "stečes"),
+            ("wotil", "wotili"),
+        ]:
+            self.assertEqual(self.entry(head, "名詞")["numberRestriction"], "")
+            self.assertEqual(self.forms(head, "名詞")["複数主格"], plural)
+        for head in "vil plil ücil več pleč uceč".split():
+            self.assertEqual(self.entry(head, "名詞")["numberRestriction"], "singular")
+            self.assertFalse(any("複数" in label for label in self.forms(head, "名詞")))
         # 方法・場所・時・理由の語は副詞、dist・st は連体詞で、形を変えない。
         for head in "wu wa wan ve pla plan ple distu dista stu sta stan ste uca ucan".split():
             self.assertEqual(self.entry(head, "副詞")["tables"], [])
