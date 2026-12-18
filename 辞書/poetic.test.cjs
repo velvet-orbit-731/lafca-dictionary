@@ -6,16 +6,16 @@ const P = require('./poetic.js'),
   S = require('./search.js'),
   Terms = require('./terms.js');
 
-// 正本の項目に、表示用データと同じく語源欄を添える（接尾辞 -ta の詩形に使う）。
+// 画面と同じデータで確かめる（生成した辞書のページに埋め込まれたもの）。語源欄や備考は画面のデータにない。
 const data = JSON.parse(fs.readFileSync('../dictionary.json', 'utf8'));
-const entries = data.entries.map((e) => ({
-  tables: [],
-  protoForms: [],
-  etymology: data.metadata?.[e.id]?.etymology || '',
-  ...e,
-}));
+const entries = JSON.parse(
+  fs.readFileSync('ラフカ語辞書.html', 'utf8').match(/const DATA = (.*?);<\/script>/s)[1],
+).entries;
+assert.ok(!('etymology' in entries[0]) && !('note' in entries[0]));
 const byHead = Object.fromEntries(entries.map((e) => [e.head, e]));
-const forms = (head) => P.forms(byHead[head]);
+const byId = new Map(entries.map((e) => [e.id, e]));
+const related = (id) => byId.get(id);
+const forms = (head) => P.forms(byHead[head], related);
 const values = (head, kind) =>
   forms(head)
     .filter((f) => !kind || f.kind === kind)
@@ -65,7 +65,30 @@ for (const [head, value] of [
   has(head, value, '緩衝母音を挟む形');
 lacks('pipren', 'dipipret');
 lacks('pipren', 'pipresi');
-assert.deepEqual(values('pesclota', '緩衝母音を挟む形'), []);
+// 接尾辞 -ta：e の前では元の語の語幹に戻る（jod-、brüg-、ross-）。どの格の形にも e が入る。
+for (const [head, value] of [
+  ['jotta', 'jodeta'],
+  ['brücta', 'brügeta'],
+  ['brücta', 'brügetan'],
+  ['rosta', 'rosseta'],
+  ['luqta', 'luqeta'],
+  ['hlohta', 'hloheta'],
+  ['ganta', 'ganetar'],
+])
+  has(head, value, '緩衝母音を挟む形');
+// 元の語が母音で終わるもの、接尾辞 -ta によらないものには作らない。
+for (const head of ['pesclota', 'šwešäta', 'erta', 'fatta', 'hranta', 'geta'])
+  assert.deepEqual(values(head, '緩衝母音を挟む形'), [], head);
+// 関連語を引けないと元の語が分からないので、この詩形は作らない。
+assert.ok(!P.forms(byHead['jürta']).some((f) => f.value === 'jürdeta'));
+// 語源欄が「…＋ -ta」の名詞には、接辞 -ta との関連（派生）が登録されている。
+const suffix = data.entries.find((e) => e.head === '-ta');
+for (const e of data.entries)
+  if (e.pos === '名詞' && /[+＋]\s*-ta(?![\p{L}])/u.test(data.metadata?.[e.id]?.etymology || ''))
+    assert.ok(
+      e.relations.some((r) => r.title === '派生' && r.id === suffix.id),
+      e.head + ' に接辞 -ta との関連がない',
+    );
 // 6.4 短縮する前の語尾。
 for (const value of ['gesseče', 'gesse', 'gessevi', 'gessegi', 'gessade']) has('gassen', value, '短縮する前の語尾');
 for (const [head, value] of [['hor', 'hore'], ['com', 'come'], ['conn', 'conne'], ['soq', 'soge'], ['vij', 'vije']])
@@ -85,7 +108,7 @@ assert.deepEqual(values('jen', '縮約していない語尾'), []);
 assert.deepEqual(values('bonna', '縮約していない語尾'), []);
 // 行末に置けるのは語形の詩形だけ。
 for (const e of entries)
-  for (const f of P.forms(e)) {
+  for (const f of P.forms(e, related)) {
     assert.equal(f.lineFinal, !P.KINDS[Object.keys(P.KINDS).find((k) => P.KINDS[k].name === f.kind)].adjust);
     assert.equal(f.levels.length, [...f.value].filter((c) => 'aäeioöuü'.includes(c.toLowerCase())).length, f.value);
   }

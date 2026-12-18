@@ -1,4 +1,5 @@
-/* 詩形。規則は ../ラフカ定型詩_詩形.md。登録済みの語形と強勢の型から求め、正本には保存しない。
+/* 詩形。規則は ../ラフカ定型詩_詩形.md。画面のデータ（登録済みの語形・強勢の型・祖語型・関連語）から求め、
+   正本には保存しない。語源欄や備考のように、画面のデータにない欄は使わない。
    DOMや編集状態には依存しない。 */
 (function (root) {
   'use strict';
@@ -80,7 +81,31 @@
     return stem && !isVowel(stem.at(-1)) ? stem : null;
   }
 
-  function forms(entry) {
+  // 6.2 接尾辞 -ta の詩形で、e の前に置く元の語の語幹。画面のデータに語源欄はないので、
+  // 関連語から求める：「派生」に接辞 -ta と、子音で終わる元の語の両方が登録されている名詞。
+  // related は項目の id から項目を返す関数。
+  function suffixBase(entry, related) {
+    if (entry.pos !== '名詞' || !entry.head.endsWith('ta') || !related) return '';
+    const derived = (entry.relations || []).filter((r) => r.title === '派生');
+    if (!derived.some((r) => r.head === '-ta')) return '';
+    const upto = (word) => {
+      const text = plain(word);
+      return text.slice(0, [...text].findLastIndex(isVowel) + 1);
+    };
+    for (const relation of derived) {
+      const base = related(relation.id);
+      if (!base || base.kind === '接辞' || isVowel(base.head.at(-1))) continue;
+      // 見出し語は「元の語 ＋ ta」：最後の母音までが元の語と同じ（jür-ta と jürd、brüc-ta と brüq）。
+      if (upto(entry.head.slice(0, -2)) !== upto(base.head)) continue;
+      // 母音の前の語幹（brüq → brüg-）は、元の語の属格（brügen）から取る。
+      const genitive = cell(base, '男性単数属格') || cell(base, '単数属格') || '';
+      const stem = genitive.endsWith('en') ? genitive.slice(0, -2) : '';
+      return stem && upto(stem) === upto(base.head) ? stem : nfc(base.head);
+    }
+    return '';
+  }
+
+  function forms(entry, related) {
     if (!entry || entry.kind === '接辞' || /\s/.test(entry.head.trim())) return [];
     const all = sources(entry);
     const existing = new Set(all.map((s) => plain(s.value)));
@@ -210,12 +235,12 @@
     }
 
     // 6.2 接尾辞 -ta の前に緩衝母音を挟む（jürd ＋ -ta → jürta、詩形 jürdeta）。
-    const derived = /([\p{L}]+)\s*[+＋]\s*-ta\b/u.exec(entry.etymology || '');
-    if (pos === '名詞' && derived && head.endsWith('ta') && !isVowel(derived[1].at(-1))) {
+    const base = suffixBase(entry, related);
+    if (base) {
       const front = head.slice(0, -1);
       for (const s of all)
         if (s.value.startsWith(front))
-          add('buffer', s.value, derived[1] + 'et' + s.value.slice(front.length), s.label);
+          add('buffer', s.value, base + 'et' + s.value.slice(front.length), s.label);
     }
 
     // 6.4 主格の -e：祖語型が短い *-e で終わる名詞。母音の前の語幹末の子音は、

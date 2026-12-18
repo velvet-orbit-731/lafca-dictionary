@@ -45,6 +45,18 @@ const { chromium } = require(process.env.LAFCA_PLAYWRIGHT_MODULE || 'playwright'
     await page.uncheck('#useinfl');
     assert.deepEqual(await heads(), []);
     await page.check('#useinfl');
+    // 接尾辞 -ta の詩形（jürd ＋ -ta → jürdeta）も、画面のデータだけで引ける。
+    await page.fill('#query', 'jürdetan');
+    assert.deepEqual(await heads(), ['jürta']);
+    await card('jürta').locator('.conjbtn').click();
+    assert.match(
+      await card('jürta').locator('table.poetic tr', { hasText: '単数属格' }).textContent(),
+      /単数属格.*← jürtan.*\^-\^.*緩衝母音を挟む形（6\.2）/,
+    );
+    await page.check('input[name=mode][value=partial]');
+    await page.fill('#query', 'jürd');
+    assert.deepEqual((await heads()).sort(), ['jürd', 'jürta']);
+    await page.check('input[name=mode][value=exact]');
     // 韻律の用語は、結果の上に解説を出す。
     await page.check('input[name=mode][value=partial]');
     await page.fill('#query', '弱強弱四歩格');

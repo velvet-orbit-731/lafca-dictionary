@@ -736,7 +736,7 @@ class DictionaryTests(unittest.TestCase):
                 self.assertEqual(by_id[relation["id"]], relation["head"])
         self.assertIn("banüj", [r["head"] for r in self.entry("banujen")["relations"]])
         titles = Counter(r["title"] for e in entries for r in e["relations"])
-        self.assertEqual(titles, {"派生": 594, "集合名詞": 3, "対応する単数": 3, "類義": 4})
+        self.assertEqual(titles, {"派生": 600, "集合名詞": 3, "対応する単数": 3, "類義": 4})
         # 派生関係は自己参照・重複・片側だけの登録にしない。
         full_by_id = {e["id"]: e for e in entries}
         for entry in entries:

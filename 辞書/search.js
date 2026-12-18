@@ -41,10 +41,11 @@
 
   function createIndex(entries) {
     const weak = M.weakWords(entries);
+    const byId = new Map(entries.map((entry) => [entry.id, entry]));
     return entries.map((entry) => {
       const tags = T.all(entry);
       // 詩形（正本には保存しない）。音の調整を含めて語形の検索と強弱の形に、行末に置ける語形だけを韻に使う。
-      const poetic = P.forms(entry).map((f) => ({ ...f, text: f.value, label: P.describe(f) }));
+      const poetic = P.forms(entry, (id) => byId.get(id)).map((f) => ({ ...f, text: f.value, label: P.describe(f) }));
       const values = {
         head: [entry.head],
         kana: entry.kana ? [entry.kana] : [],
