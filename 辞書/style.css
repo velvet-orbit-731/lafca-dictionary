@@ -196,6 +196,37 @@ select {
   color: var(--accent);
 }
 /* カタカナの読み。行の高さを見出し語に任せ、ラフカ文字表示でも項目の高さを変えない。 */
+/* 韻律の用語の解説。辞書の項目と区別できるよう、左の線を付ける。 */
+.terms {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.term {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: var(--accent-bg);
+}
+.term h3 {
+  margin: 2px 0 6px;
+  font-size: 17px;
+}
+.term p {
+  margin: 4px 0;
+}
+.term .term-aliases {
+  margin-left: 8px;
+  font-size: 12px;
+  font-weight: normal;
+  color: var(--meta);
+}
+.term .term-kind,
+.term .term-source {
+  font-size: 12px;
+  color: var(--meta);
+}
 .rhyme-forms,
 .meter-forms {
   margin: 0 0 4px;
@@ -206,6 +237,28 @@ select {
   font-size: 13px;
   line-height: 1;
   color: var(--meta);
+}
+/* 見出し語を置ける強弱の形。読みと同じく、行の高さを見出し語に任せる。 */
+.entry-head .shape {
+  font-size: 12px;
+  line-height: 1;
+  color: var(--meta);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.poetic .poetic-note {
+  display: block;
+  font-size: 11.5px;
+  color: var(--meta);
+}
+/* 詩形と元の語形は語の途中で折り返さない。説明は「種類」の列で折り返す。 */
+.poetic .cell-value,
+.poetic td:nth-child(2) .poetic-note {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.poetic .shape-cell {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: nowrap;
 }
 .conjbtn {
   font-size: 11.5px;

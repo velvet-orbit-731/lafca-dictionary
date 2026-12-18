@@ -205,6 +205,37 @@ select {
   color: var(--accent);
 }
 /* カタカナの読み。行の高さを見出し語に任せ、ラフカ文字表示でも項目の高さを変えない。 */
+/* 韻律の用語の解説。辞書の項目と区別できるよう、左の線を付ける。 */
+.terms {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.term {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: var(--accent-bg);
+}
+.term h3 {
+  margin: 2px 0 6px;
+  font-size: 17px;
+}
+.term p {
+  margin: 4px 0;
+}
+.term .term-aliases {
+  margin-left: 8px;
+  font-size: 12px;
+  font-weight: normal;
+  color: var(--meta);
+}
+.term .term-kind,
+.term .term-source {
+  font-size: 12px;
+  color: var(--meta);
+}
 .rhyme-forms,
 .meter-forms {
   margin: 0 0 4px;
@@ -215,6 +246,28 @@ select {
   font-size: 13px;
   line-height: 1;
   color: var(--meta);
+}
+/* 見出し語を置ける強弱の形。読みと同じく、行の高さを見出し語に任せる。 */
+.entry-head .shape {
+  font-size: 12px;
+  line-height: 1;
+  color: var(--meta);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.poetic .poetic-note {
+  display: block;
+  font-size: 11.5px;
+  color: var(--meta);
+}
+/* 詩形と元の語形は語の途中で折り返さない。説明は「種類」の列で折り返す。 */
+.poetic .cell-value,
+.poetic td:nth-child(2) .poetic-note {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.poetic .shape-cell {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: nowrap;
 }
 .conjbtn {
   font-size: 11.5px;
@@ -883,6 +936,56 @@ textarea {
     {"name":"意味特性","pos":["名詞"],"tags":["集合"]},
     {"name":"可算性","pos":["名詞"],"tags":["可算","不可算"]},
     {"name":"使用域・待遇","pos":[],"tags":["文語","口語","蔑称","敬称"]}
+  ]
+}
+;
+globalThis.LafcaVerseTerms = {
+  "source": "ラフカ定型詩_韻律規則.md と ラフカ定型詩_詩形.md（2026-12-18 採用）。要点は ラフカ語文法.md 10章、文法書 10.5。",
+  "terms": [
+    {"term": "強位置", "aliases": ["-", "strong position", "ictus", "きょういち"], "category": "記号と強弱", "description": "行の中で強勢を受ける位置。記号 - で示す。主強勢の音節は必ず強位置に置く。", "source": "韻律規則 2節・4節"},
+    {"term": "弱位置", "aliases": ["^", "weak position", "じゃくいち"], "category": "記号と強弱", "description": "行の中で強勢を受けない位置。記号 ^ で示す。小辞 le・he・ša・nö、接続詞 ma、前置詞は弱位置に置く。", "source": "韻律規則 2節・4節"},
+    {"term": "強弱の形", "aliases": ["強弱の型", "meter pattern", "scansion"], "category": "記号と強弱", "description": "強位置 - と弱位置 ^ を並べた形。辞書は各見出し語の横に、その語を置ける強弱の形を示し、検索の方式「強弱の形」で -^ や ^-^ に合う語を探せる。", "example": "aralun：-^-／-^^", "source": "韻律規則 4節"},
+    {"term": "主強勢", "aliases": ["main stress", "primary stress", "しゅきょうせい"], "category": "記号と強弱", "description": "語の後ろから2番目の音節（一音節の語はその音節）にある強勢。複合語では前の要素に置く。説明では á のように記す。", "example": "lóssa、gíltžih、áralùn", "source": "韻律規則 1節・4.1"},
+    {"term": "副強勢", "aliases": ["secondary stress", "ふくきょうせい"], "category": "記号と強弱", "description": "新しい複合語の後ろの要素が持つ、主強勢より弱い強勢。後ろの要素自身の強勢の位置にあり、強位置にも弱位置にも置ける。説明では à のように記す。", "example": "áralùn、wúlžàf、féttavèna", "source": "韻律規則 4.1"},
+    {"term": "無強勢", "aliases": ["unstressed", "むきょうせい"], "category": "記号と強弱", "description": "強勢のない音節。弱位置に置き、強位置に置けるのは、同じ語の中の隣の音節がどれも無強勢で、行の最後の強位置でない場合に限る。", "source": "韻律規則 4節"},
+    {"term": "詩脚", "aliases": ["foot", "metrical foot", "しきゃく"], "category": "詩脚", "description": "強位置一つと、弱位置一つまたは二つからなる、行の単位。強弱格・弱強弱格・弱強格の三つがある。境目を ／ で示す。", "source": "韻律規則 3節"},
+    {"term": "強弱格", "aliases": ["trochee", "trochaic", "きょうじゃくかく"], "category": "詩脚", "description": "強・弱の二音節からなる詩脚 -^。語尾の付いた二音節の語が当てはまる。", "example": "lossa、manžen、gessas", "source": "韻律規則 3節"},
+    {"term": "弱強弱格", "aliases": ["amphibrach", "amphibrachic", "じゃくきょうじゃくかく"], "category": "詩脚", "description": "弱・強・弱の三音節からなる詩脚 ^-^。前置詞・小辞・代名詞と語尾の付いた語、三音節の語が当てはまる。", "example": "u ämer、as gessas、žusaren", "source": "韻律規則 3節"},
+    {"term": "弱強格", "aliases": ["iamb", "iambic", "じゃくきょうかく"], "category": "詩脚", "description": "弱・強の二音節からなる詩脚 ^-。前置詞・小辞・代名詞と、語尾のない語が当てはまる。", "example": "nä toq、as gass、nö hum", "source": "韻律規則 3節"},
+    {"term": "歩格", "aliases": ["meter", "metre", "ほかく"], "category": "歩格", "description": "一行に並べる詩脚の種類と数。ラフカ語の定型詩は、詩脚を四つ並べる四歩格を基本とし、強弱四歩格・弱強弱四歩格・弱強四歩格の三つがある。", "source": "韻律規則 5節"},
+    {"term": "強弱四歩格", "aliases": ["trochaic tetrameter", "きょうじゃくしほかく"], "category": "歩格", "description": "強弱格を四つ並べる行。8音節の -^／-^／-^／-^ と、最後の弱位置を欠く7音節の行がある。歌・抒情詩・作業歌に使い、連は四行連。", "example": "Žif, en ben; nö fin u snätter.", "source": "韻律規則 5節・8節"},
+    {"term": "弱強弱四歩格", "aliases": ["amphibrachic tetrameter", "じゃくきょうじゃくしほかく"], "category": "歩格", "description": "弱強弱格を四つ並べる行。12音節の ^-^／^-^｜^-^／^-^ と、最後の弱位置を欠く11音節の行がある。第二詩脚の後に中間休止を置く。物語・年代記に使い、連は対韻。", "example": "U miqar vis hridev｜o žerfo mut tages.", "source": "韻律規則 5節・8節"},
+    {"term": "弱強四歩格", "aliases": ["iambic tetrameter", "じゃくきょうしほかく"], "category": "歩格", "description": "弱強格を四つ並べる行。8音節の ^-／^-／^-／^- と、弱位置を一つ足す9音節の行がある。誓文・ことわざ・墓碑に使い、連は二行詩。", "example": "En žuser glod, de goft as gass.", "source": "韻律規則 5節・8節"},
+    {"term": "中間休止", "aliases": ["caesura", "｜", "ちゅうかんきゅうし"], "category": "歩格", "description": "弱強弱四歩格の第二詩脚の後の切れ目。記号 ｜ で示す。語の境目に置き、前置詞とその名詞の間、小辞と動詞の間、複合語の内部には置かない。", "source": "韻律規則 5節"},
+    {"term": "男性終止", "aliases": ["masculine ending", "だんせいしゅうし"], "category": "歩格", "description": "強位置で終わる行。行末には語尾のない形（主格単数、現在三人称単数、アオリスト、命令形）が来る。", "example": "toq、nuq、fett、hom", "source": "韻律規則 5節"},
+    {"term": "女性終止", "aliases": ["feminine ending", "じょせいしゅうし"], "category": "歩格", "description": "弱位置で終わる行。行末には語尾の付いた形（属格、与格、複数、不定形、女性の -a 幹）が来る。", "example": "fätter、snätter、lossa、noqen", "source": "韻律規則 5節"},
+    {"term": "脚韻", "aliases": ["rhyme", "rime", "きゃくいん"], "category": "脚韻", "description": "行の最後の強位置の母音から行末までが、ほかの行と合うこと。完全韻を原則とし、不完全韻は男性韻に限る。辞書の検索の方式「完全韻」「不完全韻」で相手を探せる。", "source": "韻律規則 6節"},
+    {"term": "完全韻", "aliases": ["perfect rhyme", "full rhyme", "かんぜんいん"], "category": "脚韻", "description": "最後の強位置の母音から行末までが同じ脚韻。鼻音・流音の重子音（mm・nn・ll・rr）は、語末と子音の前では単子音と同じに扱う。", "example": "fätter : snätter、toq : noq、firr : čir", "source": "韻律規則 6節"},
+    {"term": "不完全韻", "aliases": ["imperfect rhyme", "slant rhyme", "near rhyme", "ふかんぜんいん"], "category": "脚韻", "description": "最後の強位置の母音だけが、a と e、e と i、o と u、a と ä、o と ö、u と ü のどれかの組で違う脚韻。男性韻に限る。", "example": "nuq : toq、gass : gess", "source": "韻律規則 6節"},
+    {"term": "男性韻", "aliases": ["masculine rhyme", "だんせいいん"], "category": "脚韻", "description": "男性終止の行どうしの脚韻。韻の部分が一音節になる。", "example": "tonn : conn", "source": "韻律規則 6節"},
+    {"term": "女性韻", "aliases": ["feminine rhyme", "じょせいいん"], "category": "脚韻", "description": "女性終止の行どうしの脚韻。韻の部分が二音節になる。不完全韻は使えない。", "example": "fätter : snätter", "source": "韻律規則 6節"},
+    {"term": "交差韻", "aliases": ["cross rhyme", "alternate rhyme", "abab", "こうさいん"], "category": "脚韻", "description": "一行目と三行目、二行目と四行目が韻を踏む形。四行連で使う。", "source": "韻律規則 7節"},
+    {"term": "連", "aliases": ["stanza", "strophe", "れん"], "category": "連", "description": "決まった行数と脚韻の組み合わせのまとまり。四行連・対韻・二行詩がある。", "source": "韻律規則 7節"},
+    {"term": "四行連", "aliases": ["quatrain", "よんぎょうれん"], "category": "連", "description": "強弱四歩格の四行（8・7・8・7音節）からなる連。一行目と三行目が女性韻、二行目と四行目が男性韻の交差韻。いくつでも連ねられる。", "source": "韻律規則 7節"},
+    {"term": "対韻", "aliases": ["rhymed couplets", "couplet rhyme", "ついいん"], "category": "連", "description": "弱強弱四歩格の行を、二行ずつ同じ韻で続ける形。12・12・11・11音節を繰り返し、女性韻の二行と男性韻の二行を交互に置く。行数に上限はない。", "source": "韻律規則 7節"},
+    {"term": "二行詩", "aliases": ["distich", "couplet", "にぎょうし"], "category": "連", "description": "弱強四歩格の二行（8・8音節）が男性韻を踏む、二行で完結する詩。", "example": "En žuser glod, de goft as gass; / as gludas lun: en dreb ša gess.", "source": "韻律規則 7節"},
+    {"term": "詩形", "aliases": ["poetic form", "poetic license", "しけい"], "category": "詩形", "description": "行に語を収めるために使う語形。音節を減らす音の調整と、音節を増やす語形がある。辞書は各項目の語形表の下に、その語の詩形を示す。", "source": "詩形 1節"},
+    {"term": "音の調整", "aliases": ["おとのちょうせい"], "category": "詩形", "description": "母音の省略・語頭音消失・語末音消失・語中音消失・合音・分音。強勢は元の母音にとどまり、加えた母音は無強勢である。調整した語は行の最後に置かない。", "source": "詩形 1節"},
+    {"term": "母音接続", "aliases": ["hiatus", "ぼいんせつぞく"], "category": "詩形", "description": "母音で終わる語の後に母音で始まる語が来て、二つの母音が接すること。そのまま二音節に数えるか、前または後ろの母音を落とす。", "source": "詩形 2節"},
+    {"term": "母音の省略", "aliases": ["elision", "ぼいんのしょうりゃく"], "category": "詩形", "description": "無強勢の語末の母音を、母音で始まる語の前で落とすこと。落とした位置に ' を書く。代名詞には使わない。", "example": "bonna af läger → bonn' af läger", "source": "詩形 2.2"},
+    {"term": "母音の融合", "aliases": ["synaloepha", "synalepha", "ぼいんのゆうごう"], "category": "詩形", "description": "二つの母音を一音節に数えること。ラフカ語には二重母音がないので使わない。", "source": "詩形 2.2・9節"},
+    {"term": "語頭音消失", "aliases": ["aphaeresis", "apheresis", "ごとうおんしょうしつ"], "category": "詩形", "description": "強勢のある母音で終わる語の後で、一人称単数の as・en・et・er の母音を落とすこと。", "example": "tä et → tä't", "source": "詩形 2.3"},
+    {"term": "語末音消失", "aliases": ["apocope", "ごまつおんしょうしつ"], "category": "詩形", "description": "子音で始まる語の前で、gunta・guva・una の語末の母音を落とすこと。名詞・動詞・形容詞の語末の母音は語尾なので落とさない。", "example": "gunta löner → gunt löner", "source": "詩形 3節"},
+    {"term": "語中音消失", "aliases": ["syncope", "ごちゅうおんしょうしつ"], "category": "詩形", "description": "語尾のない形にだけ現れ、母音で始まる語尾の前で消える母音を、母音で始まる語の前で落とすこと。", "example": "gohel af → gohl' af、piper er → pipr' er", "source": "詩形 4節"},
+    {"term": "合音", "aliases": ["synaeresis", "synizesis", "ごうおん"], "category": "詩形", "description": "阻害音の後の無強勢の i を、j と母音の前で落とし、二音節を一音節にすること。", "example": "dijiht → djiht、šiješas → šješas", "source": "詩形 5節"},
+    {"term": "分音", "aliases": ["diaeresis", "dieresis", "ぶんおん"], "category": "詩形", "description": "阻害音と w で始まる音節の、阻害音と w の間に無強勢の u を入れ、音節を一つ増やすこと。強勢は元の母音にとどまるので「弱・強」の語ができる。", "example": "šwet → šuwet、cwen → cuwen", "source": "詩形 6.1"},
+    {"term": "音挿入", "aliases": ["epenthesis", "おんそうにゅう"], "category": "詩形", "description": "音を加えること。ラフカ語の詩形では、分音の u と、緩衝母音 e・緩衝子音 j・w を規則より広く使う形に限る。", "source": "詩形 6節"},
+    {"term": "緩衝母音を挟む形", "aliases": ["かんしょうぼいんをはさむかたち"], "category": "詩形", "description": "子音幹の動詞の過去分詞を di- ＋現在語幹＋ -et、現在三人称複数を現在語幹＋ -esi とし、接尾辞 -ta の前にも e を挟む形。行の最後にも置ける。", "example": "dižutt → dižudet、gessi → gessesi、jürta → jürdeta", "source": "詩形 6.2"},
+    {"term": "語幹の母音を保つ形", "aliases": ["ごかんのぼいんをたもつかたち"], "category": "詩形", "description": "語尾のない形の語幹の母音を、母音で始まる語尾の前でも保つ形。行の最後にも置ける。", "example": "gohlen → gohelen、pipras → piperas", "source": "詩形 6.3"},
+    {"term": "短縮する前の語尾", "aliases": ["たんしゅくするまえのごび"], "category": "詩形", "description": "子音幹の動詞の現在二人称単数 -eče、三人称単数 -e、一人称複数 -evi、二人称複数 -egi、動名詞 -ade と、語ごとに決まる名詞の主格単数 -e。行の最後にも置ける。", "example": "gess → gesse、hridev → hridevi、heršad → heršade、hor → hore", "source": "詩形 6.4"},
+    {"term": "縮約していない語尾", "aliases": ["しゅくやくしていないごび"], "category": "詩形", "description": "短い語尾を使う母音幹の動詞と名詞（女性の -a 幹を除く）に、緩衝子音 j・w を挟んで子音幹の語尾を付ける形。len と jen には使わない。行の最後にも置ける。", "example": "täs → täjas、napas → napawas、juren → jurejen", "source": "詩形 6.5"},
+    {"term": "語末音添加", "aliases": ["paragoge", "ごまつおんてんか"], "category": "詩形", "description": "語末に母音を足すこと。語末の -a・-o・-u・-i・-e がどれも語尾として使われているので、詩形としては使わない。", "source": "詩形 9節"},
+    {"term": "語頭音添加", "aliases": ["prothesis", "ごとうおんてんか"], "category": "詩形", "description": "語頭に母音を足すこと。詩形としては使わない。", "source": "詩形 9節"}
   ]
 }
 ;
@@ -1939,7 +2042,7 @@ textarea {
   else root.LafcaTaxonomy = api;
 })(globalThis);
 
-/* 脚韻の判定。規則は ../ラフカ定型詩_韻律規則案.md 6節。DOMや編集状態には依存しない。 */
+/* 脚韻の判定。規則は ../ラフカ定型詩_韻律規則.md 6節。DOMや編集状態には依存しない。 */
 (function (root) {
   'use strict';
   const VOWELS = 'aäeioöuü';
@@ -1976,7 +2079,7 @@ textarea {
     return penult(rest.length ? rest : vowels);
   }
 
-  // 鼻音・流音の重子音は、語末と子音の前では単子音と同じに比べる（韻律規則案 6節 第3項）。
+  // 鼻音・流音の重子音は、語末と子音の前では単子音と同じに比べる（韻律規則 6節 第3項）。
   const sound = (part) => part.replace(/([mnlr])\1(?![aäeioöuü])/g, '$1');
 
   // 韻の部分：最後の強勢の母音から語末まで。sound は比べるときの形。
@@ -1996,8 +2099,18 @@ textarea {
     );
   }
 
-  // 項目の見出しと語形（任意）の韻の部分。
-  function keys(entry, includeForms = true) {
+  // 音節の強さを決めてある語形（詩形）の韻の部分。最後の主強勢・副強勢の母音から語末まで。
+  function keyFromLevels(text, levels) {
+    const word = normalize(text.replace(/'/g, '')),
+      vowels = vowelsOf(word),
+      last = levels.findLastIndex((level) => level > 0);
+    if (last < 0 || vowels.length !== levels.length) return null;
+    const part = word.slice(vowels[last]);
+    return { form: word, part, sound: sound(part), vowels: count(part) };
+  }
+
+  // 項目の見出しと語形（任意）の韻の部分。extra は行末に置ける詩形（{text, label, levels}）。
+  function keys(entry, includeForms = true, extra = []) {
     if (unstressed(entry)) return [];
     const items = [{ value: entry.head, label: '' }];
     if (includeForms)
@@ -2007,12 +2120,21 @@ textarea {
             for (const value of cell.value.split(/[、,;；\n／/]+/))
               if (value.trim()) items.push({ value: value.trim(), label: cell.label });
     const seen = new Set();
-    return items.flatMap(({ value, label }) => {
+    const list = items.flatMap(({ value, label }) => {
       const k = key(value, entry, label);
       if (!k || seen.has(k.form)) return [];
       seen.add(k.form);
       return [{ ...k, text: lastWord(value).normalize('NFC'), label }];
     });
+    if (includeForms)
+      for (const { text, label, levels } of extra) {
+        const k = keyFromLevels(text, levels);
+        if (k && !seen.has(k.form)) {
+          seen.add(k.form);
+          list.push({ ...k, text, label });
+        }
+      }
+    return list;
   }
 
   // 一方が他方の前に音節を足した形（複合語とその後ろの要素、接頭辞の付いた形）。
@@ -2059,16 +2181,16 @@ textarea {
     return normalize(elements.join('')) === normalize(head);
   }
 
-  const api = { key, keys, lastStress, matches, queryKeys, rhymes, unstressed, validStress };
+  const api = { key, keyFromLevels, keys, lastStress, matches, queryKeys, rhymes, unstressed, validStress };
   if (typeof module !== 'undefined') module.exports = api;
   else root.LafcaRhyme = api;
 })(globalThis);
 
-/* 強弱の形による検索。規則は ../ラフカ定型詩_韻律規則案.md 4節。DOMや編集状態には依存しない。 */
+/* 強弱の形による検索。規則は ../ラフカ定型詩_韻律規則.md 4節。DOMや編集状態には依存しない。 */
 (function (root) {
   'use strict';
   const VOWELS = 'aäeioöuü';
-  // 弱位置に置く語（韻律規則案 4節 第6項・第7項）。前置詞と一音節の代名詞は品詞で決める。
+  // 弱位置に置く語（韻律規則 4節 第6項・第7項）。前置詞と一音節の代名詞は品詞で決める。
   const WEAK = { 小辞: ['le', 'he', 'ša', 'nö'], 接続詞: ['ma', 'de', 'vi', 'tin', 'se', 'wan'] };
   // 動詞 len の le・lit（同 第7項）。
   const COPULA = ['le', 'lit'];
@@ -2083,7 +2205,7 @@ textarea {
   const count = (word) => [...normalize(word)].filter((c) => VOWELS.includes(c)).length;
   const words = (text) => normalize(text).trim().split(/\s+/).filter(Boolean);
 
-  // 音節ごとの強さ。2 は主強勢、1 は副強勢、0 は無強勢（韻律規則案 4.1）。
+  // 音節ごとの強さ。2 は主強勢、1 は副強勢、0 は無強勢（韻律規則 4.1）。
   function levels(form, entry = {}, label = '') {
     const word = normalize(form),
       n = count(word),
@@ -2110,7 +2232,7 @@ textarea {
     return result;
   }
 
-  // 項目の一語の語形を弱位置に置くか（韻律規則案 4節 第6項・第7項）。
+  // 項目の一語の語形を弱位置に置くか（韻律規則 4節 第6項・第7項）。
   function weakForm(form, entry) {
     const head = normalize(entry.head || ''),
       word = normalize(form);
@@ -2164,7 +2286,7 @@ textarea {
   // 「^」は語彙に現れないので、「^」を含む強弱の形の入力は強弱の形の検索とみなす。
   const isQuery = (query) => /[\^＾]/.test(query) && parse(query) !== null;
 
-  // 語形が強弱の形に置けるか（韻律規則案 4節 第2項から第4項）。
+  // 語形が強弱の形に置けるか（韻律規則 4節 第2項から第4項）。
   // 行の最後の強位置についての制限と、4.2の二つの例外は扱わない。
   function fits(list, pattern) {
     if (!pattern || pattern.includes('|')) return false;
@@ -2191,7 +2313,8 @@ textarea {
   }
 
   // 項目の見出しと語形（任意）の強弱。接辞は語ではないので対象にしない。
-  function keys(entry, includeForms = true, weak = new Set()) {
+  // extra は音節の強さを決めてある語形（詩形。{text, label, levels}）。
+  function keys(entry, includeForms = true, weak = new Set(), extra = []) {
     if (entry.kind === '接辞') return [];
     const items = [{ value: entry.head, label: '' }];
     if (includeForms)
@@ -2201,20 +2324,335 @@ textarea {
             for (const value of cell.value.split(/[、,;；\n／/]+/))
               if (value.trim()) items.push({ value: value.trim(), label: cell.label });
     const seen = new Set();
-    return items.flatMap(({ value, label }) => {
+    const list = items.flatMap(({ value, label }) => {
       const text = value.normalize('NFC');
       if (seen.has(text)) return [];
       seen.add(text);
       return [{ text, label, segments: segments(text, entry, label, weak) }];
     });
+    if (includeForms)
+      for (const { text, label, levels } of extra)
+        if (levels.length)
+          list.push({ text, label, segments: [{ levels, weak: weakForm(text, entry) }] });
+    return list;
+  }
+
+  // 語（または慣用句）を置ける強弱の形の一覧。強位置が並ぶ形と、弱位置が三つ並ぶ形は、
+  // どの歩格にもないので除く。
+  function shapes(list) {
+    const n = list.reduce((sum, s) => sum + s.levels.length, 0);
+    if (!n || n > 14) return [];
+    const result = [];
+    for (let bits = 0; bits < 1 << n; bits++) {
+      let pattern = '';
+      for (let k = n - 1; k >= 0; k--) pattern += bits & (1 << k) ? '-' : '^';
+      if (!pattern.includes('--') && !pattern.includes('^^^') && fits(list, pattern)) result.push(pattern);
+    }
+    // 記号の順（- が先）に並べる。
+    return result.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
   }
 
   // 項目の語形のうち、強弱の形に置けるもの。
   const matches = (pattern, entryKeys) => entryKeys.filter((k) => fits(k.segments, pattern));
 
-  const api = { fits, isQuery, keys, levels, matches, parse, segments, weakForm, weakWords };
+  const api = { fits, isQuery, keys, levels, matches, parse, segments, shapes, weakForm, weakWords };
   if (typeof module !== 'undefined') module.exports = api;
   else root.LafcaMeter = api;
+})(globalThis);
+
+/* 詩形。規則は ../ラフカ定型詩_詩形.md。登録済みの語形と強勢の型から求め、正本には保存しない。
+   DOMや編集状態には依存しない。 */
+(function (root) {
+  'use strict';
+  const M = root.LafcaMeter || require('./meter.js');
+  const VOWELS = 'aäeioöuü',
+    FRONT = 'eiäöü';
+  const OBSTRUENT = '(?:pf|[pbtdcgfvszšhqžčk])';
+  const isVowel = (c) => VOWELS.includes(c);
+  const count = (word) => [...word].filter(isVowel).length;
+  const nfc = (text) => text.normalize('NFC');
+  // 語形の比較では、大文字とウムラウトの有無を区別しない（gohlen と göhler の語幹を同じに扱う）。
+  // k と c は同じ音なので区別しない。
+  const plain = (text) =>
+    nfc(text).toLowerCase().replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/k/g, 'c');
+
+  // 詩形の種類（ラフカ定型詩_詩形.md）。adjust は音の調整で、強勢は元の母音にとどまり、行末に置かない。
+  const KINDS = {
+    elision: { name: '母音の省略', section: '2.2', context: '母音で始まる語の前', adjust: true },
+    aphaeresis: { name: '語頭音消失', section: '2.3', context: '強勢のある母音の後', adjust: true },
+    apocope: { name: '語末音消失', section: '3', context: '子音で始まる語の前', adjust: true },
+    syncope: { name: '語中音消失', section: '4', context: '母音で始まる語の前', adjust: true },
+    synaeresis: { name: '合音', section: '5', context: '', adjust: true },
+    diaeresis: { name: '分音', section: '6.1', context: '', adjust: true },
+    buffer: { name: '緩衝母音を挟む形', section: '6.2', context: '', adjust: false },
+    stem: { name: '語幹の母音を保つ形', section: '6.3', context: '', adjust: false },
+    old: { name: '短縮する前の語尾', section: '6.4', context: '', adjust: false },
+    full: { name: '縮約していない語尾', section: '6.5', context: '', adjust: false },
+  };
+
+  // 母音の省略を受ける一音節の機能語（2.2）。
+  const ELIDED = { 小辞: ['le', 'he', 'ša', 'nö'], 接続詞: ['ma', 'de', 'vi', 'se'], 前置詞: ['nä', 'wo', 'ša'] };
+  // 縮約していない語尾を作らない母音幹動詞（6.5）。
+  const NO_FULL = ['len', 'jen'];
+  const VERB_ENDINGS = {
+    現在1単数: 'as',
+    現在2単数: 'eč',
+    現在1複数: 'ev',
+    現在2複数: 'eg',
+    アオリスト: 'it',
+    命令複数: 'eg',
+    接続法: 'es',
+    条件法: 'an',
+    動名詞: 'ad',
+    動名詞単数主格: 'ad',
+  };
+  const NOUN_ENDINGS = {
+    複数主格: 'es',
+    単数属格: 'en',
+    複数属格: 'ens',
+    単数与格: 'er',
+    複数与格: 'ers',
+    単数奪格: 'u',
+    複数奪格: 'us',
+    単数再帰格: 'el',
+    複数再帰格: 'els',
+  };
+
+  // 見出しと語形表の一語の語形。
+  function sources(entry) {
+    const list = [{ value: nfc(entry.head), label: '' }];
+    for (const table of entry.tables || [])
+      for (const row of table.rows)
+        for (const cell of row.cells)
+          for (const value of cell.value.split(/[、,;；\n／/]+/))
+            if (value.trim()) list.push({ value: nfc(value.trim()), label: cell.label });
+    return list.filter((s) => !/\s/.test(s.value) && count(s.value) > 0);
+  }
+
+  const cell = (entry, label) => sources(entry).find((s) => s.label === label)?.value;
+  const levelsOf = (value, entry, label) => M.levels(value, entry, label);
+  // 語形の中で i 番目（文字位置）の母音が何番目の母音か。
+  const vowelOrder = (word, at) => count(word.slice(0, at));
+
+  // 子音幹の動詞の現在語幹（現在1単数から -as を除いた形）。
+  function presentStem(entry) {
+    const first = cell(entry, '現在1単数');
+    if (!first || !first.endsWith('as')) return null;
+    const stem = first.slice(0, -2);
+    return stem && !isVowel(stem.at(-1)) ? stem : null;
+  }
+
+  function forms(entry) {
+    if (!entry || entry.kind === '接辞' || /\s/.test(entry.head.trim())) return [];
+    const all = sources(entry);
+    const existing = new Set(all.map((s) => plain(s.value)));
+    // 同じ語の別の語形と同じになる詩形は作らない（1節 第5項）。落とした母音の印は比べない。
+    const taken = (value) => existing.has(plain(value.replace(/'/g, '')));
+    const out = [];
+    const add = (kind, from, value, label, levels) => {
+      if (!value || taken(value) || out.some((o) => o.value === value && o.from === from)) return;
+      const info = KINDS[kind];
+      out.push({
+        value,
+        from,
+        label,
+        kind: info.name,
+        section: info.section,
+        context: info.context,
+        lineFinal: !info.adjust,
+        levels: levels || levelsOf(value, entry, label),
+      });
+    };
+    // 音節を増やす語形は、元の語形より音節が多いときだけ使う。
+    const addLonger = (kind, from, value, label) => {
+      if (value && count(value) > count(from)) add(kind, from, value, label);
+    };
+    const pos = entry.pos,
+      head = nfc(entry.head);
+
+    // 2.2 母音の省略：無強勢の語末の母音を、母音で始まる語の前で落とす。
+    if ((ELIDED[pos] || []).includes(head)) add('elision', head, head.slice(0, -1) + "'", '', []);
+    else if (pos !== '代名詞')
+      for (const s of all) {
+        const levels = levelsOf(s.value, entry, s.label);
+        if (levels.length >= 2 && isVowel(s.value.at(-1)) && levels.at(-1) === 0)
+          add('elision', s.value, s.value.slice(0, -1) + "'", s.label, levels.slice(0, -1));
+      }
+
+    // 2.3 語頭音消失：一人称単数の as・en・et・er は、強勢のある母音の後で母音を落とす。
+    if (pos === '代名詞' && head === 'as')
+      for (const s of all)
+        if (['単数主格', '単数属格', '単数対格', '単数与格'].includes(s.label) && count(s.value) === 1)
+          add('aphaeresis', s.value, "'" + s.value.slice(1), s.label, []);
+
+    // 3 語末音消失：母音で終わる二音節の前置詞は、子音で始まる語の前で語末の母音を落とす。
+    if (pos === '前置詞' && count(head) === 2 && isVowel(head.at(-1)))
+      add('apocope', head, head.slice(0, -1), '', [0]);
+
+    // 4 語中音消失と 6.3 語幹の母音を保つ形：語尾のない形（名詞・形容詞の見出し、動詞の現在3単数と
+    // 命令単数）にだけ現れ、母音で始まる語尾の前では現れない無強勢の母音。
+    const bare =
+      pos === '動詞' ? all.filter((s) => ['現在3単数', '命令単数'].includes(s.label)) : all.slice(0, 1);
+    for (const base of bare) {
+      const word = base.value,
+        last = [...word].findLastIndex(isVowel);
+      const before = word.slice(0, last),
+        after = word.slice(last + 1);
+      if (!before || !after || isVowel(before.at(-1)) || [...after].some(isVowel)) continue;
+      const levels = levelsOf(word, entry, base.label);
+      if (levels.at(-1) !== 0 || levels.length < 2) continue;
+      const short = plain(before + after);
+      const vowelForms = all.filter(
+        (s) => plain(s.value).startsWith(short) && isVowel(s.value[short.length] || ''),
+      );
+      if (!vowelForms.length) continue;
+      add('syncope', word, before + after + "'", base.label, levels.slice(0, -1));
+      for (const s of vowelForms)
+        add(
+          'stem',
+          s.value,
+          s.value.slice(0, before.length) + word[last] + s.value.slice(before.length),
+          s.label,
+        );
+    }
+
+    // 5 合音：無強勢の i の後に j と母音が続くとき、i を落とす。
+    for (const s of all) {
+      const pattern = new RegExp('(^|[' + VOWELS + '])(' + OBSTRUENT + ')i(?=j[' + VOWELS + '])', 'g');
+      for (const m of s.value.matchAll(pattern)) {
+        const at = m.index + m[1].length + m[2].length,
+          levels = levelsOf(s.value, entry, s.label),
+          order = vowelOrder(s.value, at);
+        if (levels[order] !== 0) continue;
+        add(
+          'synaeresis',
+          s.value,
+          s.value.slice(0, at) + s.value.slice(at + 1),
+          s.label,
+          levels.filter((_, i) => i !== order),
+        );
+      }
+    }
+
+    // 6.1 分音：阻害音と w で始まる音節の、阻害音と w の間に無強勢の u を入れる。
+    // 新しい複合語では、要素の境目をまたぐ子音と w は同じ音節に入らないので分けない。
+    const bounds = new Set();
+    if (entry.stress?.type === '新しい複合語')
+      entry.stress.elements.slice(0, -1).reduce((n, e) => (bounds.add(n + e.length), n + e.length), 0);
+    for (const s of all) {
+      const pattern = new RegExp('(' + OBSTRUENT + ')(?=w[' + VOWELS + '])', 'g');
+      for (const m of s.value.matchAll(pattern)) {
+        const at = m.index + m[1].length;
+        if (bounds.has(at)) continue;
+        const
+          levels = levelsOf(s.value, entry, s.label),
+          order = vowelOrder(s.value, at);
+        add('diaeresis', s.value, s.value.slice(0, at) + 'u' + s.value.slice(at), s.label, [
+          ...levels.slice(0, order),
+          0,
+          ...levels.slice(order),
+        ]);
+      }
+    }
+
+    // 子音幹の動詞（6.2・6.4）。
+    const stem = pos === '動詞' && entry.class && entry.class !== '母音幹' ? presentStem(entry) : null;
+    if (stem) {
+      for (const s of all) {
+        if (s.label === '過去分詞')
+          addLonger('buffer', s.value, 'di' + (isVowel(stem[0]) ? 'j' : '') + stem + 'et', s.label);
+        if (s.label === '現在3複数') addLonger('buffer', s.value, stem + 'esi', s.label);
+        if (s.label === '現在2単数' && s.value.endsWith('eč')) add('old', s.value, s.value + 'e', s.label);
+        if (s.label === '現在3単数') addLonger('old', s.value, stem + 'e', s.label);
+        if (['現在1複数', '現在2複数'].includes(s.label) && /e[vg]$/.test(s.value))
+          add('old', s.value, s.value + 'i', s.label);
+        if (['動名詞', '動名詞単数主格'].includes(s.label) && s.value.endsWith('ad'))
+          add('old', s.value, s.value + 'e', s.label);
+      }
+    }
+
+    // 6.2 接尾辞 -ta の前に緩衝母音を挟む（jürd ＋ -ta → jürta、詩形 jürdeta）。
+    const derived = /([\p{L}]+)\s*[+＋]\s*-ta\b/u.exec(entry.etymology || '');
+    if (pos === '名詞' && derived && head.endsWith('ta') && !isVowel(derived[1].at(-1))) {
+      const front = head.slice(0, -1);
+      for (const s of all)
+        if (s.value.startsWith(front))
+          add('buffer', s.value, derived[1] + 'et' + s.value.slice(front.length), s.label);
+    }
+
+    // 6.4 主格の -e：祖語型が短い *-e で終わる名詞。母音の前の語幹末の子音は、
+    // 奪格と同じにする（soq・sogu → soge）。
+    const proto = (entry.protoForms || [])[0];
+    if (pos === '名詞' && proto && !isVowel(head.at(-1))) {
+      const word = proto.replace(/^\*/, '').split(/[\s,（(]/)[0].normalize('NFD');
+      const ablative = cell(entry, '単数奪格') || '',
+        oblique = ablative.endsWith('u') ? ablative.slice(0, -1) : '';
+      const stem =
+        oblique.length === head.length && plain(oblique.slice(0, -1)) === plain(head.slice(0, -1))
+          ? head.slice(0, -1) + oblique.at(-1)
+          : head;
+      if (/e\u0301?$/.test(word)) add('old', head, stem + 'e', '');
+    }
+
+    // 6.5 縮約していない語尾：短い語尾を取る母音幹の語に、緩衝子音を挟んで子音幹の語尾を付ける。
+    const glide = (word) => (FRONT.includes(word.at(-1).toLowerCase()) ? 'j' : 'w');
+    const third = cell(entry, '現在3単数');
+    if (pos === '動詞' && entry.class === '母音幹' && !NO_FULL.includes(head) && third && isVowel(third.at(-1))) {
+      // 母音幹の動詞の語幹は、語尾のない現在3単数（tä、napa、fe）。
+      const base = third;
+      for (const s of all)
+        if (VERB_ENDINGS[s.label])
+          addLonger('full', s.value, base + glide(base) + VERB_ENDINGS[s.label], s.label);
+    }
+    if (pos === '名詞' && isVowel(head.at(-1)) && !head.endsWith('a') && cell(entry, '単数属格') === head + 'n') {
+      for (const s of all)
+        if (NOUN_ENDINGS[s.label] && !(s.label === '複数主格' && entry.gender === 'N'))
+          addLonger('full', s.value, head + glide(head) + NOUN_ENDINGS[s.label], s.label);
+    }
+    return out;
+  }
+
+  // 一覧や検索結果に示す名前。
+  const describe = (form) =>
+    (form.label ? form.label + 'の' : '') + '詩形（' + form.kind + '）';
+
+  const api = { KINDS, describe, forms };
+  if (typeof module !== 'undefined') module.exports = api;
+  else root.LafcaPoetic = api;
+})(globalThis);
+
+/* 韻律の用語集（verse-terms.json）の検索。規則は ../ラフカ定型詩_韻律規則.md と ../ラフカ定型詩_詩形.md。 */
+(function (root) {
+  'use strict';
+  const DATA = root.LafcaVerseTerms || require('./verse-terms.json');
+  const normalize = (text) => text.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
+  const CJK = /[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}]/u;
+  const terms = DATA.terms.map((t) => ({ ...t, keys: [t.term, ...(t.aliases || [])].map(normalize) }));
+
+  // 検索語に合う用語。用語名・別名の完全一致、前方一致、部分一致の順に並べる。
+  // ラテン文字だけの短い検索語（ラフカ語の語や記号）は、完全一致だけを見る。
+  function find(query, limit = 6) {
+    const q = normalize(query || '');
+    if (!q) return [];
+    const loose = CJK.test(q) || q.length >= 4;
+    const rank = (t) => {
+      if (t.keys.includes(q)) return 0;
+      if (!loose) return -1;
+      if (t.keys.some((k) => k.startsWith(q))) return 1;
+      if (t.keys.some((k) => k.includes(q))) return 2;
+      return -1;
+    };
+    return terms
+      .map((t) => ({ t, r: rank(t) }))
+      .filter(({ r }) => r >= 0)
+      .sort((a, b) => a.r - b.r)
+      .slice(0, limit)
+      .map(({ t }) => t);
+  }
+
+  const api = { find, terms };
+  if (typeof module !== 'undefined') module.exports = api;
+  else root.LafcaTerms = api;
 })(globalThis);
 
 /* 検索の索引と絞り込み。DOMや編集状態には依存しない。 */
@@ -2222,6 +2660,7 @@ textarea {
   'use strict';
   const T = root.LafcaTaxonomy || require('./taxonomy.js');
   const R = root.LafcaRhyme || require('./rhyme.js');
+  const P = root.LafcaPoetic || require('./poetic.js');
   const M = root.LafcaMeter || require('./meter.js');
   // 韻で探す方式。完全韻（rhyme）と不完全韻（nearRhyme）。
   const RHYME_MODES = { rhyme: 'full', nearRhyme: 'near' };
@@ -2261,6 +2700,8 @@ textarea {
     const weak = M.weakWords(entries);
     return entries.map((entry) => {
       const tags = T.all(entry);
+      // 詩形（正本には保存しない）。音の調整を含めて語形の検索と強弱の形に、行末に置ける語形だけを韻に使う。
+      const poetic = P.forms(entry).map((f) => ({ ...f, text: f.value, label: P.describe(f) }));
       const values = {
         head: [entry.head],
         kana: entry.kana ? [entry.kana] : [],
@@ -2270,6 +2711,8 @@ textarea {
             table.rows.flatMap((row) => row.cells.map((cell) => cell.value)),
           ),
         ),
+        // 詩形は、落とした母音の印「'」を付けても付けなくても引ける。
+        poetic: poetic.flatMap((f) => [f.value, f.value.replace(/'/g, '')]),
         full: fields([...entry.protoForms, ...tags]),
       };
       const search = Object.fromEntries(
@@ -2279,8 +2722,16 @@ textarea {
         entry,
         tags,
         search,
-        rhymes: { head: R.keys(entry, false), forms: R.keys(entry, true) },
-        meter: { head: M.keys(entry, false, weak), forms: M.keys(entry, true, weak) },
+        poetic,
+        rhymes: {
+          head: R.keys(entry, false),
+          forms: R.keys(
+            entry,
+            true,
+            poetic.filter((f) => f.lineFinal),
+          ),
+        },
+        meter: { head: M.keys(entry, false, weak), forms: M.keys(entry, true, weak, poetic) },
       };
     });
   }
@@ -2361,7 +2812,8 @@ textarea {
               ? search.trans
               : [...search.head, ...search.kana, ...search.trans];
         if (scope === 'full') values = [...values, ...search.full];
-        if (scope !== 'trans' && includeInflections) values = [...values, ...search.forms];
+        if (scope !== 'trans' && includeInflections)
+          values = [...values, ...search.forms, ...search.poetic];
         return (
           (mode === 'exact' && values.includes(query)) ||
           tokens.every((token) =>
@@ -2459,6 +2911,9 @@ DATA.entries = DATA.entries.map(T.normalize);
 let page = 0,
   tag = '';
 const Search = globalThis.LafcaSearch;
+const Meter = globalThis.LafcaMeter;
+const Poetic = globalThis.LafcaPoetic;
+const Terms = globalThis.LafcaTerms;
 const { normalize, meaningSenses, formatMeaning, kindMatches } = Search;
 const makeIndex = () => Search.createIndex(DATA.entries);
 let index = makeIndex(),
@@ -2690,6 +3145,23 @@ function meaningView(e) {
   return list;
 }
 
+// 韻律の用語の解説（verse-terms.json）。検索語が用語名か別名に合うとき、結果の上に示す。
+function termsView(terms) {
+  const box = node('section', undefined, 'terms');
+  box.setAttribute('aria-label', '韻律の用語');
+  for (const t of terms) {
+    const card = node('div', undefined, 'term');
+    const title = node('h3', t.term);
+    const latin = (t.aliases || []).filter((a) => /^[A-Za-z]/.test(a));
+    if (latin.length) title.append(node('span', latin.join(', '), 'term-aliases'));
+    card.append(node('p', '韻律の用語・' + t.category, 'term-kind'), title, node('p', t.description));
+    if (t.example) card.append(node('p', '例：' + t.example, 'term-example'));
+    card.append(node('p', '出典：定型詩の' + t.source, 'term-source'));
+    box.append(card);
+  }
+  return box;
+}
+
 // 韻と強弱の形の方式で見つかった項目に、条件に合う語形を示す。
 function formsNote(title, forms, cls) {
   return node(
@@ -2699,14 +3171,61 @@ function formsNote(title, forms, cls) {
   );
 }
 
+// 詩形の一覧（ラフカ定型詩_詩形.md）。正本には保存せず、登録済みの語形から求める。
+function poeticView(forms) {
+  const wrapper = node('div', undefined, 'table-wrap'),
+    el = node('table', undefined, 'poetic'),
+    head = node('thead'),
+    hr = node('tr');
+  el.setAttribute('aria-label', '詩形');
+  for (const c of ['区分', '詩形', '強弱', '種類']) hr.append(node('th', c));
+  head.append(hr);
+  el.append(head);
+  const body = node('tbody');
+  for (const f of forms) {
+    const tr = node('tr'),
+      th = node('th', f.label || '見出し語');
+    th.scope = 'row';
+    const shapes = Meter.shapes([{ levels: f.levels, weak: Meter.weakForm(f.value, f.entry) }]);
+    const form = node('td');
+    form.append(node('span', f.value, 'cell-value'), node('span', '← ' + f.from, 'poetic-note'));
+    const kind = node('td');
+    const place = [f.context, f.lineFinal ? '行末にも置ける' : '行末には置かない'].filter(Boolean);
+    kind.append(node('span', f.kind + '（' + f.section + '）'), node('span', place.join('。'), 'poetic-note'));
+    tr.append(th, form, node('td', shapes.join('／') || '—', 'shape-cell'), kind);
+    body.append(tr);
+  }
+  el.append(body);
+  wrapper.append(el);
+  return wrapper;
+}
+
+// 見出し語を置ける強弱の形（韻律規則 4節）。
+function headShapes(e) {
+  const item = index.find((i) => i.entry === e);
+  const segments = item?.meter.head[0]?.segments;
+  return segments ? Meter.shapes(segments) : [];
+}
+
 function entryView(e, open = false, rhymes = [], meters = []) {
   const card = node('article', undefined, 'entry');
   card.id = 'entry-' + e.id;
   const heading = node('div', undefined, 'entry-head');
   heading.append(node('h2', e.head));
   if (e.kana) heading.append(node('span', e.kana, 'kana'));
-  if (e.tables.length) {
-    const toggle = node('button', e.pos === '動詞' ? '活用' : '曲用', 'conjbtn');
+  const shapes = headShapes(e);
+  if (shapes.length) {
+    const shape = node('span', '強弱 ' + shapes.join('／'), 'shape');
+    shape.title = '置ける強弱の形（-：強位置、^：弱位置）';
+    heading.append(shape);
+  }
+  const poetic = Poetic.forms(e).map((f) => ({ ...f, entry: e }));
+  if (e.tables.length || poetic.length) {
+    const toggle = node(
+      'button',
+      !e.tables.length ? '詩形' : e.pos === '動詞' ? '活用' : '曲用',
+      'conjbtn',
+    );
     toggle.type = 'button';
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-controls', 'forms-' + e.id);
@@ -2718,6 +3237,7 @@ function entryView(e, open = false, rhymes = [], meters = []) {
       toggle.setAttribute('aria-expanded', String(!details.hidden));
     });
     for (const table of e.tables) details.append(node('h3', table.title), tableView(table));
+    if (poetic.length) details.append(node('h3', '詩形'), poeticView(poetic));
     heading.append(toggle);
     card.append(details);
   }
@@ -2824,14 +3344,16 @@ function render() {
     matched.length.toLocaleString() + ' 件 / ' + DATA.entries.length.toLocaleString() + ' 項目';
   $('active-tag').textContent = tag ? 'タグ：' + tag : '';
   $('clear-tag').hidden = !tag;
+  const terms = rhyme || meter ? [] : Terms.find($('query').value);
   $('results').replaceChildren(
+    ...(terms.length ? [termsView(terms)] : []),
     ...matched
       .slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE)
       .map((e) =>
         entryView(e, Boolean(id), rhymingForms(e, mode, rhymeKeys), meterForms(e, meter)),
       ),
   );
-  if (!matched.length)
+  if (!matched.length && !terms.length)
     $('results').append(
       node(
         'p',

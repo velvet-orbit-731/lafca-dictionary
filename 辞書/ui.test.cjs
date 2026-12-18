@@ -412,7 +412,8 @@ const out = fs.mkdtempSync(path.join(os.tmpdir(), 'lafca-dictionary-'));
     assert.match(await page.locator('#count').textContent(), /^31 件/);
     await page.selectOption('#numeral', '序数');
     assert.match(await page.locator('#count').textContent(), /^31 件/);
-    assert.equal(await page.locator('.conjbtn').count(), 0);
+    // 序数詞には語形表がなく、分音（cwenet → cuwenet）の詩形だけを示す。
+    assert.deepEqual([...new Set(await page.locator('.conjbtn').allTextContents())], ['詩形']);
     await page.selectOption('#pos', '動詞');
     assert.ok(await page.locator('#numeral').isHidden());
     assert.equal(await page.inputValue('#numeral'), '');

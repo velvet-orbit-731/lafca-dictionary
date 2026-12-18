@@ -1,8 +1,8 @@
-/* 強弱の形による検索。規則は ../ラフカ定型詩_韻律規則案.md 4節。DOMや編集状態には依存しない。 */
+/* 強弱の形による検索。規則は ../ラフカ定型詩_韻律規則.md 4節。DOMや編集状態には依存しない。 */
 (function (root) {
   'use strict';
   const VOWELS = 'aäeioöuü';
-  // 弱位置に置く語（韻律規則案 4節 第6項・第7項）。前置詞と一音節の代名詞は品詞で決める。
+  // 弱位置に置く語（韻律規則 4節 第6項・第7項）。前置詞と一音節の代名詞は品詞で決める。
   const WEAK = { 小辞: ['le', 'he', 'ša', 'nö'], 接続詞: ['ma', 'de', 'vi', 'tin', 'se', 'wan'] };
   // 動詞 len の le・lit（同 第7項）。
   const COPULA = ['le', 'lit'];
@@ -17,7 +17,7 @@
   const count = (word) => [...normalize(word)].filter((c) => VOWELS.includes(c)).length;
   const words = (text) => normalize(text).trim().split(/\s+/).filter(Boolean);
 
-  // 音節ごとの強さ。2 は主強勢、1 は副強勢、0 は無強勢（韻律規則案 4.1）。
+  // 音節ごとの強さ。2 は主強勢、1 は副強勢、0 は無強勢（韻律規則 4.1）。
   function levels(form, entry = {}, label = '') {
     const word = normalize(form),
       n = count(word),
@@ -44,7 +44,7 @@
     return result;
   }
 
-  // 項目の一語の語形を弱位置に置くか（韻律規則案 4節 第6項・第7項）。
+  // 項目の一語の語形を弱位置に置くか（韻律規則 4節 第6項・第7項）。
   function weakForm(form, entry) {
     const head = normalize(entry.head || ''),
       word = normalize(form);
@@ -98,7 +98,7 @@
   // 「^」は語彙に現れないので、「^」を含む強弱の形の入力は強弱の形の検索とみなす。
   const isQuery = (query) => /[\^＾]/.test(query) && parse(query) !== null;
 
-  // 語形が強弱の形に置けるか（韻律規則案 4節 第2項から第4項）。
+  // 語形が強弱の形に置けるか（韻律規則 4節 第2項から第4項）。
   // 行の最後の強位置についての制限と、4.2の二つの例外は扱わない。
   function fits(list, pattern) {
     if (!pattern || pattern.includes('|')) return false;
@@ -125,7 +125,8 @@
   }
 
   // 項目の見出しと語形（任意）の強弱。接辞は語ではないので対象にしない。
-  function keys(entry, includeForms = true, weak = new Set()) {
+  // extra は音節の強さを決めてある語形（詩形。{text, label, levels}）。
+  function keys(entry, includeForms = true, weak = new Set(), extra = []) {
     if (entry.kind === '接辞') return [];
     const items = [{ value: entry.head, label: '' }];
     if (includeForms)
@@ -135,18 +136,38 @@
             for (const value of cell.value.split(/[、,;；\n／/]+/))
               if (value.trim()) items.push({ value: value.trim(), label: cell.label });
     const seen = new Set();
-    return items.flatMap(({ value, label }) => {
+    const list = items.flatMap(({ value, label }) => {
       const text = value.normalize('NFC');
       if (seen.has(text)) return [];
       seen.add(text);
       return [{ text, label, segments: segments(text, entry, label, weak) }];
     });
+    if (includeForms)
+      for (const { text, label, levels } of extra)
+        if (levels.length)
+          list.push({ text, label, segments: [{ levels, weak: weakForm(text, entry) }] });
+    return list;
+  }
+
+  // 語（または慣用句）を置ける強弱の形の一覧。強位置が並ぶ形と、弱位置が三つ並ぶ形は、
+  // どの歩格にもないので除く。
+  function shapes(list) {
+    const n = list.reduce((sum, s) => sum + s.levels.length, 0);
+    if (!n || n > 14) return [];
+    const result = [];
+    for (let bits = 0; bits < 1 << n; bits++) {
+      let pattern = '';
+      for (let k = n - 1; k >= 0; k--) pattern += bits & (1 << k) ? '-' : '^';
+      if (!pattern.includes('--') && !pattern.includes('^^^') && fits(list, pattern)) result.push(pattern);
+    }
+    // 記号の順（- が先）に並べる。
+    return result.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
   }
 
   // 項目の語形のうち、強弱の形に置けるもの。
   const matches = (pattern, entryKeys) => entryKeys.filter((k) => fits(k.segments, pattern));
 
-  const api = { fits, isQuery, keys, levels, matches, parse, segments, weakForm, weakWords };
+  const api = { fits, isQuery, keys, levels, matches, parse, segments, shapes, weakForm, weakWords };
   if (typeof module !== 'undefined') module.exports = api;
   else root.LafcaMeter = api;
 })(globalThis);

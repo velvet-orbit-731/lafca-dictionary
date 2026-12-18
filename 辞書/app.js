@@ -6,6 +6,9 @@ DATA.entries = DATA.entries.map(T.normalize);
 let page = 0,
   tag = '';
 const Search = globalThis.LafcaSearch;
+const Meter = globalThis.LafcaMeter;
+const Poetic = globalThis.LafcaPoetic;
+const Terms = globalThis.LafcaTerms;
 const { normalize, meaningSenses, formatMeaning, kindMatches } = Search;
 const makeIndex = () => Search.createIndex(DATA.entries);
 let index = makeIndex(),
@@ -237,6 +240,23 @@ function meaningView(e) {
   return list;
 }
 
+// 韻律の用語の解説（verse-terms.json）。検索語が用語名か別名に合うとき、結果の上に示す。
+function termsView(terms) {
+  const box = node('section', undefined, 'terms');
+  box.setAttribute('aria-label', '韻律の用語');
+  for (const t of terms) {
+    const card = node('div', undefined, 'term');
+    const title = node('h3', t.term);
+    const latin = (t.aliases || []).filter((a) => /^[A-Za-z]/.test(a));
+    if (latin.length) title.append(node('span', latin.join(', '), 'term-aliases'));
+    card.append(node('p', '韻律の用語・' + t.category, 'term-kind'), title, node('p', t.description));
+    if (t.example) card.append(node('p', '例：' + t.example, 'term-example'));
+    card.append(node('p', '出典：定型詩の' + t.source, 'term-source'));
+    box.append(card);
+  }
+  return box;
+}
+
 // 韻と強弱の形の方式で見つかった項目に、条件に合う語形を示す。
 function formsNote(title, forms, cls) {
   return node(
@@ -246,14 +266,61 @@ function formsNote(title, forms, cls) {
   );
 }
 
+// 詩形の一覧（ラフカ定型詩_詩形.md）。正本には保存せず、登録済みの語形から求める。
+function poeticView(forms) {
+  const wrapper = node('div', undefined, 'table-wrap'),
+    el = node('table', undefined, 'poetic'),
+    head = node('thead'),
+    hr = node('tr');
+  el.setAttribute('aria-label', '詩形');
+  for (const c of ['区分', '詩形', '強弱', '種類']) hr.append(node('th', c));
+  head.append(hr);
+  el.append(head);
+  const body = node('tbody');
+  for (const f of forms) {
+    const tr = node('tr'),
+      th = node('th', f.label || '見出し語');
+    th.scope = 'row';
+    const shapes = Meter.shapes([{ levels: f.levels, weak: Meter.weakForm(f.value, f.entry) }]);
+    const form = node('td');
+    form.append(node('span', f.value, 'cell-value'), node('span', '← ' + f.from, 'poetic-note'));
+    const kind = node('td');
+    const place = [f.context, f.lineFinal ? '行末にも置ける' : '行末には置かない'].filter(Boolean);
+    kind.append(node('span', f.kind + '（' + f.section + '）'), node('span', place.join('。'), 'poetic-note'));
+    tr.append(th, form, node('td', shapes.join('／') || '—', 'shape-cell'), kind);
+    body.append(tr);
+  }
+  el.append(body);
+  wrapper.append(el);
+  return wrapper;
+}
+
+// 見出し語を置ける強弱の形（韻律規則 4節）。
+function headShapes(e) {
+  const item = index.find((i) => i.entry === e);
+  const segments = item?.meter.head[0]?.segments;
+  return segments ? Meter.shapes(segments) : [];
+}
+
 function entryView(e, open = false, rhymes = [], meters = []) {
   const card = node('article', undefined, 'entry');
   card.id = 'entry-' + e.id;
   const heading = node('div', undefined, 'entry-head');
   heading.append(node('h2', e.head));
   if (e.kana) heading.append(node('span', e.kana, 'kana'));
-  if (e.tables.length) {
-    const toggle = node('button', e.pos === '動詞' ? '活用' : '曲用', 'conjbtn');
+  const shapes = headShapes(e);
+  if (shapes.length) {
+    const shape = node('span', '強弱 ' + shapes.join('／'), 'shape');
+    shape.title = '置ける強弱の形（-：強位置、^：弱位置）';
+    heading.append(shape);
+  }
+  const poetic = Poetic.forms(e).map((f) => ({ ...f, entry: e }));
+  if (e.tables.length || poetic.length) {
+    const toggle = node(
+      'button',
+      !e.tables.length ? '詩形' : e.pos === '動詞' ? '活用' : '曲用',
+      'conjbtn',
+    );
     toggle.type = 'button';
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-controls', 'forms-' + e.id);
@@ -265,6 +332,7 @@ function entryView(e, open = false, rhymes = [], meters = []) {
       toggle.setAttribute('aria-expanded', String(!details.hidden));
     });
     for (const table of e.tables) details.append(node('h3', table.title), tableView(table));
+    if (poetic.length) details.append(node('h3', '詩形'), poeticView(poetic));
     heading.append(toggle);
     card.append(details);
   }
@@ -371,14 +439,16 @@ function render() {
     matched.length.toLocaleString() + ' 件 / ' + DATA.entries.length.toLocaleString() + ' 項目';
   $('active-tag').textContent = tag ? 'タグ：' + tag : '';
   $('clear-tag').hidden = !tag;
+  const terms = rhyme || meter ? [] : Terms.find($('query').value);
   $('results').replaceChildren(
+    ...(terms.length ? [termsView(terms)] : []),
     ...matched
       .slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE)
       .map((e) =>
         entryView(e, Boolean(id), rhymingForms(e, mode, rhymeKeys), meterForms(e, meter)),
       ),
   );
-  if (!matched.length)
+  if (!matched.length && !terms.length)
     $('results').append(
       node(
         'p',

@@ -15,6 +15,8 @@ SCRIPT_FILES = [
     "taxonomy.js",
     "rhyme.js",
     "meter.js",
+    "poetic.js",
+    "terms.js",
     "search.js",
     "app.js",
     "editor-core.js",
@@ -42,6 +44,9 @@ def artifacts(edits=None, catalog=None):
         "/*__APP__*/",
         "globalThis.LafcaTaxonomyConfig = "
         + (HERE / "taxonomy.json").read_text()
+        + ";\n"
+        + "globalThis.LafcaVerseTerms = "
+        + (HERE / "verse-terms.json").read_text()
         + ";\n"
         + "\n".join((HERE / name).read_text() for name in SCRIPT_FILES),
     )

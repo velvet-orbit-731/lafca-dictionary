@@ -3,6 +3,7 @@
   'use strict';
   const T = root.LafcaTaxonomy || require('./taxonomy.js');
   const R = root.LafcaRhyme || require('./rhyme.js');
+  const P = root.LafcaPoetic || require('./poetic.js');
   const M = root.LafcaMeter || require('./meter.js');
   // 韻で探す方式。完全韻（rhyme）と不完全韻（nearRhyme）。
   const RHYME_MODES = { rhyme: 'full', nearRhyme: 'near' };
@@ -42,6 +43,8 @@
     const weak = M.weakWords(entries);
     return entries.map((entry) => {
       const tags = T.all(entry);
+      // 詩形（正本には保存しない）。音の調整を含めて語形の検索と強弱の形に、行末に置ける語形だけを韻に使う。
+      const poetic = P.forms(entry).map((f) => ({ ...f, text: f.value, label: P.describe(f) }));
       const values = {
         head: [entry.head],
         kana: entry.kana ? [entry.kana] : [],
@@ -51,6 +54,8 @@
             table.rows.flatMap((row) => row.cells.map((cell) => cell.value)),
           ),
         ),
+        // 詩形は、落とした母音の印「'」を付けても付けなくても引ける。
+        poetic: poetic.flatMap((f) => [f.value, f.value.replace(/'/g, '')]),
         full: fields([...entry.protoForms, ...tags]),
       };
       const search = Object.fromEntries(
@@ -60,8 +65,16 @@
         entry,
         tags,
         search,
-        rhymes: { head: R.keys(entry, false), forms: R.keys(entry, true) },
-        meter: { head: M.keys(entry, false, weak), forms: M.keys(entry, true, weak) },
+        poetic,
+        rhymes: {
+          head: R.keys(entry, false),
+          forms: R.keys(
+            entry,
+            true,
+            poetic.filter((f) => f.lineFinal),
+          ),
+        },
+        meter: { head: M.keys(entry, false, weak), forms: M.keys(entry, true, weak, poetic) },
       };
     });
   }
@@ -142,7 +155,8 @@
               ? search.trans
               : [...search.head, ...search.kana, ...search.trans];
         if (scope === 'full') values = [...values, ...search.full];
-        if (scope !== 'trans' && includeInflections) values = [...values, ...search.forms];
+        if (scope !== 'trans' && includeInflections)
+          values = [...values, ...search.forms, ...search.poetic];
         return (
           (mode === 'exact' && values.includes(query)) ||
           tokens.every((token) =>
