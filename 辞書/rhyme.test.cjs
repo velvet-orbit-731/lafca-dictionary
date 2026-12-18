@@ -9,7 +9,7 @@ const R = require('./rhyme.js'),
 const part = (form, entry, label) => R.key(form, entry, label)?.part;
 const newCompound = (head, elements) => ({ head, stress: { type: '新しい複合語', elements } });
 
-// 韻の部分は、最後の強勢の母音から語末まで（韻律規則案 6節）。
+// 韻の部分は、最後の強勢の母音から語末まで（韻律規則 6節）。
 assert.equal(part('fätter'), 'ätter');
 assert.equal(part('tonn'), 'onn');
 assert.equal(part('firr'), 'irr');

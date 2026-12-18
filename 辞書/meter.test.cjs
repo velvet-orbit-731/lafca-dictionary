@@ -29,7 +29,7 @@ assert.deepEqual(
   [2, 0, 0, 1, 0],
 );
 assert.deepEqual(M.levels('clohažcun', old), [2, 0, 0]);
-// 接頭辞 di-・uc- は数えない（韻律規則案 4節 第8項）。
+// 接頭辞 di-・uc- は数えない（韻律規則 4節 第8項）。
 assert.deepEqual(M.levels('digesset', {}, '過去分詞'), [0, 2, 0]);
 assert.deepEqual(M.levels('ucross', {}, '最上級'), [0, 2]);
 assert.deepEqual(
@@ -39,7 +39,7 @@ assert.deepEqual(
 assert.deepEqual(M.levels('distan'), [2, 0], '接頭辞でない di は数える');
 assert.deepEqual(M.levels('st'), [], '母音のない語は音節に数えない');
 
-// 韻律規則案 4.1 の表：複合語を置ける形。
+// 韻律規則 4.1 の表：複合語を置ける形。
 for (const [form, entry, expected] of [
   ['giltžih', old, ['-^']],
   ['clohažcun', old, ['-^-', '-^^']],
@@ -124,6 +124,8 @@ assert.deepEqual(
     'gesses',
     'gassan',
     'gessad',
+    // 詩形（短縮する前の語尾、詩形 6.4）も比べる。
+    'gesse',
   ],
 );
 assert.ok(
@@ -131,7 +133,7 @@ assert.ok(
 );
 assert.deepEqual(S.meterForms(item('šiješ'), '^-^', false), []);
 
-// 韻律規則案 9節と 4.1 の作例は、各語の登録形をそのまま並べて行の形になる。
+// 韻律規則 9節と 4.1 の作例は、各語の登録形をそのまま並べて行の形になる。
 const known = new Map();
 for (const i of index)
   for (const k of i.meter.forms) {

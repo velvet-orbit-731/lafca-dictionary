@@ -1,4 +1,4 @@
-/* 脚韻の判定。規則は ../ラフカ定型詩_韻律規則案.md 6節。DOMや編集状態には依存しない。 */
+/* 脚韻の判定。規則は ../ラフカ定型詩_韻律規則.md 6節。DOMや編集状態には依存しない。 */
 (function (root) {
   'use strict';
   const VOWELS = 'aäeioöuü';
@@ -35,7 +35,7 @@
     return penult(rest.length ? rest : vowels);
   }
 
-  // 鼻音・流音の重子音は、語末と子音の前では単子音と同じに比べる（韻律規則案 6節 第3項）。
+  // 鼻音・流音の重子音は、語末と子音の前では単子音と同じに比べる（韻律規則 6節 第3項）。
   const sound = (part) => part.replace(/([mnlr])\1(?![aäeioöuü])/g, '$1');
 
   // 韻の部分：最後の強勢の母音から語末まで。sound は比べるときの形。
@@ -55,8 +55,18 @@
     );
   }
 
-  // 項目の見出しと語形（任意）の韻の部分。
-  function keys(entry, includeForms = true) {
+  // 音節の強さを決めてある語形（詩形）の韻の部分。最後の主強勢・副強勢の母音から語末まで。
+  function keyFromLevels(text, levels) {
+    const word = normalize(text.replace(/'/g, '')),
+      vowels = vowelsOf(word),
+      last = levels.findLastIndex((level) => level > 0);
+    if (last < 0 || vowels.length !== levels.length) return null;
+    const part = word.slice(vowels[last]);
+    return { form: word, part, sound: sound(part), vowels: count(part) };
+  }
+
+  // 項目の見出しと語形（任意）の韻の部分。extra は行末に置ける詩形（{text, label, levels}）。
+  function keys(entry, includeForms = true, extra = []) {
     if (unstressed(entry)) return [];
     const items = [{ value: entry.head, label: '' }];
     if (includeForms)
@@ -66,12 +76,21 @@
             for (const value of cell.value.split(/[、,;；\n／/]+/))
               if (value.trim()) items.push({ value: value.trim(), label: cell.label });
     const seen = new Set();
-    return items.flatMap(({ value, label }) => {
+    const list = items.flatMap(({ value, label }) => {
       const k = key(value, entry, label);
       if (!k || seen.has(k.form)) return [];
       seen.add(k.form);
       return [{ ...k, text: lastWord(value).normalize('NFC'), label }];
     });
+    if (includeForms)
+      for (const { text, label, levels } of extra) {
+        const k = keyFromLevels(text, levels);
+        if (k && !seen.has(k.form)) {
+          seen.add(k.form);
+          list.push({ ...k, text, label });
+        }
+      }
+    return list;
   }
 
   // 一方が他方の前に音節を足した形（複合語とその後ろの要素、接頭辞の付いた形）。
@@ -118,7 +137,7 @@
     return normalize(elements.join('')) === normalize(head);
   }
 
-  const api = { key, keys, lastStress, matches, queryKeys, rhymes, unstressed, validStress };
+  const api = { key, keyFromLevels, keys, lastStress, matches, queryKeys, rhymes, unstressed, validStress };
   if (typeof module !== 'undefined') module.exports = api;
   else root.LafcaRhyme = api;
 })(globalThis);
