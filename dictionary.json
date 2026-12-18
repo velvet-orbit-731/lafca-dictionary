@@ -1734,6 +1734,88 @@
       ]
     },
     {
+      "id": "7e26992c5ed3c5d6",
+      "head": "as",
+      "kana": "アス",
+      "pos": "代名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "私, わたし, わたくし, 僕, 俺（一人称単数）",
+      "tags": [
+        "代名詞"
+      ],
+      "gender": "",
+      "class": "",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "as"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "en"
+                }
+              ]
+            },
+            {
+              "label": "対格",
+              "cells": [
+                {
+                  "label": "単数対格",
+                  "value": "et"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "er"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "ü"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "asel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "b66becc88be1ad53",
       "head": "ašwom",
       "kana": "アーシュウォム",
@@ -5756,6 +5838,52 @@
       ]
     },
     {
+      "id": "c77a49d7e84bfe25",
+      "head": "bi",
+      "kana": "ビー",
+      "pos": "代名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "それ（三人称単数中性）",
+      "tags": [
+        "代名詞"
+      ],
+      "gender": "",
+      "class": "",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "bi"
+                }
+              ]
+            },
+            {
+              "label": "対格",
+              "cells": [
+                {
+                  "label": "単数対格",
+                  "value": "bi"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "3db9233f4b31412e",
       "head": "bič",
       "kana": "ビチ",
@@ -6929,6 +7057,170 @@
                 {
                   "label": "複数再帰格",
                   "value": "bicels"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5d555b8d1e543543",
+      "head": "bir",
+      "kana": "ビル",
+      "pos": "代名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "彼女, かのじょ（三人称単数女性）\nそれ（女性名詞を受ける）",
+      "tags": [
+        "代名詞"
+      ],
+      "gender": "",
+      "class": "",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "bir"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "biren"
+                }
+              ]
+            },
+            {
+              "label": "対格",
+              "cells": [
+                {
+                  "label": "単数対格",
+                  "value": "biret"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "birer"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "birü"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "birel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d2136dc670f5b505",
+      "head": "bis",
+      "kana": "ビス",
+      "pos": "代名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "彼, かれ（三人称単数男性）\nそれ（男性名詞を受ける）",
+      "tags": [
+        "代名詞"
+      ],
+      "gender": "",
+      "class": "",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "bis"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "ben"
+                }
+              ]
+            },
+            {
+              "label": "対格",
+              "cells": [
+                {
+                  "label": "単数対格",
+                  "value": "bet"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "ber"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "bü"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "bel"
                 }
               ]
             }
@@ -15907,6 +16199,88 @@
                 {
                   "label": "単数再帰格",
                   "value": "Čirželel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6fa95a50a514f5c3",
+      "head": "čis",
+      "kana": "チス",
+      "pos": "代名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "あなた, 貴方, 君, きみ（二人称単数）",
+      "tags": [
+        "代名詞"
+      ],
+      "gender": "",
+      "class": "",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "čis"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "čen"
+                }
+              ]
+            },
+            {
+              "label": "対格",
+              "cells": [
+                {
+                  "label": "単数対格",
+                  "value": "čet"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "čer"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "čü"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "čel"
                 }
               ]
             }
@@ -27998,6 +28372,44 @@
       ]
     },
     {
+      "id": "5b3553d450609c83",
+      "head": "dist",
+      "kana": "ディスト",
+      "pos": "連体詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "この",
+      "tags": [
+        "連体詞"
+      ],
+      "gender": "",
+      "class": "",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "tables": []
+    },
+    {
+      "id": "97fb71a9acefd73f",
+      "head": "dista",
+      "kana": "ディースタ",
+      "pos": "副詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "ここ, 此処, こちら, こっち",
+      "tags": [
+        "副詞"
+      ],
+      "gender": "",
+      "class": "",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "tables": []
+    },
+    {
       "id": "4178a18062310100",
       "head": "distan",
       "kana": "ディースタン",
@@ -28006,6 +28418,231 @@
       "numeralType": "",
       "numberRestriction": "",
       "meaning": "今, いま, 現在, ただいま",
+      "tags": [
+        "副詞"
+      ],
+      "gender": "",
+      "class": "",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "tables": []
+    },
+    {
+      "id": "901a80a1e081fb8f",
+      "head": "disteč",
+      "kana": "ディーステチ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "この人, こちらの人",
+      "tags": [
+        "名詞",
+        "男性",
+        "固定型",
+        "子音幹型"
+      ],
+      "gender": "M",
+      "class": "固定型",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {},
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数",
+            "複数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "disteč"
+                },
+                {
+                  "label": "複数主格",
+                  "value": "distečes"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "distečen"
+                },
+                {
+                  "label": "複数属格",
+                  "value": "distečens"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "distečer"
+                },
+                {
+                  "label": "複数与格",
+                  "value": "distečers"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "disteču"
+                },
+                {
+                  "label": "複数奪格",
+                  "value": "distečus"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "distečel"
+                },
+                {
+                  "label": "複数再帰格",
+                  "value": "distečels"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "35116d122e762291",
+      "head": "distil",
+      "kana": "ディースティル",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "これ（物）, この物",
+      "tags": [
+        "名詞",
+        "中性",
+        "固定型",
+        "子音幹型"
+      ],
+      "gender": "N",
+      "class": "固定型",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {},
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数",
+            "複数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "distil"
+                },
+                {
+                  "label": "複数主格",
+                  "value": "distili"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "distilen"
+                },
+                {
+                  "label": "複数属格",
+                  "value": "distilins"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "distiler"
+                },
+                {
+                  "label": "複数与格",
+                  "value": "distilirs"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "distilu"
+                },
+                {
+                  "label": "複数奪格",
+                  "value": "distilus"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "distilel"
+                },
+                {
+                  "label": "複数再帰格",
+                  "value": "distilils"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "7d26ed0f3e350a96",
+      "head": "distu",
+      "kana": "ディーストゥ",
+      "pos": "副詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "このように, こう, こんなふうに",
       "tags": [
         "副詞"
       ],
@@ -45461,6 +46098,88 @@
                 {
                   "label": "複数再帰格",
                   "value": "ginels"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1aededec69f86bd7",
+      "head": "gis",
+      "kana": "ギス",
+      "pos": "代名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "あなたたち, あなたがた, 貴方達, 君たち（二人称複数）",
+      "tags": [
+        "代名詞"
+      ],
+      "gender": "",
+      "class": "",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "複数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "複数主格",
+                  "value": "gis"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "複数属格",
+                  "value": "gan"
+                }
+              ]
+            },
+            {
+              "label": "対格",
+              "cells": [
+                {
+                  "label": "複数対格",
+                  "value": "gat"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "複数与格",
+                  "value": "gar"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "複数奪格",
+                  "value": "go"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "複数再帰格",
+                  "value": "gel"
                 }
               ]
             }
@@ -88596,6 +89315,25 @@
       ]
     },
     {
+      "id": "27245c98e68bf612",
+      "head": "pla",
+      "kana": "プラー",
+      "pos": "副詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "どこか, 何処か",
+      "tags": [
+        "副詞"
+      ],
+      "gender": "",
+      "class": "",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "tables": []
+    },
+    {
       "id": "8e605b3b81fb4b8e",
       "head": "plahen",
       "kana": "プラーヘン",
@@ -88844,6 +89582,25 @@
           ]
         }
       ]
+    },
+    {
+      "id": "985bf94774295159",
+      "head": "plan",
+      "kana": "プラン",
+      "pos": "副詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "いつか, 何時か",
+      "tags": [
+        "副詞"
+      ],
+      "gender": "",
+      "class": "",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "tables": []
     },
     {
       "id": "ebc72c3ec8c3954e",
@@ -89104,6 +89861,128 @@
       ]
     },
     {
+      "id": "ce6f5196d0d752da",
+      "head": "ple",
+      "kana": "プレー",
+      "pos": "副詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "なぜか, 何故か, どうしてか",
+      "tags": [
+        "副詞"
+      ],
+      "gender": "",
+      "class": "",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "tables": []
+    },
+    {
+      "id": "7d169a5bd82ac51a",
+      "head": "pleč",
+      "kana": "プレチ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "誰か, だれか",
+      "tags": [
+        "名詞",
+        "男性",
+        "固定型",
+        "子音幹型"
+      ],
+      "gender": "M",
+      "class": "固定型",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {},
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数",
+            "複数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "pleč"
+                },
+                {
+                  "label": "複数主格",
+                  "value": "plečes"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "plečen"
+                },
+                {
+                  "label": "複数属格",
+                  "value": "plečens"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "plečer"
+                },
+                {
+                  "label": "複数与格",
+                  "value": "plečers"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "pleču"
+                },
+                {
+                  "label": "複数奪格",
+                  "value": "plečus"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "plečel"
+                },
+                {
+                  "label": "複数再帰格",
+                  "value": "plečels"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "8204cebe9b5f98d7",
       "head": "Plešik",
       "kana": "プレーシック",
@@ -89298,6 +90177,109 @@
                 {
                   "label": "複数再帰格",
                   "value": "plicels"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "0fea991ea47a3b4f",
+      "head": "plil",
+      "kana": "プリル",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "何か, なにか",
+      "tags": [
+        "名詞",
+        "中性",
+        "固定型",
+        "子音幹型"
+      ],
+      "gender": "N",
+      "class": "固定型",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {},
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数",
+            "複数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "plil"
+                },
+                {
+                  "label": "複数主格",
+                  "value": "plili"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "plilen"
+                },
+                {
+                  "label": "複数属格",
+                  "value": "plilins"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "pliler"
+                },
+                {
+                  "label": "複数与格",
+                  "value": "plilirs"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "plilu"
+                },
+                {
+                  "label": "複数奪格",
+                  "value": "plilus"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "plilel"
+                },
+                {
+                  "label": "複数再帰格",
+                  "value": "plilils"
                 }
               ]
             }
@@ -105378,6 +106360,88 @@
       ]
     },
     {
+      "id": "df87e087d9566822",
+      "head": "si",
+      "kana": "シー",
+      "pos": "代名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "彼ら, かれら, 彼女ら, それら（三人称複数）",
+      "tags": [
+        "代名詞"
+      ],
+      "gender": "",
+      "class": "",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "複数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "複数主格",
+                  "value": "si"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "複数属格",
+                  "value": "san"
+                }
+              ]
+            },
+            {
+              "label": "対格",
+              "cells": [
+                {
+                  "label": "複数対格",
+                  "value": "sat"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "複数与格",
+                  "value": "sar"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "複数奪格",
+                  "value": "so"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "複数再帰格",
+                  "value": "sal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "05f4d137954c1542",
       "head": "sičwa",
       "kana": "シーチワ",
@@ -114273,6 +115337,44 @@
       ]
     },
     {
+      "id": "af31b9727540c073",
+      "head": "st",
+      "kana": "スト",
+      "pos": "連体詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "その, あの",
+      "tags": [
+        "連体詞"
+      ],
+      "gender": "",
+      "class": "",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "tables": []
+    },
+    {
+      "id": "54e8a1642ca94cbd",
+      "head": "sta",
+      "kana": "スター",
+      "pos": "副詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "そこ, あそこ, 其処",
+      "tags": [
+        "副詞"
+      ],
+      "gender": "",
+      "class": "",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "tables": []
+    },
+    {
       "id": "d66d716c35da4bb1",
       "head": "sta",
       "kana": "スター",
@@ -114296,6 +115398,25 @@
           ]
         }
       ],
+      "tables": []
+    },
+    {
+      "id": "e21a4068fa6ed017",
+      "head": "stan",
+      "kana": "スタン",
+      "pos": "副詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "その時, そのとき, あの時",
+      "tags": [
+        "副詞"
+      ],
+      "gender": "",
+      "class": "",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
       "tables": []
     },
     {
@@ -114531,6 +115652,128 @@
                 {
                   "label": "動名詞複数再帰格",
                   "value": "steqädils"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4f36af556b0244d7",
+      "head": "ste",
+      "kana": "ステー",
+      "pos": "副詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "その理由で, それゆえ",
+      "tags": [
+        "副詞"
+      ],
+      "gender": "",
+      "class": "",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "tables": []
+    },
+    {
+      "id": "0d38ab6073b8a331",
+      "head": "steč",
+      "kana": "ステチ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "その人, あの人",
+      "tags": [
+        "名詞",
+        "男性",
+        "固定型",
+        "子音幹型"
+      ],
+      "gender": "M",
+      "class": "固定型",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {},
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数",
+            "複数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "steč"
+                },
+                {
+                  "label": "複数主格",
+                  "value": "stečes"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "stečen"
+                },
+                {
+                  "label": "複数属格",
+                  "value": "stečens"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "stečer"
+                },
+                {
+                  "label": "複数与格",
+                  "value": "stečers"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "steču"
+                },
+                {
+                  "label": "複数奪格",
+                  "value": "stečus"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "stečel"
+                },
+                {
+                  "label": "複数再帰格",
+                  "value": "stečels"
                 }
               ]
             }
@@ -115735,6 +116978,25 @@
           ]
         }
       ]
+    },
+    {
+      "id": "c6084c73c4461bd5",
+      "head": "stu",
+      "kana": "ストゥー",
+      "pos": "副詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "そのように, あのように, そう",
+      "tags": [
+        "副詞"
+      ],
+      "gender": "",
+      "class": "",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "tables": []
     },
     {
       "id": "26ae9a64ee71137b",
@@ -129308,6 +130570,250 @@
       "tables": []
     },
     {
+      "id": "599f7e39b9a0cc8d",
+      "head": "uca",
+      "kana": "ウーカ",
+      "pos": "副詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "どこでも, 何処でも, 至る所",
+      "tags": [
+        "副詞"
+      ],
+      "gender": "",
+      "class": "",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "tables": []
+    },
+    {
+      "id": "cb0e09861fe02e88",
+      "head": "ucan",
+      "kana": "ウーカン",
+      "pos": "副詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "いつも, 常に, つねに, いつでも",
+      "tags": [
+        "副詞"
+      ],
+      "gender": "",
+      "class": "",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "tables": []
+    },
+    {
+      "id": "61e183efe025080b",
+      "head": "uceč",
+      "kana": "ウーケチ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "各人, めいめい, 誰でも, だれでも",
+      "tags": [
+        "名詞",
+        "男性",
+        "固定型",
+        "子音幹型"
+      ],
+      "gender": "M",
+      "class": "固定型",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {},
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数",
+            "複数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "uceč"
+                },
+                {
+                  "label": "複数主格",
+                  "value": "ucečes"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "ucečen"
+                },
+                {
+                  "label": "複数属格",
+                  "value": "ucečens"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "ucečer"
+                },
+                {
+                  "label": "複数与格",
+                  "value": "ucečers"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "uceču"
+                },
+                {
+                  "label": "複数奪格",
+                  "value": "ucečus"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "ucečel"
+                },
+                {
+                  "label": "複数再帰格",
+                  "value": "ucečels"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c76252d70745c287",
+      "head": "ücil",
+      "kana": "ユーキル",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "すべて, 全て, 全部, あらゆる物",
+      "tags": [
+        "名詞",
+        "中性",
+        "固定型",
+        "子音幹型"
+      ],
+      "gender": "N",
+      "class": "固定型",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {},
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数",
+            "複数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "ücil"
+                },
+                {
+                  "label": "複数主格",
+                  "value": "ücili"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "ücilen"
+                },
+                {
+                  "label": "複数属格",
+                  "value": "ücilins"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "üciler"
+                },
+                {
+                  "label": "複数与格",
+                  "value": "ücilirs"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "ücilu"
+                },
+                {
+                  "label": "複数奪格",
+                  "value": "ücilus"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "ücilel"
+                },
+                {
+                  "label": "複数再帰格",
+                  "value": "ücilils"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "09bc0c5910c6698b",
       "head": "ucu",
       "kana": "ウーク",
@@ -131286,6 +132792,128 @@
       ]
     },
     {
+      "id": "53099bfd0802c5f4",
+      "head": "ve",
+      "kana": "ヴェー",
+      "pos": "副詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "なぜ, 何故, どうして",
+      "tags": [
+        "副詞"
+      ],
+      "gender": "",
+      "class": "",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "tables": []
+    },
+    {
+      "id": "5c3f3972d76b9beb",
+      "head": "več",
+      "kana": "ヴェチ",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "誰, だれ",
+      "tags": [
+        "名詞",
+        "男性",
+        "固定型",
+        "子音幹型"
+      ],
+      "gender": "M",
+      "class": "固定型",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {},
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数",
+            "複数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "več"
+                },
+                {
+                  "label": "複数主格",
+                  "value": "večes"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "večen"
+                },
+                {
+                  "label": "複数属格",
+                  "value": "večens"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "večer"
+                },
+                {
+                  "label": "複数与格",
+                  "value": "večers"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "veču"
+                },
+                {
+                  "label": "複数奪格",
+                  "value": "večus"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "večel"
+                },
+                {
+                  "label": "複数再帰格",
+                  "value": "večels"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "03d4078dd313ccdd",
       "head": "večonk",
       "kana": "ヴェーチョンク",
@@ -132811,6 +134439,109 @@
       ]
     },
     {
+      "id": "2c90b3564dcbfec1",
+      "head": "vil",
+      "kana": "ヴィル",
+      "pos": "名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "何, なに, なん",
+      "tags": [
+        "名詞",
+        "中性",
+        "固定型",
+        "子音幹型"
+      ],
+      "gender": "N",
+      "class": "固定型",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "inflection": {
+        "version": 1,
+        "settings": {},
+        "overrides": {},
+        "omitted": []
+      },
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "単数",
+            "複数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "単数主格",
+                  "value": "vil"
+                },
+                {
+                  "label": "複数主格",
+                  "value": "vili"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "単数属格",
+                  "value": "vilen"
+                },
+                {
+                  "label": "複数属格",
+                  "value": "vilins"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "単数与格",
+                  "value": "viler"
+                },
+                {
+                  "label": "複数与格",
+                  "value": "vilirs"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "単数奪格",
+                  "value": "vilu"
+                },
+                {
+                  "label": "複数奪格",
+                  "value": "vilus"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "単数再帰格",
+                  "value": "vilel"
+                },
+                {
+                  "label": "複数再帰格",
+                  "value": "vilils"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "a26885992d0903ef",
       "head": "vilira",
       "kana": "ヴィリーラ",
@@ -133471,6 +135202,88 @@
                 {
                   "label": "動名詞複数再帰格",
                   "value": "virädils"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9e5f0bf073a96f7c",
+      "head": "vis",
+      "kana": "ヴィス",
+      "pos": "代名詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "私たち, わたしたち, 私達, 我々, われわれ（一人称複数）",
+      "tags": [
+        "代名詞"
+      ],
+      "gender": "",
+      "class": "",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "tables": [
+        {
+          "title": "曲用",
+          "columns": [
+            "複数"
+          ],
+          "rows": [
+            {
+              "label": "主格",
+              "cells": [
+                {
+                  "label": "複数主格",
+                  "value": "vis"
+                }
+              ]
+            },
+            {
+              "label": "属格",
+              "cells": [
+                {
+                  "label": "複数属格",
+                  "value": "van"
+                }
+              ]
+            },
+            {
+              "label": "対格",
+              "cells": [
+                {
+                  "label": "複数対格",
+                  "value": "vat"
+                }
+              ]
+            },
+            {
+              "label": "与格",
+              "cells": [
+                {
+                  "label": "複数与格",
+                  "value": "var"
+                }
+              ]
+            },
+            {
+              "label": "奪格",
+              "cells": [
+                {
+                  "label": "複数奪格",
+                  "value": "vo"
+                }
+              ]
+            },
+            {
+              "label": "再帰格",
+              "cells": [
+                {
+                  "label": "複数再帰格",
+                  "value": "val"
                 }
               ]
             }
@@ -135166,6 +136979,25 @@
       ]
     },
     {
+      "id": "1ef319fca4326260",
+      "head": "wa",
+      "kana": "ワー",
+      "pos": "副詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "どこ, 何処",
+      "tags": [
+        "副詞"
+      ],
+      "gender": "",
+      "class": "",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "tables": []
+    },
+    {
       "id": "05d438c896095314",
       "head": "wabäm",
       "kana": "ワーベム",
@@ -135450,6 +137282,25 @@
           ]
         }
       ]
+    },
+    {
+      "id": "c8cfd719a50652f9",
+      "head": "wan",
+      "kana": "ワン",
+      "pos": "副詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "いつ, 何時",
+      "tags": [
+        "副詞"
+      ],
+      "gender": "",
+      "class": "",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "tables": []
     },
     {
       "id": "89c269eea7bbe19f",
@@ -137077,6 +138928,25 @@
           ]
         }
       ]
+    },
+    {
+      "id": "74c6090ded44a131",
+      "head": "wu",
+      "kana": "ウー",
+      "pos": "副詞",
+      "kind": "単語",
+      "numeralType": "",
+      "numberRestriction": "",
+      "meaning": "どのように, どうやって, どう",
+      "tags": [
+        "副詞"
+      ],
+      "gender": "",
+      "class": "",
+      "protoForms": [],
+      "relations": [],
+      "senseTags": [],
+      "tables": []
     },
     {
       "id": "ac296d123788e372",
@@ -165141,6 +167011,472 @@
       "stemType": "子音幹",
       "stems": {},
       "usage": []
+    },
+    "7e26992c5ed3c5d6": {
+      "section": "代名詞・連体詞・数詞",
+      "grammar": "代名詞（人称）",
+      "etymology": "",
+      "ald": "",
+      "relation": "",
+      "note": "一人称単数の人称代名詞。名詞の五格に加えて対格を持つ。属格 en・対格 et・与格 er・奪格 ü は古い語形。口語では主格が弱まって a になる。文法2.2.1 から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "",
+      "stems": {},
+      "usage": [
+        "現在形では主語の as を省略できる。アオリスト・接続法・条件法では明示する。As gass ara.「私はりんごを食べた」",
+        "属格 en は名詞の前に置く。En ema le Calmon.「私の名前はカルモンです」"
+      ]
+    },
+    "6fa95a50a514f5c3": {
+      "section": "代名詞・連体詞・数詞",
+      "grammar": "代名詞（人称）",
+      "etymology": "",
+      "ald": "",
+      "relation": "",
+      "note": "二人称単数の人称代名詞。相手を問わず使える中立の語。卑称は čaq。奪格 čü は古い語形。文法2.2.1 から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "",
+      "stems": {},
+      "usage": [
+        "Wu leč čis?「元気ですか」",
+        "与格 čer。Pipras čer.「ありがとう（あなたに感謝します）」"
+      ]
+    },
+    "d2136dc670f5b505": {
+      "section": "代名詞・連体詞・数詞",
+      "grammar": "代名詞（人称）",
+      "etymology": "",
+      "ald": "",
+      "relation": "",
+      "note": "三人称単数男性の人称代名詞。指す相手の性別ではなく、受ける名詞の文法上の性に合わせるので、男性名詞なら物も bis で受ける。奪格 bü は古い語形。文法2.2.1 から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "",
+      "stems": {},
+      "usage": [
+        "Lun le ross. Bis le rossar fol äm.「木は大きい。それは家より大きい」",
+        "再帰格 bel は主語自身の所有を表す。Bis bol bel fü.「彼は自分の妻を愛した」"
+      ]
+    },
+    "5d555b8d1e543543": {
+      "section": "代名詞・連体詞・数詞",
+      "grammar": "代名詞（人称）",
+      "etymology": "",
+      "ald": "",
+      "relation": "",
+      "note": "三人称単数女性の人称代名詞。受ける名詞の文法上の性に合わせるので、女性名詞なら物も bir で受ける。文法2.2.1 から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "",
+      "stems": {},
+      "usage": [
+        "Ara nö han len digesseta, glan bir nö le žis.「りんごは食べることができない。なぜなら綺麗ではないから」"
+      ]
+    },
+    "c77a49d7e84bfe25": {
+      "section": "代名詞・連体詞・数詞",
+      "grammar": "代名詞（人称）",
+      "etymology": "",
+      "ald": "",
+      "relation": "",
+      "note": "三人称単数中性の人称代名詞。中性名詞のほか、出来事や前に述べた内容の全体も受ける。主格・対格だけを持つ欠損代名詞で、属格・与格・奪格は stil の曲用形 stilen・stiler・stilu で補う。再帰格は規定されていない。文法2.2.1 から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "",
+      "stems": {},
+      "usage": [
+        "Fäq le ross. Bi le buq.「道は大きい。それは長い」",
+        "Bi le jod.「それは良い」"
+      ]
+    },
+    "9e5f0bf073a96f7c": {
+      "section": "代名詞・連体詞・数詞",
+      "grammar": "代名詞（人称）",
+      "etymology": "",
+      "ald": "",
+      "relation": "",
+      "note": "一人称複数の人称代名詞。斜格が van・vat・var・vo・val と v で始まるのは、主格 vis にそろえた類推と考える。奪格 vo は古い語形。文法2.2.1 から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "",
+      "stems": {},
+      "usage": [
+        "Vis tal jen.「行こう」",
+        "Vis lit tišad u ämer, wan deqa hom.「雨が来たとき、私たちは家の中に座っていた」"
+      ]
+    },
+    "1aededec69f86bd7": {
+      "section": "代名詞・連体詞・数詞",
+      "grammar": "代名詞（人称）",
+      "etymology": "",
+      "ald": "",
+      "relation": "",
+      "note": "二人称複数の人称代名詞。奪格 go は古い語形。属格 gan は形容詞 gan「1」と同形。文法2.2.1 から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "",
+      "stems": {},
+      "usage": []
+    },
+    "df87e087d9566822": {
+      "section": "代名詞・連体詞・数詞",
+      "grammar": "代名詞（人称）",
+      "etymology": "",
+      "ald": "",
+      "relation": "",
+      "note": "三人称複数の人称代名詞。性の区別はない。男女が混ざった人々も si で受ける。奪格 so は古い語形。独立形 si と現在語尾 -si の成立順序は歴史上の未決事項。文法2.2.1 から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "",
+      "stems": {},
+      "usage": [
+        "Si ša gessi arar trand.「彼らは明日りんごを食べる」"
+      ]
+    },
+    "2c90b3564dcbfec1": {
+      "section": "名詞",
+      "grammar": "N / 固（相関詞）",
+      "etymology": "相関詞 v- ＋ -il（物）",
+      "ald": "",
+      "relation": "",
+      "note": "相関詞の疑問「何」。物の -il を付け、中性の曲用をする。疑問の頭は前舌母音の前で v-、後舌母音の前で w-。否定文では「何も〜ない」を表す。文法2.2.2 の相関詞表から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "子音幹",
+      "stems": {},
+      "usage": [
+        "疑問詞を文頭に置き、文中で必要な格にする。Vil le distil?「これは何ですか」",
+        "Viler gess bis?「彼は何を食べるのか」",
+        "Nö le vil dista.「ここには何もない」"
+      ]
+    },
+    "0fea991ea47a3b4f": {
+      "section": "名詞",
+      "grammar": "N / 固（相関詞）",
+      "etymology": "相関詞 pl- ＋ -il（物）",
+      "ald": "",
+      "relation": "",
+      "note": "相関詞の不定「何か」。物の -il を付け、中性の曲用をする。修飾する形容詞は中性の形にして前に置く。文法2.2.2 の相関詞表から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "子音幹",
+      "stems": {},
+      "usage": [
+        "As criqas jöder pliler.「私は何か良いことを感じる」"
+      ]
+    },
+    "35116d122e762291": {
+      "section": "名詞",
+      "grammar": "N / 固（相関詞）",
+      "etymology": "相関詞 dist- ＋ -il（物）",
+      "ald": "",
+      "relation": "",
+      "note": "相関詞の近称「これ」。物の -il を付け、中性の曲用をする。その場にある物や、これから述べる事物を指す。関係節を付けると「〜すること、〜するもの」になる。文法2.2.2 の相関詞表から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "子音幹",
+      "stems": {},
+      "usage": [
+        "Distil nö le ara, le šwü.「これはりんごではなくみかんだ」",
+        "Distil se bis tenk le jürd.「彼が言ったことは本当だ」"
+      ]
+    },
+    "c76252d70745c287": {
+      "section": "名詞",
+      "grammar": "N / 固（相関詞）",
+      "etymology": "相関詞 uc- ＋ -il（物）",
+      "ald": "",
+      "relation": "",
+      "note": "相関詞の全称「すべて」。物の -il を付け、中性の曲用をする。-il の古い i によるウムラウトで、語頭が ü になる。名詞の前の「すべての」は形容詞 gilt を使う。文法2.2.2 の相関詞表から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "子音幹",
+      "stems": {},
+      "usage": []
+    },
+    "5c3f3972d76b9beb": {
+      "section": "名詞",
+      "grammar": "M / 固（相関詞）",
+      "etymology": "相関詞 v- ＋ -eč（人）",
+      "ald": "",
+      "relation": "",
+      "note": "相関詞の疑問「誰」。人の -eč を付け、男性の曲用をする。否定文では「誰も〜ない」を表す。文法2.2.2 の相関詞表から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "子音幹",
+      "stems": {},
+      "usage": [
+        "Več žod unt?「誰が犬を殺したのか」"
+      ]
+    },
+    "7d169a5bd82ac51a": {
+      "section": "名詞",
+      "grammar": "M / 固（相関詞）",
+      "etymology": "相関詞 pl- ＋ -eč（人）",
+      "ald": "",
+      "relation": "",
+      "note": "相関詞の不定「誰か」。人の -eč を付け、男性の曲用をする。文法2.2.2 の相関詞表から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "子音幹",
+      "stems": {},
+      "usage": [
+        "Ort pleč gass ara.「誰かがりんごを食べたそうだ」"
+      ]
+    },
+    "901a80a1e081fb8f": {
+      "section": "名詞",
+      "grammar": "M / 固（相関詞）",
+      "etymology": "相関詞 dist- ＋ -eč（人）",
+      "ald": "",
+      "relation": "",
+      "note": "相関詞の近称「この人」。人の -eč を付け、男性の曲用をする。文法2.2.2 の相関詞表から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "子音幹",
+      "stems": {},
+      "usage": []
+    },
+    "0d38ab6073b8a331": {
+      "section": "名詞",
+      "grammar": "M / 固（相関詞）",
+      "etymology": "相関詞 st- ＋ -eč（人）",
+      "ald": "",
+      "relation": "",
+      "note": "相関詞の遠称「その人、あの人」。人の -eč を付け、男性の曲用をする。文法2.2.2 の相関詞表から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "子音幹",
+      "stems": {},
+      "usage": []
+    },
+    "61e183efe025080b": {
+      "section": "名詞",
+      "grammar": "M / 固（相関詞）",
+      "etymology": "相関詞 uc- ＋ -eč（人）",
+      "ald": "",
+      "relation": "",
+      "note": "相関詞の全称「各人、誰でも」。人の -eč を付け、男性の曲用をする。ücil と違って語頭はウムラウトしない。口語には üceč もある。文法2.2.2 の相関詞表から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "子音幹",
+      "stems": {},
+      "usage": []
+    },
+    "74c6090ded44a131": {
+      "section": "接続詞・副詞・間投詞",
+      "grammar": "副詞（相関詞）",
+      "etymology": "相関詞 w- ＋ -u（方法）",
+      "ald": "",
+      "relation": "",
+      "note": "相関詞の疑問・方法。文法2.2.2 の相関詞表から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "",
+      "stems": {},
+      "usage": [
+        "Wu leč čis?「元気ですか（あなたはどのようですか）」"
+      ]
+    },
+    "1ef319fca4326260": {
+      "section": "接続詞・副詞・間投詞",
+      "grammar": "副詞（相関詞）",
+      "etymology": "相関詞 w- ＋ -a（場所）",
+      "ald": "",
+      "relation": "",
+      "note": "相関詞の疑問・場所。前置詞を伴わずに場所を表し、起点は前に o を置く。文法2.2.2 の相関詞表から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "",
+      "stems": {},
+      "usage": [
+        "Wa leč čis?「君はどこにいるか」",
+        "O wa humeč čis?「あなたはどこから来たのか」"
+      ]
+    },
+    "c8cfd719a50652f9": {
+      "section": "接続詞・副詞・間投詞",
+      "grammar": "副詞（相関詞）",
+      "etymology": "相関詞 w- ＋ -an（時）",
+      "ald": "",
+      "relation": "",
+      "note": "相関詞の疑問・時。接続詞 wan「〜とき」と同形。文法2.2.2 の相関詞表から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "",
+      "stems": {},
+      "usage": [
+        "Wan?「いつ？」"
+      ]
+    },
+    "53099bfd0802c5f4": {
+      "section": "接続詞・副詞・間投詞",
+      "grammar": "副詞（相関詞）",
+      "etymology": "相関詞 v- ＋ -e（理由）",
+      "ald": "",
+      "relation": "",
+      "note": "相関詞の疑問・理由。文法2.2.2 の相関詞表から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "",
+      "stems": {},
+      "usage": [
+        "Ve?「なぜ？」"
+      ]
+    },
+    "27245c98e68bf612": {
+      "section": "接続詞・副詞・間投詞",
+      "grammar": "副詞（相関詞）",
+      "etymology": "相関詞 pl- ＋ -a（場所）",
+      "ald": "",
+      "relation": "",
+      "note": "相関詞の不定・場所。文法2.2.2 の相関詞表から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "",
+      "stems": {},
+      "usage": []
+    },
+    "985bf94774295159": {
+      "section": "接続詞・副詞・間投詞",
+      "grammar": "副詞（相関詞）",
+      "etymology": "相関詞 pl- ＋ -an（時）",
+      "ald": "",
+      "relation": "",
+      "note": "相関詞の不定・時。文法2.2.2 の相関詞表から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "",
+      "stems": {},
+      "usage": []
+    },
+    "ce6f5196d0d752da": {
+      "section": "接続詞・副詞・間投詞",
+      "grammar": "副詞（相関詞）",
+      "etymology": "相関詞 pl- ＋ -e（理由）",
+      "ald": "",
+      "relation": "",
+      "note": "相関詞の不定・理由。文法2.2.2 の相関詞表から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "",
+      "stems": {},
+      "usage": []
+    },
+    "7d26ed0f3e350a96": {
+      "section": "接続詞・副詞・間投詞",
+      "grammar": "副詞（相関詞）",
+      "etymology": "相関詞 dist- ＋ -u（方法）",
+      "ald": "",
+      "relation": "",
+      "note": "相関詞の近称・方法。文法2.2.2 の相関詞表から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "",
+      "stems": {},
+      "usage": []
+    },
+    "97fb71a9acefd73f": {
+      "section": "接続詞・副詞・間投詞",
+      "grammar": "副詞（相関詞）",
+      "etymology": "相関詞 dist- ＋ -a（場所）",
+      "ald": "",
+      "relation": "",
+      "note": "相関詞の近称・場所。前置詞を伴わずに「ここで」「ここへ」を表す。文法2.2.2 の相関詞表から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "",
+      "stems": {},
+      "usage": [
+        "Hom dista!「こっちへ来い」",
+        "Nö le vil dista.「ここには何もない」"
+      ]
+    },
+    "c6084c73c4461bd5": {
+      "section": "接続詞・副詞・間投詞",
+      "grammar": "副詞（相関詞）",
+      "etymology": "相関詞 st- ＋ -u（方法）",
+      "ald": "",
+      "relation": "",
+      "note": "相関詞の遠称・方法。文法2.2.2 の相関詞表から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "",
+      "stems": {},
+      "usage": [
+        "As plu mäl tenk stu.「私はもしかしたらそう言ったかもしれない」"
+      ]
+    },
+    "54e8a1642ca94cbd": {
+      "section": "接続詞・副詞・間投詞",
+      "grammar": "副詞（相関詞）",
+      "etymology": "相関詞 st- ＋ -a（場所）",
+      "ald": "",
+      "relation": "",
+      "note": "相関詞の遠称・場所。接続詞 sta「だから」と同形だが、接続詞は文の初めに置くので区別できる。文法2.2.2 の相関詞表から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "",
+      "stems": {},
+      "usage": [
+        "Gass šwü sta.「あそこでみかんを食べろ」"
+      ]
+    },
+    "e21a4068fa6ed017": {
+      "section": "接続詞・副詞・間投詞",
+      "grammar": "副詞（相関詞）",
+      "etymology": "相関詞 st- ＋ -an（時）",
+      "ald": "",
+      "relation": "",
+      "note": "相関詞の遠称・時。文法2.2.2 の相関詞表から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "",
+      "stems": {},
+      "usage": []
+    },
+    "4f36af556b0244d7": {
+      "section": "接続詞・副詞・間投詞",
+      "grammar": "副詞（相関詞）",
+      "etymology": "相関詞 st- ＋ -e（理由）",
+      "ald": "",
+      "relation": "",
+      "note": "相関詞の遠称・理由。近称と全称には理由の語がない。文法2.2.2 の相関詞表から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "",
+      "stems": {},
+      "usage": [
+        "Manča mälsi tin ganta tenk dist tocib ste.「人々は、その理由で連盟がこの計画を発表したと思っている」"
+      ]
+    },
+    "599f7e39b9a0cc8d": {
+      "section": "接続詞・副詞・間投詞",
+      "grammar": "副詞（相関詞）",
+      "etymology": "相関詞 uc- ＋ -a（場所）",
+      "ald": "",
+      "relation": "",
+      "note": "相関詞の全称・場所。文法2.2.2 の相関詞表から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "",
+      "stems": {},
+      "usage": []
+    },
+    "cb0e09861fe02e88": {
+      "section": "接続詞・副詞・間投詞",
+      "grammar": "副詞（相関詞）",
+      "etymology": "相関詞 uc- ＋ -an（時）",
+      "ald": "",
+      "relation": "",
+      "note": "相関詞の全称・時。文法2.2.2 の相関詞表から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "",
+      "stems": {},
+      "usage": [
+        "Bis le gessad aran ucan.「彼は常にりんごを食べている」"
+      ]
+    },
+    "5b3553d450609c83": {
+      "section": "代名詞・連体詞・数詞",
+      "grammar": "連体詞（相関詞）",
+      "etymology": "相関詞の近称 dist-",
+      "ald": "",
+      "relation": "",
+      "note": "近称の指示連体詞。名詞の前に置き、性・数・格にかかわらず形を変えない。形容詞と並べるときは先に置く。文法2.2.2 の相関詞表から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "",
+      "stems": {},
+      "usage": [
+        "Dist lun le rol.「この木は高い」",
+        "u dist čäver「この場所で」"
+      ]
+    },
+    "af31b9727540c073": {
+      "section": "代名詞・連体詞・数詞",
+      "grammar": "連体詞（相関詞）",
+      "etymology": "相関詞の遠称 st-",
+      "ald": "",
+      "relation": "",
+      "note": "遠称の指示連体詞。名詞の前に置き、性・数・格にかかわらず形を変えない。日本語の「その」と「あの」を区別せず、聞き手の近くを明示するときは wo čis を添える。文語では形容詞のように一致し、sta cun「その女」という形も現れる。文法2.2.2 の相関詞表から独立項目として収録。 2026-12-18、作者の指示で登録。",
+      "status": "文法記載",
+      "stemType": "",
+      "stems": {},
+      "usage": [
+        "st ross äm「その大きな家」",
+        "Ort pleč gass dist ara, st ara wo čis, de st ara.「誰かがこのりんご、そのりんご、あのりんごを食べたそうだ」"
+      ]
     }
   },
   "deletedIds": [

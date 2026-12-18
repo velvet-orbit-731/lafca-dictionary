@@ -32,8 +32,8 @@ class DictionaryTests(unittest.TestCase):
         catalog = lexicon.web_source.load()
         public = entry_model.browser_data(self.data)["entries"]
         self.assertEqual(public, catalog["entries"])
-        self.assertEqual(len(public), 1250)
-        self.assertEqual(len({e["id"] for e in public}), 1250)
+        self.assertEqual(len(public), 1284)
+        self.assertEqual(len({e["id"] for e in public}), 1284)
         self.assertNotIn("fissačovin", [e["head"] for e in public])
         self.assertFalse((entry_model.ROOT / "ラフカ語辞書.md").exists())
         self.assertFalse((entry_model.HERE / "edits.json").exists())
@@ -80,7 +80,7 @@ class DictionaryTests(unittest.TestCase):
 
     def test_noun_classes_are_not_umlaut_classes(self):
         classes = Counter(e["class"] for e in self.entries if e["section"] == "名詞")
-        self.assertEqual(classes, {"固定型": 400, "Ⅰ型": 19, "Ⅱ型": 137, "不規則型": 5})
+        self.assertEqual(classes, {"固定型": 409, "Ⅰ型": 19, "Ⅱ型": 137, "不規則型": 5})
         self.assertEqual(self.entry("amalbuh")["class"], "固定型")
         self.assertEqual(self.forms("amalbuh")["単数与格"], "amalbüher")
         self.assertEqual(self.entry("blaclor")["class"], "Ⅱ型")
@@ -640,6 +640,55 @@ class DictionaryTests(unittest.TestCase):
         self.assertEqual(self.forms("gan")["中性単数主格"], "gän")
         self.assertNotIn("比較級", self.forms("gan"))
 
+    def test_personal_pronouns_and_correlatives_follow_the_grammar_tables(self):
+        # 文法2.2.1の人称代名詞。名詞の五格に加えて対格を持つ。
+        cases = ["主格", "属格", "対格", "与格", "奪格", "再帰格"]
+        for head, number, values in [
+            ("as", "単数", "as en et er ü asel"),
+            ("čis", "単数", "čis čen čet čer čü čel"),
+            ("bis", "単数", "bis ben bet ber bü bel"),
+            ("bir", "単数", "bir biren biret birer birü birel"),
+            ("vis", "複数", "vis van vat var vo val"),
+            ("gis", "複数", "gis gan gat gar go gel"),
+            ("si", "複数", "si san sat sar so sal"),
+        ]:
+            self.assertEqual(
+                self.forms(head, "代名詞"),
+                dict(zip([number + c for c in cases], values.split())),
+            )
+            self.assertEqual(self.entry(head, "代名詞")["tags"], ["代名詞"])
+        # 中性の bi は主格・対格だけを持ち、斜格は stil の曲用形で補う。
+        self.assertEqual(self.forms("bi", "代名詞"), {"単数主格": "bi", "単数対格": "bi"})
+        for label, value in [("単数属格", "stilen"), ("単数与格", "stiler"), ("単数奪格", "stilu")]:
+            self.assertEqual(self.forms("stil")[label], value)
+        # 文法2.2.2の相関詞。物の -il は中性、人の -eč は男性の曲用をする。
+        for head, gender, values in [
+            ("vil", "N", "vil vilen viler vilu"),
+            ("plil", "N", "plil plilen pliler plilu"),
+            ("distil", "N", "distil distilen distiler distilu"),
+            ("ücil", "N", "ücil ücilen üciler ücilu"),
+            ("več", "M", "več večen večer veču"),
+            ("pleč", "M", "pleč plečen plečer pleču"),
+            ("disteč", "M", "disteč distečen distečer disteču"),
+            ("steč", "M", "steč stečen stečer steču"),
+            ("uceč", "M", "uceč ucečen ucečer uceču"),
+        ]:
+            entry, forms = self.entry(head, "名詞"), self.forms(head, "名詞")
+            self.assertEqual((entry["gender"], entry["class"]), (gender, "固定型"))
+            self.assertEqual(
+                [forms["単数" + c] for c in ["主格", "属格", "与格", "奪格"]], values.split()
+            )
+        # 方法・場所・時・理由の語は副詞、dist・st は連体詞で、形を変えない。
+        for head in "wu wa wan ve pla plan ple distu dista stu sta stan ste uca ucan".split():
+            self.assertEqual(self.entry(head, "副詞")["tables"], [])
+        for head in ["dist", "st"]:
+            self.assertEqual(self.entry(head, "連体詞")["tables"], [])
+        # 同じ綴りの接続詞は別の項目として残す。
+        self.assertIn("だから", self.entry("sta", "接続詞")["meaning"])
+        self.assertIn("そこ", self.entry("sta", "副詞")["meaning"])
+        self.assertIn("とき", self.entry("wan", "接続詞")["meaning"])
+        self.assertIn("いつ", self.entry("wan", "副詞")["meaning"])
+
     def test_uniform_proto_forms_and_clean_public_data(self):
         for head, forms in [
             ("blaclor", ["*blaklawr"]),
@@ -664,9 +713,9 @@ class DictionaryTests(unittest.TestCase):
 
     def test_public_entry_ids_and_relation_targets(self):
         entries = entry_model.browser_data(self.data)["entries"]
-        self.assertEqual(len(entries), 1250)
+        self.assertEqual(len(entries), 1284)
         by_id = {e["id"]: e["head"] for e in entries}
-        self.assertEqual(len(by_id), 1250)
+        self.assertEqual(len(by_id), 1284)
         for entry in entries:
             for relation in entry["relations"]:
                 self.assertEqual(by_id[relation["id"]], relation["head"])
@@ -727,12 +776,12 @@ class DictionaryTests(unittest.TestCase):
         self.assertEqual(
             self.data["counts"],
             {
-                "名詞": 844,
-                "代名詞": 2,
+                "名詞": 853,
+                "代名詞": 10,
                 "動詞": 191,
                 "形容詞": 87,
-                "連体詞": 46,
-                "副詞": 13,
+                "連体詞": 48,
+                "副詞": 28,
                 "前置詞": 23,
                 "接続詞": 10,
                 "小辞": 16,
@@ -743,10 +792,10 @@ class DictionaryTests(unittest.TestCase):
         )
         for pos, heads in {
             "接続詞": "de vi glan sta wan ma tin se cend sindin",
-            "副詞": "distan giltžih gižar snätti trand žihi ort",
+            "副詞": "distan giltžih gižar snätti trand žihi ort wu wa wan ve pla plan ple distu dista stu sta stan ste uca ucan",
             "間投詞": "jal nol jod",
-            "代名詞": "vipu čaq",
-            "連体詞": "čipu",
+            "代名詞": "vipu čaq as čis bis bir bi vis gis si",
+            "連体詞": "čipu dist st",
         }.items():
             for head in heads.split():
                 self.assertEqual(self.entry(head, pos)["pos"], pos)
