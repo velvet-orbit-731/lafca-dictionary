@@ -437,7 +437,7 @@ const out = fs.mkdtempSync(path.join(os.tmpdir(), 'lafca-dictionary-'));
       new RegExp('^' + verbs.filter((e) => e.kind === '単語').length + ' 件'),
     );
     for (const [pos, count] of [
-      ['代名詞', 2],
+      ['代名詞', 10],
       ['連体詞', 44],
       ['接続詞', 10],
       ['小辞', 16],

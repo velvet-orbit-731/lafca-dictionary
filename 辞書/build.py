@@ -14,6 +14,7 @@ SCRIPT_FILES = [
     "morphology.js",
     "taxonomy.js",
     "rhyme.js",
+    "meter.js",
     "search.js",
     "app.js",
     "editor-core.js",

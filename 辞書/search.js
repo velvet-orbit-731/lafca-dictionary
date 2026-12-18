@@ -3,9 +3,12 @@
   'use strict';
   const T = root.LafcaTaxonomy || require('./taxonomy.js');
   const R = root.LafcaRhyme || require('./rhyme.js');
+  const M = root.LafcaMeter || require('./meter.js');
   // 韻で探す方式。完全韻（rhyme）と不完全韻（nearRhyme）。
   const RHYME_MODES = { rhyme: 'full', nearRhyme: 'near' };
   const isRhymeMode = (mode) => Object.hasOwn(RHYME_MODES, mode);
+  // 強弱の形で探す方式（meter）。「-^」のように強位置と弱位置を並べて入れる。
+  const isMeterMode = (mode) => mode === 'meter';
   const normalize = (text) => text.normalize('NFC').toLowerCase();
   const meaningSenses = T.lines;
   const formatMeaning = (value) => meaningSenses(value).join('\n');
@@ -36,6 +39,7 @@
   }
 
   function createIndex(entries) {
+    const weak = M.weakWords(entries);
     return entries.map((entry) => {
       const tags = T.all(entry);
       const values = {
@@ -57,6 +61,7 @@
         tags,
         search,
         rhymes: { head: R.keys(entry, false), forms: R.keys(entry, true) },
+        meter: { head: M.keys(entry, false, weak), forms: M.keys(entry, true, weak) },
       };
     });
   }
@@ -79,6 +84,13 @@
     );
   }
 
+  // 項目の語形のうち、強弱の形に置けるもの（表示用）。
+  function meterForms(item, query, includeInflections = true) {
+    const pattern = M.parse(query || '');
+    if (!pattern) return [];
+    return M.matches(pattern, includeInflections ? item.meter.forms : item.meter.head);
+  }
+
   function select(index, options = {}) {
     const {
       scope = 'both',
@@ -96,8 +108,9 @@
     const tokens = query.split(/\s+/).filter(Boolean);
     const rhyme =
       isRhymeMode(mode) && query ? options.rhymeKeys || rhymeQuery(index, query) : null;
+    const meter = isMeterMode(mode) ? M.parse(query) : null;
     return index
-      .filter(({ entry, tags, search, rhymes }) => {
+      .filter(({ entry, tags, search, rhymes, meter: shapes }) => {
         if (
           (id && entry.id !== id) ||
           !kindMatches(entry, kind) ||
@@ -115,6 +128,13 @@
               .length > 0
           );
         if (isRhymeMode(mode) && !query) return true;
+        // 強弱の形の方式も、見出し語と語形だけを対象にする。形でない入力には何も出さない。
+        if (isMeterMode(mode))
+          return (
+            !query ||
+            (meter !== null &&
+              M.matches(meter, includeInflections ? shapes.forms : shapes.head).length > 0)
+          );
         let values =
           scope === 'head'
             ? [...search.head, ...search.kana]
@@ -200,6 +220,10 @@
     isRhymeMode,
     rhymeQuery,
     rhymingForms,
+    isMeterMode,
+    isMeterQuery: M.isQuery,
+    meterPattern: M.parse,
+    meterForms,
     select,
     scriptWords,
     scriptParts,

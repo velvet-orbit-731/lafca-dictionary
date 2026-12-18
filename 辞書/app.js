@@ -237,17 +237,16 @@ function meaningView(e) {
   return list;
 }
 
-// 韻の方式で見つかった項目に、韻を踏む語形を示す。
-function rhymeView(forms) {
+// 韻と強弱の形の方式で見つかった項目に、条件に合う語形を示す。
+function formsNote(title, forms, cls) {
   return node(
     'p',
-    '韻を踏む語形：' +
-      forms.map((k) => k.text + (k.label ? '（' + k.label + '）' : '')).join('、'),
-    'rhyme-forms',
+    title + '：' + forms.map((k) => k.text + (k.label ? '（' + k.label + '）' : '')).join('、'),
+    cls,
   );
 }
 
-function entryView(e, open = false, rhymes = []) {
+function entryView(e, open = false, rhymes = [], meters = []) {
   const card = node('article', undefined, 'entry');
   card.id = 'entry-' + e.id;
   const heading = node('div', undefined, 'entry-head');
@@ -274,7 +273,8 @@ function entryView(e, open = false, rhymes = []) {
   T.tags(e).forEach((t) => tags.append(tagButton(t, e.pos)));
   const meaning = meaningView(e);
   heading.after(tags, meaning);
-  if (rhymes.length) heading.after(rhymeView(rhymes));
+  if (meters.length) heading.after(formsNote('強弱の形に合う語形', meters, 'meter-forms'));
+  if (rhymes.length) heading.after(formsNote('韻を踏む語形', rhymes, 'rhyme-forms'));
   if (e.protoForms.length) meaning.after(node('p', '祖語型：' + e.protoForms.join(' / '), 'etym'));
   if (e.relations.length) {
     const relations = node('div', undefined, 'relations');
@@ -342,10 +342,14 @@ function render() {
   const scope = document.querySelector('input[name="scope"]:checked').value;
   const mode = document.querySelector('input[name="mode"]:checked').value;
   const rhyme = Search.isRhymeMode(mode);
+  const meter = Search.isMeterMode(mode);
   const rhymeKeys = rhyme ? Search.rhymeQuery(index, $('query').value) : null;
-  // 韻の方式は見出し語と語形だけを調べるので、対象の選択を使わない。
-  document.querySelectorAll('input[name="scope"]').forEach((input) => (input.disabled = rhyme));
-  $('useinfl').disabled = !rhyme && scope === 'trans';
+  // 韻と強弱の形の方式は見出し語と語形だけを調べるので、対象の選択を使わない。
+  document
+    .querySelectorAll('input[name="scope"]')
+    .forEach((input) => (input.disabled = rhyme || meter));
+  $('useinfl').disabled = !rhyme && !meter && scope === 'trans';
+  $('query').placeholder = meter ? '強弱の形を入力（例：-^、^-^）' : '単語・訳語を入力';
   const id = location.hash.startsWith('#word=') ? location.hash.slice(6) : '';
   const matched = Search.select(order, {
     query: $('query').value,
@@ -370,11 +374,19 @@ function render() {
   $('results').replaceChildren(
     ...matched
       .slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE)
-      .map((e) => entryView(e, Boolean(id), rhymingForms(e, mode, rhymeKeys))),
+      .map((e) =>
+        entryView(e, Boolean(id), rhymingForms(e, mode, rhymeKeys), meterForms(e, meter)),
+      ),
   );
   if (!matched.length)
     $('results').append(
-      node('p', '該当する語がありません。検索語や分類を変えてみてください。', 'empty'),
+      node(
+        'p',
+        meter && !Search.meterPattern($('query').value)
+          ? '強弱の形は「-」（強位置）と「^」（弱位置）を並べて入力してください。例：-^、^-^'
+          : '該当する語がありません。検索語や分類を変えてみてください。',
+        'empty',
+      ),
     );
   $('shuffle').disabled = matched.length < 2;
   renderPager('pager-top', pages);
@@ -388,12 +400,24 @@ function rhymingForms(e, mode, rhymeKeys) {
   return item ? Search.rhymingForms(item, rhymeKeys, mode, $('useinfl').checked) : [];
 }
 
+// 表示中の項目について、強弱の形に置ける語形を返す。
+function meterForms(e, meter) {
+  if (!meter) return [];
+  const item = order.find((i) => i.entry === e);
+  return item ? Search.meterForms(item, $('query').value, $('useinfl').checked) : [];
+}
+
 function changed() {
   page = 0;
   clearHash();
   render();
 }
-$('query').addEventListener('input', changed);
+$('query').addEventListener('input', () => {
+  // 「^」は語彙に現れないので、「^」を含む強弱の形を入れたら、方式を「強弱の形」に切り替える。
+  if (Search.isMeterQuery($('query').value))
+    document.querySelector('input[name="mode"][value="meter"]').checked = true;
+  changed();
+});
 $('search-form').addEventListener('change', (e) => {
   // 表示の切り替えは検索条件ではないので、検索をやり直さない。
   if (e.target.id === 'lafca-script') return;
