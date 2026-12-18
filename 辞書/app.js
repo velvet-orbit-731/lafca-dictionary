@@ -314,7 +314,10 @@ function entryView(e, open = false, rhymes = [], meters = []) {
     shape.title = '置ける強弱の形（-：強位置、^：弱位置）';
     heading.append(shape);
   }
-  const poetic = Poetic.forms(e).map((f) => ({ ...f, entry: e }));
+  const poetic = Poetic.forms(e, (id) => DATA.entries.find((x) => x.id === id)).map((f) => ({
+    ...f,
+    entry: e,
+  }));
   if (e.tables.length || poetic.length) {
     const toggle = node(
       'button',
